@@ -39,8 +39,10 @@ try {
   say('Year by year, each death splits the land again.');
   await point('#year');
   for (let y = 2015; y <= 2026; y++) { await year(y); await wait(y === 2015 || y === 2022 || y === 2023 ? 1100 : 550); }
-  say('Today 12 people hold a share. Heir Line works out each one from the law.');
-  await wait(3800);
+  say('As of 1 December 2026, 12 people hold modeled shares, each worked out from the law.');
+  await wait(3200);
+  say('Not all are settled. One waits on a will, one on a Court order. The bar marks them.');
+  await point('.seg.conditional'); await wait(3600);
   // 2. why one share
   say('Tap a person to see why they hold their share.');
   await click('.whochip[data-holder="sonia-reid"]'); await wait(2600);
@@ -62,14 +64,32 @@ try {
   say('What if Pearl Shaw dies today, with no will?');
   await click('.tabs button[data-tab="whatif"]'); await wait(800);
   await point('#who'); await page.selectOption('#who', 'pearl-shaw'); await wait(3400);
-  say('12 owners become 14. Nothing in the record changes.');
-  await wait(3800);
+  say('12 holders become 14. Tap the adopted son: the Why tab follows his new share.');
+  await click('.seg[data-holder="dane-shaw"]'); await wait(2600);
+  await page.$eval('.panel', (p) => p.scrollTo({ top: 900, behavior: 'smooth' })); await wait(2200);
+  say('An adopted child counts as a child. The Act says so, and the rule is quoted.');
+  await wait(3200);
+  await click('.seg[data-holder="dane-shaw"]'); await wait(300);
+  say('Andre is 14. A child who dies under 18 is not handled, so nothing is guessed.');
+  await click('.tabs button[data-tab="whatif"]'); await wait(500);
+  await point('#who'); await page.selectOption('#who', 'andre-ellery'); await wait(3800);
   await page.selectOption('#who', ''); await wait(600);
   // 5. holders
   say('Holders: who holds what, and the smallest group that holds more than half.');
   await click('.tabs button[data-tab="holders"]'); await wait(4200);
   say('Three holders are under 18. One share follows a will. Each one is marked.');
   await page.$eval('.panel', (p) => p.scrollTo({ top: 260, behavior: 'smooth' })); await wait(4000);
+  // 5b. your own family land
+  say('Your own family land: type it in. It stays in your browser.');
+  await page.$eval('#mine', (e) => e.scrollIntoView({ behavior: 'smooth', block: 'start' })); await wait(1800);
+  await click('#mine-example'); await wait(1200);
+  await page.$eval('#mine-out', (e) => e.scrollIntoView({ behavior: 'smooth', block: 'start' })); await wait(1500);
+  say('Dated shares, each with the death and the section of the Act behind it.');
+  await point('#mine-out .shares tbody tr'); await wait(3600);
+  say('Then the papers: what to bring, what to get first, what to check. Print it.');
+  await page.$eval('#mine-papers', (e) => e.scrollIntoView({ behavior: 'smooth', block: 'start' })); await wait(1500);
+  await point('#mine-papers h4:nth-of-type(2)'); await wait(3600);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })); await wait(900);
   // 6. the same graph from the command line
   const cmd = 'relate query -d store/family.rl --read-only --mode table < queries/01-holders-today.cypher';
   await page.evaluate(([c, o]) => { const t = document.createElement('div'); t.id = 'term'; t.innerHTML = '<b>$ </b>' + c + '\n\n' + o.replace(/&/g, '&amp;').replace(/</g, '&lt;'); document.body.append(t); }, [cmd, block(cmd)]);
@@ -77,7 +97,7 @@ try {
   await wait(5200);
   const cmd2 = 'python -m heir_line why sonia-reid';
   await page.evaluate(([c, o]) => { document.getElementById('term').innerHTML = '<b>$ </b>' + c + '\n\n' + o.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }, [cmd2, block(cmd2)]);
-  say('Every share links to the share it came from, the death and each rule.');
+  say('Each share made by a death links to the share it came from, the death and each rule.');
   await wait(5200);
   await page.evaluate(() => document.getElementById('term').remove());
   // 7. close
