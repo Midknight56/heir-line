@@ -1,36 +1,14 @@
 # Heir Line
 
+See how family land in Jamaica splits when nobody left a will.
+
 **Try it:** https://midknight56.github.io/heir-line/ (the page runs in your browser: no install, no sign-in). Tap Sonia Reid on the bar to see why she holds 33/800.
+
+## Use case
 
 See how family land in Jamaica is shared out when nobody made a will: the modeled shares on a date, the chain of deaths and rules behind each share, and the papers that are missing. Type in your own family land and get a dated list of shares and a printable list of papers to bring.
 
 > Information to help you prepare. Not legal advice.
-
-**Quick start on Windows (one PowerShell block, run in the repo folder).** It downloads Relate 1.5.0, asks the store with the `relate` command, then installs the Python package and prints Sonia's chain:
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\relate-1.5.0" | Out-Null
-Invoke-WebRequest https://github.com/relatedb/relate/releases/download/v1.5.0/relate-windows-amd64.exe -OutFile "$HOME\relate-1.5.0\relate.exe"
-$env:Path = "$HOME\relate-1.5.0;$env:Path"
-relate query -d store/family.rl --read-only --mode table (Get-Content queries/01-holders-today.cypher -Raw)
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m heir_line why sonia-reid
-```
-
-## Judging criteria at a glance
-
-**Relate and connected context.** The answer lives in the graph's links. Each share is a node. A share made by a death is linked to the share it `CAME_FROM`, the death it came `ON_DEATH_OF`, the person it is `HELD_BY` and each rule of the Act it follows `BY_RULE`. A first owner's share starts from the title, so it has no earlier share and no death. "Why does Sonia hold 33/800?" is one walk up `CAME_FROM`. "Which shares does a missing death certificate block?" is one walk down. The Papers tab asks one more walk down for the shares on the bar, so it follows the year slider and the what if. The store ships in the repo as a folder of notes and as one `.rl` file. The same graph runs in the browser, and the family you type into the page becomes a second graph there, asked with the holders, why and papers query files.
-
-**Functionality and completeness.** For the demo family five things work: who holds a modeled share on a date, why each share exists, which papers are missing and what they block, who held the land in a past year, and what happens if a holder dies on the record's date. The form does the first three for a family you type in: dated shares, the deaths and rule sections behind each, and the papers (it has no year slider and no what if). Before it works anything out, the form runs these checks and names the entry to fix: a title dated after the report day or after the first owner's death, a parent link given twice or in a circle, a death before a birth, a marriage or a couple that starts before a birth or after a death, two marriages at once (a marriage ends at a divorce or a death), the same couple given twice, a couple that ends before it starts, and more than one partner who could count as the spouse at one death. The command line what if works the shares out live inside a Relate transaction and rolls it back. The page shows what if shares worked out by the same engine when the record was built. These cases are refused before any split: a will, two deaths on one day, a child who dies under 18 with no marriage before the death, brothers or sisters when one parent is not in the record, and more than one partner who could count as the spouse (s.2(2)(a)). Gifts made in life and a child born after the death are outside the model: the form asks about both first and stops. 62 tests pass on Windows, among them 30 law cases worked from the quoted rules and the browser test with 52 checks.
-
-**Usefulness.** When someone in Jamaica dies with no will, the Act decides who takes the land, and each later death splits the shares that person held. The Administrator General's page says a Court grant needs proof of death (a certified Death Certificate or an Affidavit in Proof of Death), and that where a beneficiary is under 18 the Administrator General is named to run the estate, while anyone else needs an Order of the Court ([docs/law/](docs/law/)). A family preparing for that has to know who holds what and which papers to find. Heir Line shows every modeled share, the words of the Act behind it, which shares are not settled, and the part of the land each missing paper holds up. The form in the page does the same for a family's own land. Its list of papers names, for each paper not in hand, the holders it blocks and the fraction of each. Under each one it gives the other proof the Department's pages accept, and the office where those pages name one. It names a court for each estate from that estate's own value.
-
-**Documentation and reproducibility.** Each command below that has an output block is run again by a test (`tests/test_readme.py`) on a fresh copy of the files git tracks. The test starts each command as a program with its input file, the way `<` does in Bash, and on Windows it also runs the 2 PowerShell forms of the `relate` commands in Windows PowerShell. It does not open a Bash shell. The install, page build and test steps are not in that check: the page has its own browser test (`tests/test_page.py`, 52 checks). Which tests run where is listed under Tests.
-
-**Creativity.** The law becomes data. The 15 rules are nodes with their own words: 14 quote the Act, and one (JM-TEXT-DATE) quotes the Ministry of Justice statute page for the date the text was last amended. Each class of relative in Item 4(1) has its own rule, so a grandparent's share quotes the grandparents clause. The reason for each share is a path through the graph, not a sentence someone typed.
-
-## Use case
 
 An invented family, the Ellerys, holds 4 acres in St. Elizabeth. Josiah Ellery held the land and died in 2015 with no will. Since then 5 more holders have died. Four left no will. One left a will, which Heir Line marks for someone to read. As of 1 December 2026 the model has 12 holders and 14 shares. The biggest holding is Andre's 7/20, in two shares (3/40 and 11/40). The smallest share is 23/9600. Not all are settled: Winston Ellery's share waits on his will, and nobody knows if Clive Ellery is alive. Sonia Reid takes as Lloyd Ellery's spouse only with a Court order, and without it the 5 other shares that came through Lloyd's death would be larger, so all 6 depend on that order. Two death certificates are missing. Three holders are under 18.
 
@@ -49,18 +27,9 @@ The rules come from the Intestates' Estates and Property Charges Act of Jamaica.
 
 ## How it uses Relate
 
-**Mode: directory and single file, and in memory in the browser.**
-
-| Where | Mode | What opens it |
-| --- | --- | --- |
-| `store/family/` | directory, markdown notes (one note per node) | the Python package (`relate-db`) |
-| `store/family.rl` | single file | the `relate` command, read only |
-| `web/public/seed.cypher` | in memory, in a web worker | `@relate/relate-wasm` in the page |
-| the family typed into the form | in memory, a second graph in the same worker | `@relate/relate-wasm` in the page |
-
-**Why this mode.** The notes folder is the record a family or a helper can read and change in any text editor, and git shows each change. The `.rl` file is one file a judge can open with one command. The browser build cannot open either, so `python -m heir_line build` writes the same graph as a Cypher script, and the page loads it into Relate (the footer prints how long loading it and the first questions took, after the files downloaded). A test loads each of the three into Relate (the script through the Python package) and compares the counts.
-
-**What the graph models.**
+- Mode: directory. The record is `store/family/`, a folder of markdown notes (one note per node) that the Python package (`relate-db`) opens.
+- Why this mode: the notes folder is the record a family or a helper can read and change in any text editor, and git shows each change. The `.rl` file is one file a judge can open with one command. The browser build cannot open either, so `python -m heir_line build` writes the same graph as a Cypher script, and the page loads it into Relate (the footer prints how long loading it and the first questions took, after the files downloaded). A test loads each of the three into Relate (the script through the Python package) and compares the counts.
+- What the graph models: the nodes and links below.
 
 | Node | Count | What it is |
 | --- | --- | --- |
@@ -86,7 +55,28 @@ The rules come from the Intestates' Estates and Property Charges Act of Jamaica.
 
 In all: 141 nodes and 376 relationships. Python works out the fractions exactly (no rounding) from the facts in the store, then writes the shares back as nodes and links. One death is one estate: the spouse's first sum (Item 1(b)) is worked out once on everything the person held, then each share is cut by the same fractions. The questions in the table above are the Cypher files in `queries/`. The package's own reads and writes of the store (`store.py`, `check.py`) are Cypher too. The page's form uses `web/src/engine.js`, a copy of the same rules, and a test runs every worked law case and every demo what if through both and needs the same answer.
 
+`python -m heir_line build` also writes two copies of the same graph: `store/family.rl` (one file, for the `relate` command, read only) and `web/public/seed.cypher` (a Cypher script the page loads into Relate in memory, in a web worker). The family typed into the form becomes a second graph in the same worker. The table shows what opens each one:
+
+| Where | Mode | What opens it |
+| --- | --- | --- |
+| `store/family/` | directory, markdown notes (one note per node) | the Python package (`relate-db`) |
+| `store/family.rl` | single file | the `relate` command, read only |
+| `web/public/seed.cypher` | in memory, in a web worker | `@relate/relate-wasm` in the page |
+| the family typed into the form | in memory, a second graph in the same worker | `@relate/relate-wasm` in the page |
+
 ## Setup and run
+
+**Quick start on Windows (one PowerShell block, run in the repo folder).** It downloads Relate 1.5.0, asks the store with the `relate` command, then installs the Python package and prints Sonia's chain:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\relate-1.5.0" | Out-Null
+Invoke-WebRequest https://github.com/relatedb/relate/releases/download/v1.5.0/relate-windows-amd64.exe -OutFile "$HOME\relate-1.5.0\relate.exe"
+$env:Path = "$HOME\relate-1.5.0;$env:Path"
+relate query -d store/family.rl --read-only --mode table (Get-Content queries/01-holders-today.cypher -Raw)
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m heir_line why sonia-reid
+```
 
 You need Python 3.12 and Relate 1.5.0 (the `relate` command). Node 20 or newer is needed for the page, its browser test and the test that compares the Python and JavaScript engines. The README test needs Git (it copies the files git tracks).
 
@@ -370,6 +360,18 @@ The full suite was run on Windows only. On Linux and macOS the browser checks ca
 | `docs/DATA.md` | every invented person, and the cases each one shows |
 
 No key, no account and no paid service is used. `.env.example` holds only a comment that says so.
+
+## Judging criteria at a glance
+
+**Relate and connected context.** The answer lives in the graph's links. Each share is a node. A share made by a death is linked to the share it `CAME_FROM`, the death it came `ON_DEATH_OF`, the person it is `HELD_BY` and each rule of the Act it follows `BY_RULE`. A first owner's share starts from the title, so it has no earlier share and no death. "Why does Sonia hold 33/800?" is one walk up `CAME_FROM`. "Which shares does a missing death certificate block?" is one walk down. The Papers tab asks one more walk down for the shares on the bar, so it follows the year slider and the what if. The store ships in the repo as a folder of notes and as one `.rl` file. The same graph runs in the browser, and the family you type into the page becomes a second graph there, asked with the holders, why and papers query files.
+
+**Functionality and completeness.** For the demo family five things work: who holds a modeled share on a date, why each share exists, which papers are missing and what they block, who held the land in a past year, and what happens if a holder dies on the record's date. The form does the first three for a family you type in: dated shares, the deaths and rule sections behind each, and the papers (it has no year slider and no what if). Before it works anything out, the form runs these checks and names the entry to fix: a title dated after the report day or after the first owner's death, a parent link given twice or in a circle, a death before a birth, a marriage or a couple that starts before a birth or after a death, two marriages at once (a marriage ends at a divorce or a death), the same couple given twice, a couple that ends before it starts, and more than one partner who could count as the spouse at one death. The command line what if works the shares out live inside a Relate transaction and rolls it back. The page shows what if shares worked out by the same engine when the record was built. These cases are refused before any split: a will, two deaths on one day, a child who dies under 18 with no marriage before the death, brothers or sisters when one parent is not in the record, and more than one partner who could count as the spouse (s.2(2)(a)). Gifts made in life and a child born after the death are outside the model: the form asks about both first and stops. 62 tests pass on Windows, among them 30 law cases worked from the quoted rules and the browser test with 52 checks.
+
+**Usefulness.** When someone in Jamaica dies with no will, the Act decides who takes the land, and each later death splits the shares that person held. The Administrator General's page says a Court grant needs proof of death (a certified Death Certificate or an Affidavit in Proof of Death), and that where a beneficiary is under 18 the Administrator General is named to run the estate, while anyone else needs an Order of the Court ([docs/law/](docs/law/)). A family preparing for that has to know who holds what and which papers to find. Heir Line shows every modeled share, the words of the Act behind it, which shares are not settled, and the part of the land each missing paper holds up. The form in the page does the same for a family's own land. Its list of papers names, for each paper not in hand, the holders it blocks and the fraction of each. Under each one it gives the other proof the Department's pages accept, and the office where those pages name one. It names a court for each estate from that estate's own value.
+
+**Documentation and reproducibility.** Each command below that has an output block is run again by a test (`tests/test_readme.py`) on a fresh copy of the files git tracks. The test starts each command as a program with its input file, the way `<` does in Bash, and on Windows it also runs the 2 PowerShell forms of the `relate` commands in Windows PowerShell. It does not open a Bash shell. The install, page build and test steps are not in that check: the page has its own browser test (`tests/test_page.py`, 52 checks). Which tests run where is listed under Tests.
+
+**Creativity.** The law becomes data. The 15 rules are nodes with their own words: 14 quote the Act, and one (JM-TEXT-DATE) quotes the Ministry of Justice statute page for the date the text was last amended. Each class of relative in Item 4(1) has its own rule, so a grandparent's share quotes the grandparents clause. The reason for each share is a path through the graph, not a sentence someone typed.
 
 ## Licence
 
