@@ -10,7 +10,7 @@ See who holds family land today when nobody made a will, the chain of deaths beh
 
 **Functionality and completeness.** Four questions work end to end, from the command line, from Python and in the page: who holds the land today, why each share exists, which papers are missing and what they block, and what happens if a holder dies today. The what if runs inside a Relate transaction and rolls back, so the store does not change. 43 tests pass, among them 26 law cases worked by hand.
 
-**Usefulness.** In Jamaica a lot of family land is still in the name of someone who died years ago. Before the family can sell, borrow or build, they must work out who the heirs are and find the papers. Heir Line gives them that picture in one screen: every holder, the fraction each holds, the words of the Act behind it, and the 3 papers that hold up 6 shares.
+**Usefulness.** When someone in Jamaica dies with no will, the Act decides who takes the land, and each later death splits every share again. The Administrator General's page says a Court grant needs proof of each death, and that where a beneficiary is under 18 the Administrator General must run the estate until the last minor comes of age ([docs/law/](docs/law/)). A family has to work all of this out before it can sell or transfer. Heir Line gives them the picture on one screen: every holder, the fraction each holds, the words of the Act behind it, and the 3 papers that hold up 6 shares.
 
 **Documentation and reproducibility.** Every command below is shown with its real output. A test (`tests/test_readme.py`) copies only the files git tracks to a new folder, runs every command again and compares the output, so what you see here is what you get.
 
