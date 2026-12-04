@@ -1,0 +1,50 @@
+// Page test (master plan test 8). Headless, one browser, muted. Prints PASS/FAIL lines; exit 1 on any FAIL.
+import { chromium } from '@playwright/test';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+const planted = JSON.parse(fs.readFileSync(new URL('../../tests/planted.json', import.meta.url)));
+const today = Object.keys(planted.today).length;
+const port = 5600 + Math.floor(Math.random() * 300);
+const srv = spawn(process.execPath, ['tools/serve.mjs', 'dist', String(port)], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 700));
+const browser = await chromium.launch({ headless: true, args: ['--mute-audio'] });
+let fails = 0;
+const ok = (name, cond, extra = '') => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); if (!cond) fails++; };
+try {
+  const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await page.goto(`http://127.0.0.1:${port}/index.html`);
+  await page.waitForSelector('body[data-ready="1"]', { timeout: 30000 });
+  const head = await page.textContent('#headline');
+  ok('headline shows the store counts', head === `1 owner in 2014. ${today} owners today.`, head);
+  ok('bar has one segment per holder', (await page.$$('.seg')).length === today);
+  await page.click('.whochip[data-holder="sonia-reid"]');
+  await page.waitForSelector('#tab-why .steps li');
+  const why = await page.textContent('#tab-why');
+  ok('a click shows the chain', why.includes('Josiah Ellery died. Lloyd Ellery took 3/40') && why.includes('Lloyd Ellery died. Sonia Reid took 33/800'));
+  ok('the chain quotes the Act', why.includes('s.2(1), s.2(2)') && why.includes('not less than five years'));
+  ok('the chain lights a route in the tree', (await page.$$('#tree .flow')).length === 2);
+  await page.click('.tabs button[data-tab="papers"]');
+  const papers = await page.textContent('#tab-papers');
+  ok('papers: the missing ones', papers.includes('3 papers missing') && papers.includes('death certificate of Lloyd Ellery') && papers.includes('Blocks 6'));
+  await page.$eval('#year', (el) => { el.value = '2016'; el.dispatchEvent(new Event('input')); });
+  await page.waitForFunction(() => document.querySelector('#headline').textContent.startsWith('At the end of 2016'));
+  ok('year slider: 2016', (await page.textContent('#headline')).includes('8 owners'), await page.textContent('#headline'));
+  await page.click('.tabs button[data-tab="whatif"]');
+  await page.selectOption('#who', 'pearl-shaw');
+  await page.waitForFunction(() => document.querySelector('#headline').textContent.startsWith('If Pearl'));
+  ok('what if: Pearl Shaw', (await page.textContent('#headline')).includes(`${today} owners become 14`), await page.textContent('#headline'));
+  // freeze test: a banned shape gives no answer; the watchdog ends the worker and the page answers again
+  const t = Date.now();
+  const frozen = await page.evaluate(() => window.heir.raw('UNWIND range(1, 100000) AS a UNWIND range(1, 100000) AS b RETURN count(*) AS n'));
+  const after = await page.evaluate(async () => (await window.heir.ask('13-as-of'))[0].as_of);
+  ok('freeze test: stopped at 2 s, page answers after', frozen.timeout === true && String(after).startsWith('2026-12-01'), `${Date.now() - t} ms`);
+  ok('no script errors', errors.length === 0, errors.join(' | '));
+  const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await phone.goto(`http://127.0.0.1:${port}/index.html`);
+  await phone.waitForSelector('body[data-ready="1"]', { timeout: 30000 });
+  ok('phone width: no side scroll', (await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0);
+} finally { await browser.close(); srv.kill(); }
+process.exit(fails ? 1 : 0);

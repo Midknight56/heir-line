@@ -1,0 +1,392 @@
+// Heir Line try-it page. Every answer comes from a query file in queries/, run by Relate in a web worker.
+// The page never works out a share: the law lives in the Python engine, and its results are in seed.cypher.
+
+const PARCEL = 'family-land';
+const params = new URLSearchParams(location.search);
+if (params.get('palette')) document.documentElement.dataset.palette = params.get('palette');
+
+// ---------- Relate in a worker, with a 2 second watchdog ----------
+let worker, seq = 0, waiting = {}, seedText = '', ready = null;
+const texts = {};
+
+function startWorker() {
+  worker = new Worker('./worker.js', { type: 'module' });
+  worker.onmessage = (e) => { const f = waiting[e.data.id]; delete waiting[e.data.id]; f && f(e.data); };
+  ready = post({ op: 'init', seed: seedText }, 30000);
+  return ready;
+}
+async function send(msg, ms = 2000) {
+  await ready;                                   // a fresh worker loads the seed before it takes a query
+  return post(msg, ms);
+}
+function post(msg, ms) {
+  return new Promise((resolve) => {
+    const id = ++seq; waiting[id] = resolve;
+    setTimeout(() => {
+      if (!waiting[id]) return;
+      delete waiting[id];
+      worker.terminate();                       // no answer in time: end the worker, start a fresh one
+      window.__restarts = (window.__restarts || 0) + 1;
+      startWorker();
+      resolve({ ok: false, timeout: true });
+    }, ms);
+    worker.postMessage({ id, ...msg });
+  });
+}
+async function ask(file, p = null) {
+  const r = await send({ op: 'q', q: texts[file], params: p });
+  if (!r.ok) throw new Error(r.timeout ? 'no answer in 2 seconds' : (r.error || JSON.stringify(r.env && r.env.error)));
+  const { columns, rows } = r.env;
+  return rows.map((row) => Array.isArray(row) ? Object.fromEntries(columns.map((c, i) => [c, val(row[i])])) : mapVals(row));
+}
+function mapVals(o) { const out = {}; for (const k in o) out[k] = val(o[k]); return out; }
+function val(v) {
+  if (v && typeof v === 'object' && !Array.isArray(v)) {
+    if ('value' in v && Object.keys(v).length <= 2) return val(v.value);
+    if ('$date' in v) return v.$date;
+  }
+  if (Array.isArray(v)) return v.map(val);
+  return v;
+}
+window.heir = { ask, send, raw: (q) => send({ op: 'q', q }) };   // used by the page tests
+
+// ---------- small helpers ----------
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+function add(a, b) { const n = a[0] * b[1] + b[0] * a[1], d = a[1] * b[1], g = gcd(n, d); return [n / g, d / g]; }
+const fr = (f) => (f[1] === 1 ? String(f[0]) : `${f[0]}/${f[1]}`);
+const pct = (f) => { const p = (100 * f[0]) / f[1]; return (p >= 10 ? p.toFixed(0) : p >= 1 ? p.toFixed(1) : p.toFixed(2)) + '%'; };
+const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+const nice = (d) => { if (!d) return ''; const [y, m, dd] = String(d).slice(0, 10).split('-'); return `${+dd} ${MONTHS[+m - 1]} ${y}`; };
+const yearOf = (d) => (d ? String(d).slice(0, 4) : '');
+
+// ---------- state ----------
+const S = { people: {}, tree: [], couples: [], today: [], papers: [], asOf: '', colors: {}, selected: null, scenario: null, view: [] };
+const fullName = (n) => (S.people[n] ? `${S.people[n].given} ${S.people[n].family}` : n === 'the-crown' ? 'The Crown' : n);
+const firstName = (n) => (S.people[n] ? S.people[n].given : fullName(n));
+
+function holdersOf(rows) {
+  const by = {};
+  for (const r of rows) {
+    if (r.parcel && r.parcel !== PARCEL) continue;
+    const h = by[r.holder] || (by[r.holder] = { holder: r.holder, f: [0, 1], shares: [], marks: [] });
+    h.f = add(h.f, [r.num, r.den]);
+    if (r.share) h.shares.push(r.share);
+    for (const m of r.marks || []) if (!h.marks.includes(m)) h.marks.push(m);
+  }
+  return Object.values(by).sort((a, b) => b.f[0] / b.f[1] - a.f[0] / a.f[1] || a.holder.localeCompare(b.holder));
+}
+
+// ---------- the land bar ----------
+function drawBar(list, opts = {}) {
+  S.view = list;
+  const blocked = new Set(S.papers.flatMap((p) => p.holders));
+  const px = $('#bar').clientWidth || 800;
+  $('#bar').innerHTML = list.map((h) => {
+    const w = h.f[0] / h.f[1];
+    const label = w * px > 58 ? `<span>${esc(firstName(h.holder))}<small>${fr(h.f)}</small></span>` : '';
+    const cls = ['seg', S.selected && S.selected !== h.holder ? 'dim' : '', S.selected === h.holder ? 'on' : '',
+      opts.blocked && blocked.has(h.holder) ? 'blocked' : '', (opts.fresh || []).includes(h.holder) ? 'new' : ''].join(' ');
+    return `<button class="${cls}" role="listitem" data-holder="${esc(h.holder)}" style="flex-grow:${w};background-color:${S.colors[h.holder] || 'var(--muted)'}"
+      title="${esc(fullName(h.holder))}: ${fr(h.f)} (${pct(h.f)})" aria-label="${esc(fullName(h.holder))} holds ${fr(h.f)}">${label}</button>`;
+  }).join('');
+  $('#who-key').innerHTML = list.map((h) => `<button class="whochip${S.selected === h.holder ? ' on' : ''}" data-holder="${esc(h.holder)}">
+    <i style="background:${S.colors[h.holder] || 'var(--muted)'}"></i>${esc(fullName(h.holder))} <b>${fr(h.f)}</b></button>`).join('');
+  for (const b of document.querySelectorAll('.seg, .whochip')) b.onclick = () => select(b.dataset.holder);
+}
+
+// ---------- the family tree ----------
+function layoutTree() {
+  // Each blood relative heads a "unit": themselves plus partners and co-parents who have no parents in the record.
+  // A unit's children sit under it, in order of birth. Leaves are placed left to right; a unit is centred over them.
+  const names = Object.keys(S.people);
+  const parents = {}, kids = {}, partner = {};
+  for (const t of S.tree) { (parents[t.child] ||= []).push(t.parent); (kids[t.parent] ||= []).push(t.child); }
+  const link = (a, b) => { (partner[a] ||= new Set()).add(b); (partner[b] ||= new Set()).add(a); };
+  for (const c of S.couples) link(c.a, c.b);
+  for (const ps of Object.values(parents)) if (ps.length === 2) link(ps[0], ps[1]);
+  const born = (n) => String(S.people[n].born);
+  const W = 90, H = 38, GX = 6, GY = 34, pos = {};
+  const placed = new Set();
+  const unitOf = (n) => {
+    const out = [n], todo = [n];
+    while (todo.length) {
+      for (const q of partner[todo.pop()] || []) if (!parents[q] && !out.includes(q) && !placed.has(q)) { out.push(q); todo.push(q); }
+    }
+    return out;
+  };
+  let cursor = 30, depth = 0;
+  const place = (n, level) => {
+    const unit = unitOf(n);
+    unit.forEach((u) => placed.add(u));
+    depth = Math.max(depth, level);
+    const children = [...new Set(unit.flatMap((u) => kids[u] || []))].filter((c) => !placed.has(c)).sort((a, b) => born(a).localeCompare(born(b)));
+    const start = cursor;
+    for (const c of children) if (!placed.has(c)) place(c, level + 1);
+    const span = cursor - start;
+    const need = unit.length * (W + GX);
+    const left = span > need ? start + (span - need) / 2 : start;
+    if (span < need) cursor = start + need;
+    unit.forEach((u, i) => { pos[u] = { x: left + i * (W + GX), y: 12 + level * (H + GY) }; });
+  };
+  const roots = names.filter((n) => !parents[n]).sort((a, b) => born(a).localeCompare(born(b)));
+  for (const r of roots) if (!placed.has(r) && !(partner[r] && [...partner[r]].some((q) => parents[q]))) place(r, 0);
+  for (const n of names) if (!placed.has(n)) place(n, 0);
+  const gens = [...new Set(Object.values(pos).map((p) => (p.y - 12) / (H + GY)))].sort((a, b) => a - b);
+  return { pos, W, H, width: cursor + 10, height: 12 + (depth + 1) * (H + GY), gens, GY };
+}
+
+function drawTree(flows = []) {
+  const L = S.layout, { pos, W, H } = L;
+  const held = new Set(S.today.map((h) => h.holder));
+  const lit = new Set(flows.flatMap((f) => [f.from, f.to]));
+  const parts = [`<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>`];
+  L.gens.forEach((k) => parts.push(`<text class="gen" x="4" y="${12 + k * (H + L.GY) + H / 2 + 4}">${k + 1}</text>`));
+  for (const c of S.couples) {
+    const a = pos[c.a], b = pos[c.b];
+    if (a && b && a.y === b.y) parts.push(`<line class="wed" x1="${Math.min(a.x, b.x) + W}" y1="${a.y + H / 2}" x2="${Math.max(a.x, b.x)}" y2="${a.y + H / 2}"/>`);
+  }
+  for (const t of S.tree) {
+    const c = pos[t.child], p = pos[t.parent];
+    if (!c || !p) continue;
+    const my = (p.y + H + c.y) / 2;
+    parts.push(`<path class="kin" d="M${p.x + W / 2} ${p.y + H} V${my} H${c.x + W / 2} V${c.y}"/>`);
+  }
+  for (const [n, p] of Object.entries(pos)) {
+    const person = S.people[n];
+    const dead = !!person.died;
+    const cls = ['box', dead ? 'dead' : '', held.has(n) ? 'held' : '', S.selected === n ? 'on' : '', flows.length && !lit.has(n) ? 'faded' : ''].join(' ');
+    const life = dead ? `${yearOf(person.born)} to ${yearOf(person.died)}` : person.died_unknown ? `b. ${yearOf(person.born)}, not known` : `b. ${yearOf(person.born)}`;
+    const stroke = held.has(n) ? `style="stroke:${S.colors[n]}"` : '';
+    parts.push(`<g class="${cls}" data-person="${esc(n)}" transform="translate(${p.x},${p.y})"><title>${esc(person.body || fullName(n))}</title>
+      <rect width="${W}" height="${H}" rx="7" ${stroke}/>${held.has(n) ? `<rect width="6" height="${H}" rx="3" style="fill:${S.colors[n]};stroke:none"/>` : ''}
+      <text x="11" y="16">${esc(fullName(n))}</text><text class="d" x="11" y="30">${esc(life)}${person.will ? ', will' : ''}</text></g>`);
+  }
+  for (const f of flows) {
+    const a = pos[f.from], b = pos[f.to];
+    if (!a || !b) continue;
+    const x1 = a.x + W / 2, y1 = a.y + H, x2 = b.x + W / 2, y2 = b.y;
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 10;
+    const lx = x1 + (x2 >= x1 ? 6 : -6), anchor = x2 >= x1 ? 'start' : 'end';
+    parts.push(`<path class="flow" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2 - 2}"/><text class="flowtxt" text-anchor="${anchor}" x="${lx}" y="${y1 + 13}">${esc(f.label)}</text>`);
+  }
+  const svg = $('#tree');
+  svg.setAttribute('viewBox', `0 0 ${L.width} ${L.height}`);
+  const room = $('.tree-scroll').clientWidth;
+  const fit = room >= 0.78 * L.width;          // a little too wide: shrink to fit; much too wide (phones): scroll
+  svg.setAttribute('width', fit ? Math.min(room, L.width) : L.width);
+  svg.setAttribute('height', fit ? Math.round(L.height * Math.min(1, room / L.width)) : L.height);
+  svg.innerHTML = parts.join('');
+  for (const gEl of svg.querySelectorAll('.box')) gEl.onclick = () => select(gEl.dataset.person);
+  S.lastFlows = flows;
+}
+addEventListener('resize', () => { if (S.layout) drawTree(S.lastFlows || []); });
+
+// ---------- the panels ----------
+// Plain words for each rule, said beside the Act's own words. The Act's words are what count.
+const PLAIN = {
+  'JM-SPOUSE-SUM': 'The spouse first takes J$10,000 or one tenth of the estate, whichever is more.',
+  'JM-SPOUSE-RESIDUE': 'Then the spouse takes half of the rest when there is more than one child, or two thirds with one child.',
+  'JM-ISSUE': 'Children share equally. A child who died first is replaced by their own children.',
+  'JM-S4-5': 'A child who died first, but left children, still counts when the share of the spouse is worked out.',
+  'JM-PARENTS': 'With no spouse and no children, the parents take, in equal shares.',
+  'JM-OTHERS': 'With no spouse, children or parents: brothers and sisters of the whole blood come first.',
+  'JM-CROWN': 'With no relative at all, the land goes to the Crown.',
+  'JM-SPOUSE-DEF': 'A partner of five years or more, both single, counts as a spouse, once a Court says so.',
+  'JM-ISSUE-DEF': 'An adopted child counts as a child.',
+  'JM-MINOR': 'A share of someone under 18 is held for them until they are 18.',
+};
+const ORDER = ['JM-SPOUSE-SUM', 'JM-SPOUSE-RESIDUE', 'JM-SPOUSE-DEF', 'JM-ISSUE', 'JM-ISSUE-DEF', 'JM-PARENTS', 'JM-OTHERS', 'JM-CROWN', 'JM-S4-5'];
+async function showWhy(person) {
+  const box = $('#tab-why');
+  const h = S.today.find((x) => x.holder === person);
+  const p = S.people[person];
+  if (!h) {
+    box.innerHTML = `<h3>${esc(fullName(person))}</h3><p>${esc(p ? p.body : '')}</p><p class="muted">Holds no share of the land today.</p>`;
+    drawTree([]);
+    return;
+  }
+  const flows = [], blocks = [];
+  for (const share of h.shares) {
+    const steps = await ask('02-why-this-share', { share });
+    const items = steps.map((s) => {
+      flows.push({ from: s.death_of, to: s.holder, label: fr([s.num, s.den]) });
+      const rules = s.rules.map((r, i) => ({ r, sec: s.sections[i], w: s.words[i] }))
+        .filter((x, i, all) => all.findIndex((y) => y.r === x.r) === i)
+        .sort((a, b) => ORDER.indexOf(a.r) - ORDER.indexOf(b.r));
+      return `<li><div class="when">${nice(s.on)}</div>
+        <div class="what">${esc(fullName(s.death_of))} died. ${esc(fullName(s.holder))} took ${fr([s.num, s.den])} of the land.</div>
+        ${rules.map((x) => `<p class="plain">${esc(PLAIN[x.r] || '')}</p><blockquote>"${esc(x.w)}"<cite>${esc(x.sec)}</cite></blockquote>`).join('')}</li>`;
+    });
+    blocks.push(`<ol class="steps">${items.join('')}</ol>`);
+  }
+  const marks = h.marks.map((m) => `<span class="chip warn">${esc(m.replace(/ \(JM-[A-Z-]+\)/, ''))}</span>`).join('');
+  box.innerHTML = `<h3>Why ${esc(fullName(person))} holds ${fr(h.f)} (${pct(h.f)})</h3>${marks}
+    <p class="small muted">${h.shares.length > 1 ? 'Two lines of deaths lead to this person. ' : ''}Each step names the death, the share, and the words of the Act it follows.</p>
+    ${blocks.join('')}`;
+  drawTree(flows);
+  scrollTreeTo(person);
+}
+
+function scrollTreeTo(person) {
+  const p = S.layout.pos[person], box = $('.tree-scroll');
+  if (p && box.scrollWidth > box.clientWidth) box.scrollTo({ left: Math.max(0, p.x - box.clientWidth / 2), behavior: 'smooth' });
+}
+
+function showPapers() {
+  const total = S.paperCount;
+  const items = S.papers.map((p) => `<li><div class="miss">Missing: ${esc(paperLabel(p.paper))}</div>
+    <div>Blocks ${p.blocked_shares.length} of today's shares: ${[...new Set(p.holders)].map((h) => `<span class="chip">${esc(fullName(h))}</span>`).join('')}</div></li>`);
+  $('#tab-papers').innerHTML = `<h3>${S.papers.length} papers missing</h3>
+    <p class="small muted">A missing paper blocks every share that came through it. Striped shares on the bar are blocked. The other ${total - S.papers.length} papers the chains need are held.</p>
+    <ul class="list">${items.join('')}</ul>`;
+}
+function paperLabel(name) {
+  const kinds = { 'death-certificate': 'death certificate of', 'birth-certificate': 'birth certificate of', 'marriage-certificate': 'marriage certificate of',
+    'court-order-spouse': 'Court order naming the surviving spouse:', title: 'title for' };
+  const k = Object.keys(kinds).find((x) => name.startsWith(x + '-'));
+  const rest = name.slice(k.length + 1);
+  const who = rest.split('-').reduce((acc, w, i, a) => (i % 2 ? acc : acc.concat([`${a[i]}-${a[i + 1]}`])), []).map(fullName).join(' and ');
+  return `${kinds[k]} ${who}`;
+}
+
+function showHolders() {
+  let run = [0, 1];
+  let reached = false, group = [];
+  const rows = S.today.map((h) => {
+    run = add(run, h.f);
+    if (!reached) group.push(h.holder);
+    if (!reached && run[0] / run[1] > 0.5) reached = true;
+    return `<li><div class="row"><span class="dot" style="background:${S.colors[h.holder]}"></span><span>${esc(fullName(h.holder))}
+      ${h.marks.length ? `<br><span class="small muted">${esc(h.marks[0].replace(/ \(JM-[A-Z-]+\)/, ''))}</span>` : ''}</span>
+      <span class="num">${fr(h.f)}<br><span class="small muted">${pct(h.f)}</span></span></div>
+      <div class="run"><i style="width:${Math.min(100, (100 * run[0]) / run[1])}%"></i><b></b></div></li>`;
+  });
+  const gf = S.today.filter((h) => group.includes(h.holder)).reduce((a, h) => add(a, h.f), [0, 1]);
+  $('#tab-holders').innerHTML = `<h3>${S.today.length} holders today, biggest first</h3>
+    <p class="big">The smallest group holding more than half: <b>${group.map(firstName).join(' and ')}</b>, together ${fr(gf)}.</p>
+    <p class="small muted">The black tick is half the land. This page does not say who must sign a sale: the Act read here does not cover that.</p>
+    <ul class="list">${rows.join('')}</ul>`;
+}
+
+function showWhatIf() {
+  const living = S.today.filter((h) => S.people[h.holder] && !S.people[h.holder].died);
+  $('#tab-whatif').innerHTML = `<h3>What if a holder dies today with no will?</h3>
+    <label class="small muted" for="who">Pick a holder</label>
+    <select id="who"><option value="">Nobody: show today</option>${living.map((h) => `<option value="${esc(h.holder)}">${esc(fullName(h.holder))}</option>`).join('')}</select>
+    <div id="whatif-out"></div>`;
+  $('#who').onchange = (e) => runWhatIf(e.target.value);
+}
+async function runWhatIf(person) {
+  S.scenario = person || null;
+  $('#year').value = $('#year').max; setYearLabel();
+  if (!person) { $('#whatif-out').innerHTML = ''; drawBar(S.today); headline(); return; }
+  const rows = await ask('06-what-if', { scenario: `${person} dies` });
+  const replaced = new Set(rows.map((r) => r.replaces));
+  const keep = S.todayRows.filter((r) => r.parcel === PARCEL && !replaced.has(r.share));
+  const after = holdersOf([...keep, ...rows.filter((r) => r.parcel === PARCEL).map((r) => ({ ...r, share: null }))]);
+  for (const h of after) if (!S.colors[h.holder]) S.colors[h.holder] = `var(--s${(Object.keys(S.colors).length % 16) + 1})`;
+  const fresh = after.filter((h) => !S.today.find((t) => t.holder === h.holder)).map((h) => h.holder);
+  drawBar(after, { fresh });
+  $('#headline').innerHTML = `If ${esc(fullName(person))} dies today: <em>${S.today.length} owners become ${after.length}.</em>`;
+  $('#whatif-out').innerHTML = `<p class="big">Holders before: <b>${S.today.length}</b>. After: <b>${after.length}</b>.</p>
+    <ul class="list">${rows.filter((r) => r.parcel === PARCEL).map((r) => `<li><div class="row"><span class="dot" style="background:${S.colors[r.holder]}"></span>
+      <span>${esc(fullName(r.holder))}${fresh.includes(r.holder) ? ' <span class="chip">new</span>' : ''}${(r.marks || []).map((m) => `<br><span class="small muted">${esc(m.replace(/ \(JM-[A-Z-]+\)/, ''))}</span>`).join('')}</span>
+      <span class="num">+${fr([r.num, r.den])}</span></div></li>`).join('')}</ul>
+    <p class="small muted">Worked out by the same law engine when the record was built. Nothing is saved.</p>`;
+}
+
+// ---------- year slider ----------
+function setYearLabel() {
+  const y = +$('#year').value;
+  $('#year-label').textContent = y >= +$('#year').max ? 'today' : `the end of ${y}`;
+}
+async function showYear() {
+  setYearLabel();
+  const y = +$('#year').value;
+  if (S.scenario) { $('#who').value = ''; S.scenario = null; $('#whatif-out').innerHTML = ''; }
+  if (y >= +$('#year').max) { drawBar(S.today, { blocked: true }); headline(); return; }
+  const rows = await ask('05-held-in-year', { day: `${y}-12-31` });
+  const list = holdersOf(rows);
+  drawBar(list);
+  $('#headline').innerHTML = `At the end of ${y}: <em>${list.length} ${list.length === 1 ? 'owner' : 'owners'}.</em> Today: ${S.today.length}.`;
+}
+function headline() {
+  $('#headline').innerHTML = `${S.firstCount} owner${S.firstCount === 1 ? '' : 's'} in ${S.firstYear}. <em>${S.today.length} owners today.</em>`;
+}
+
+// ---------- selection and tabs ----------
+function tab(name) {
+  for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
+  for (const t of document.querySelectorAll('.tab')) t.hidden = t.id !== `tab-${name}`;
+  drawBar(S.view, { blocked: name === 'papers' || !S.scenario });
+}
+async function select(person) {
+  S.selected = S.selected === person ? null : person;
+  tab('why');
+  if (!S.selected) { $('#tab-why').innerHTML = whyIntro(); drawTree([]); drawBar(S.view, { blocked: true }); return; }
+  drawBar(S.view, { blocked: true });
+  await showWhy(person);
+}
+const whyIntro = () => `<h3>Tap a share or a person</h3><p>You will see the chain of deaths behind their share, and the words of the Act at each step.</p>
+  <p class="small muted">Try Sonia Reid: her share depends on a Court order that is missing.</p>`;
+
+// ---------- start ----------
+async function main() {
+  const list = await (await fetch('queries/index.json')).json();
+  await Promise.all(list.map(async (f) => { texts[f.replace('.cypher', '')] = await (await fetch(`queries/${f}`)).text(); }));
+  seedText = await (await fetch('seed.cypher')).text();
+  const t0 = performance.now();
+  await startWorker();
+  for (const p of await ask('11-people')) S.people[p.name] = p;
+  S.tree = await ask('09-family-tree');
+  S.couples = await ask('12-couples');
+  S.asOf = (await ask('13-as-of'))[0].as_of;
+  const parcels = await ask('14-parcels');
+  S.todayRows = await ask('01-holders-today');
+  S.today = holdersOf(S.todayRows);
+  S.papers = await ask('03-missing-papers');
+  const counts = await ask('07-counts');
+  const rels = await ask('08-relationship-counts');
+  S.paperCount = (counts.find((c) => c.label === 'Paper') || { n: 0 }).n;
+  const land = parcels.find((p) => p.name === PARCEL);
+  // colours: every holder ever, in order of their first share
+  const ever = await ask('05-held-in-year', { day: '9999-12-31' });
+  const order = [];
+  for (const y of [land.from.slice(0, 4), 2015, 2016, 2020, 2022, 2023, 2024, 2025, 2026]) {
+    for (const r of await ask('05-held-in-year', { day: `${y}-12-31` })) if (r.parcel === PARCEL && !order.includes(r.holder)) order.push(r.holder);
+  }
+  for (const r of ever) if (!order.includes(r.holder)) order.push(r.holder);
+  order.forEach((h, i) => { S.colors[h] = `var(--s${(i % 16) + 1})`; });
+
+  const firstYear = 2014;
+  S.firstYear = firstYear;
+  S.firstCount = holdersOf(await ask('05-held-in-year', { day: `${firstYear}-12-31` })).length;
+  $('#year').min = firstYear; $('#year').max = yearOf(S.asOf); $('#year').value = yearOf(S.asOf);
+  $('#parcel-line').textContent = `${land.title}, ${land.size}, ${land.district}, ${land.parish}. An invented family.`;
+  $('#law-line').textContent = `Law: The Intestates' Estates and Property Charges Act (Jamaica), read 3 December 2026. Shares worked out as of ${nice(S.asOf)}.`;
+  const nodes = counts.reduce((a, c) => a + c.n, 0), links = rels.reduce((a, c) => a + c.n, 0);
+  $('#graph-line').textContent = `${nodes} nodes and ${links} relationships, loaded from seed.cypher into Relate running in your browser in ${Math.round(performance.now() - t0)} ms. No server.`;
+
+  const pen = parcels.filter((p) => p.name !== PARCEL);
+  const penRows = S.todayRows.filter((r) => r.parcel !== PARCEL);
+  $('#other').innerHTML = `<h2>Other land</h2>` + pen.map((p) => {
+    const r = penRows.find((x) => x.parcel === p.name);
+    return `<p><b>${esc(p.title)}</b>, ${esc(p.size)}. First held by ${esc(fullName(p.first))} from ${yearOf(p.from)}.
+      ${r ? `Held today by ${esc(fullName(r.holder))}${S.people[r.holder].died ? `, who died ${nice(S.people[r.holder].died)}` : ''}. ${(r.marks || []).map((m) => `<span class="chip warn">${esc(m)}</span>`).join('')}` : ''}</p>`;
+  }).join('');
+
+  S.layout = layoutTree();
+  headline();
+  drawBar(S.today, { blocked: true });
+  drawTree([]);
+  $('#tab-why').innerHTML = whyIntro();
+  showPapers(); showHolders(); showWhatIf();
+  scrollTreeTo(parcels.find((p) => p.name === PARCEL).first);
+  for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => tab(b.dataset.tab);
+  $('#year').oninput = () => showYear();
+  document.body.dataset.ready = '1';
+}
+
+main().catch((e) => { $('#headline').textContent = 'The record did not load: ' + e.message; document.body.dataset.ready = 'error'; });
