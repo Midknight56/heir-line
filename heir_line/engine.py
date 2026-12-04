@@ -23,6 +23,7 @@ MARK_COURT = 'needs a Court order declaring the surviving spouse'
 MARK_COURT_OTHER = 'depends on a Court order declaring the surviving spouse: without it, this share is larger'
 MARK_COURT_LINE = 'came through a share that depends on a Court order declaring the surviving spouse'
 MARK_CHILD_DIED = 'died under 18 and unmarried: not handled (N3); not split'
+MARK_TWO_PARTNERS = 'more than one partner could count as the spouse, and the Act regards only one (s.2(2)(a), N12); not split'
 MARK_ONE_PARENT = 'one parent is not in this record: whole and half blood cannot be told apart (N10); not split'
 
 
@@ -87,10 +88,11 @@ class Family:
                 continue                       # s.2(1): the five years must be "immediately preceding" the death
             if [s for s in self.married_on(q, day) if self.alive(s, day)]:
                 continue                       # q is married to a living person: not "single"
-            found.append(q)
+            if q not in found:                 # the same couple given twice is one partner
+                found.append(q)
         if len(found) == 1:                    # s.2(2)(a): "only one such person shall be so regarded"
             return found[0], True
-        return None, False
+        return (None, 'many') if found else (None, False)
 
     def has_line_alive(self, p, day):
         return any(self.alive(c, day) or self.has_line_alive(c, day) for c in self.kids.get(p, []))
@@ -157,6 +159,8 @@ def split_estate(family, dead, day, value):
                 give(heir, p, own)
 
     spouse, by_partner = f.spouse(dead, day)
+    if by_partner == 'many':
+        return Split({}, {}, [MARK_TWO_PARTNERS])                     # N12: refused before any split
     kids = f.kids.get(dead, [])
     issue = f.stocks(kids, day)                                     # JM-ISSUE, JM-ISSUE-DEF (adopted links count)
     parents = [p for p in f.parents.get(dead, []) if f.alive(p, day)]

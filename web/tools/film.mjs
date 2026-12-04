@@ -61,7 +61,7 @@ try {
   say('One missing death certificate blocks 6 people at once. The striped part of the bar is what it holds up.');
   await point('#tab-papers li:last-child'); await wait(4200);
   // 4. what if
-  say('What if Pearl Shaw dies today, with no will?');
+  say('What if Pearl Shaw dies on 1 December 2026, with no will?');
   await click('.tabs button[data-tab="whatif"]'); await wait(800);
   await point('#who'); await page.selectOption('#who', 'pearl-shaw'); await wait(3400);
   say('12 holders become 14. Tap the adopted son: the Why tab follows his new share.');

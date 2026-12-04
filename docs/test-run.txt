@@ -5,7 +5,7 @@ Command: python -I tools/guard.py --mem-mb 3000 --secs 400 -- python -m pytest -
 platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- .venv\Scripts\python.exe
 cachedir: .pytest_cache
 rootdir: D:\Projects\relate-entries\heir-line
-collecting ... collected 59 items
+collecting ... collected 62 items
 
 tests/test_engine_js.py::test_js_engine_matches_python PASSED
 tests/test_law_cases.py::test_law_case[spouse and two children] PASSED
@@ -59,17 +59,19 @@ PASS why uses the year: Josiah in 2014 shows his first holding Why Josiah Ellery
     1 August 1961
           Jo
 PASS what if: only holders known to be alive are offered 
-PASS why follows a what if chosen after it Why Sonia Reid would hold 33/800 (4.1%) if Pearl Shaw dies today
-PASS papers follow the what if: her new shares need proof of her death 3 papers missing if Pearl Shaw dies today
+PASS why follows a what if chosen after it Why Sonia Reid would hold 33/800 (4.1%) if Pearl Shaw dies on 1 December 2026
+PASS papers follow the what if: her new shares need proof of her death 3 papers missing if Pearl Shaw dies on 1 December 2026
     A missing paper blocks every share that came through it. The striped part of the bar is the part it blocks.
-    Missing: Court order naming the surviving 
-PASS what if: Pearl Shaw If Pearl Shaw dies today: 12 holders become 14.
-PASS why uses the what if: Dane reaches the adoption rule Why Dane Shaw would hold 27/1600 (1.7%) if Pearl Shaw dies today
+    Missing: Court order naming t
+PASS what if: Pearl Shaw If Pearl Shaw dies on 1 December 2026: 12 holders become 14.
+PASS the stripes follow the what if with no tab click 
+PASS why uses the what if: Dane reaches the adoption rule Why Dane Shaw would hold 27/1600 (1.7%) if Pearl Shaw dies on 1 December 2026
     Each step names the death, the share, and the words of the Act it follows.
-    1 August 196
+   
 PASS what if: Andre is refused, not split Not worked out.
       This person is under 18 and unmarried. A child who dies under 18 and unmarried is a case this tool does not handle (N3 in the rules file).
-PASS freeze test: stopped at 2 s, page answers after 2160 ms
+PASS freeze test: stopped at 2 s, page answers after 2411 ms
+PASS freeze test: two stalled questions at once, both end and the page answers after 
 PASS form bad path: an empty form says what to fix 
 PASS form: the example gives dated shares 
     Modeled shares of Bailey yard (example) as of 4 December 2026
@@ -94,6 +96,13 @@ PASS form check: a death before a birth Fix these first:People, row 3 (Ruth Bail
 PASS form check: two marriages at once Fix these first:Marriages, row 2: Paul Bailey is married to two people at once (rows 1 and 2).
 PASS form check: a couple that ends before it starts Fix these first:Lived together, row 1: It ends before it starts.
 PASS form check: a case the rules here do not cover Fix these first:Before you start: Gifts made in life and counted against a share are not handled here (N2 in the rules file). These shares cannot be worked out with this page.
+PASS form check: the same couple twice Fix these first:Lived together, row 2: The same couple is given twice (rows 1 and 2).
+PASS form check: two partners who could each count as the spouse Fix these first:Lived together, row 2: Grace Bailey had more than one partner who could count as the spouse at the death (Paul Bailey, Lee Brown). The Act regards only one (s.2(2)(a)), and this page c
+PASS form check: a marriage before a birth Fix these first:Marriages, row 1: Grace Bailey was born 1 May 1940, after this starts.Marriages, row 1: Paul Bailey was born 2 February 1938, after this starts.
+PASS form check: a couple that starts after a death Fix these first:Lived together, row 1: Mark Bailey died 9 September 2019, before this starts.
+PASS form: a remarriage after a spouse died is accepted  Modeled shares of Bailey yard (example) as of 4 December 2026 Assumption: the land is the whole estate, worth J$2,000,000, with no debts or costs. Worked out by the rules in this page, from what you 
+PASS form: the court for each estate, from its own value r property, debts or costs.Estate of Grace Bailey (died 3 March 2021), J$4,000,000 of this land: the Supreme Court (estates over J$3,000,000).Estate of Paul Bailey (died 1 January 2023), J$2,200,000 of this land: court needs confirmation: the saved page names no court for an estate between J$1,500,000 and J$3,000,000 (agd.gov.jm/agd-services/administration-of-estates/). When a beneficiary is under 18, the Administrator-General's Department (agd.gov.jm) is the one named to run the estate, and anyone else needs an Order of the Court to do it. These words are from the Department's own pages, saved with this page (agd.gov.jm/agd-services/administration-of-estates/). Print the shares and the list
+PASS form: a small estate goes to the Resident Magistrate court e parish where the deceased last lived (estates of J$1,500,000 or less). When a beneficiary is under 18, the Administrator-General's Department (agd.gov.jm) is the one named to run the estate, and anyone else needs an Order of the Court to do it. These words are from the Department's own pages, saved with this page (agd.gov.jm/agd-services/administration-of-estates/). Print the shares and the list
 PASS form: a couple that split before the death gets no spouse share  Modeled shares of Bailey yard (example) as of 4 December 2026 Assumption: the land is the whole estate, worth J$2,000,000, with no debts or costs. Worked out by the rules in this page, from what you 
 PASS form: a couple still together at the death needs a Court order, and so does every other share  Modeled shares of Bailey yard (example) as of 4 December 2026 Assumption: the land is the whole estate, worth J$2,000,000, with no debts or costs. Worked out by the rules in this page, from what you 
 PASS form: shares on a date before the death show the first owner only  Modeled shares of Bailey yard (example) as of 1 June 2020 Assumption: the land is the whole estate, worth J$2,000,000, with no debts or costs. Worked out by the rules in this page, from what you type
@@ -141,6 +150,7 @@ tests/test_store.py::test_no_real_people PASSED
 tests/test_store.py::test_adoption_rule_only_on_the_adopted_line PASSED
 tests/test_store.py::test_holders_query_keeps_only_shares_held_on_the_record_date PASSED
 tests/test_store.py::test_the_graph_holds_exactly_the_rules_in_the_rules_file PASSED
+tests/test_store.py::test_check_counts_only_a_marriage_made_before_the_death PASSED
 tests/test_timeline.py::test_spouse_sum_once_per_estate_across_two_parcels PASSED
 tests/test_timeline.py::test_spouse_sum_once_when_one_person_holds_two_shares_of_one_parcel PASSED
 tests/test_timeline.py::test_a_child_who_dies_under_18_and_unmarried_is_refused_before_any_split PASSED
@@ -148,6 +158,8 @@ tests/test_timeline.py::test_half_blood_with_one_parent_unknown_is_refused_befor
 tests/test_timeline.py::test_andre_what_if_is_refused PASSED
 tests/test_timeline.py::test_a_court_order_for_a_partner_marks_every_branch_it_changes PASSED
 tests/test_timeline.py::test_cohabitation_that_ended_before_the_death_does_not_count PASSED
+tests/test_timeline.py::test_a_partner_given_twice_counts_once PASSED
+tests/test_timeline.py::test_two_partners_who_could_each_count_as_spouse_are_refused PASSED
 
-============================= 59 passed in 17.76s =============================
-guard: exit 0, peak 696 MB
+============================= 62 passed in 38.50s =============================
+guard: exit 0, peak 644 MB

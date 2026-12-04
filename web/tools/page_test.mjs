@@ -55,8 +55,8 @@ try {
   await page.waitForSelector('#tab-why .steps li');
   await page.click('.tabs button[data-tab="whatif"]');
   await page.selectOption('#who', 'pearl-shaw');
-  await page.waitForFunction(() => document.querySelector('#tab-why h3').textContent.includes('if Pearl Shaw dies today'), null, { timeout: 5000 }).catch(() => {});
-  ok('why follows a what if chosen after it', (await page.textContent('#tab-why h3')).includes('if Pearl Shaw dies today'), await page.textContent('#tab-why h3'));
+  await page.waitForFunction(() => document.querySelector('#tab-why h3').textContent.includes('if Pearl Shaw dies on 1 December 2026'), null, { timeout: 5000 }).catch(() => {});
+  ok('why follows a what if chosen after it', (await page.textContent('#tab-why h3')).includes('if Pearl Shaw dies on 1 December 2026'), await page.textContent('#tab-why h3'));
   await page.click('.tabs button[data-tab="papers"]');
   const wp = await page.textContent('#tab-papers');
   ok('papers follow the what if: her new shares need proof of her death', wp.includes('death certificate of Pearl Shaw') && wp.includes('Dane Shaw'), wp.slice(0, 200));
@@ -66,10 +66,12 @@ try {
   await page.selectOption('#who', 'pearl-shaw');
   await page.waitForFunction(() => document.querySelector('#headline').textContent.startsWith('If Pearl'));
   ok('what if: Pearl Shaw', (await page.textContent('#headline')).includes(`${today} holders become 14`), await page.textContent('#headline'));
+  await page.waitForFunction(() => document.querySelectorAll('#bar .seg .blk').length > 0, null, { timeout: 5000 }).catch(() => {});
+  ok('the stripes follow the what if with no tab click', (await page.$$('#bar .seg .blk')).length > 0);
   await page.click('.seg[data-holder="dane-shaw"]');
   await page.waitForFunction(() => document.querySelector('#tab-why h3').textContent.includes('Dane'));
   const dw = await page.textContent('#tab-why');
-  ok('why uses the what if: Dane reaches the adoption rule', dw.includes('if Pearl Shaw dies today') && dw.includes('An adopted child counts as a child') && dw.includes('Pearl Shaw died'), dw.slice(0, 160));
+  ok('why uses the what if: Dane reaches the adoption rule', dw.includes('if Pearl Shaw dies on 1 December 2026') && dw.includes('An adopted child counts as a child') && dw.includes('Pearl Shaw died'), dw.slice(0, 160));
   await page.click('.seg[data-holder="dane-shaw"]');
   await page.click('.tabs button[data-tab="whatif"]');
   await page.selectOption('#who', 'andre-ellery');
@@ -81,6 +83,9 @@ try {
   const frozen = await page.evaluate(() => window.heir.raw('UNWIND range(1, 100000) AS a UNWIND range(1, 100000) AS b RETURN count(*) AS n'));
   const after = await page.evaluate(async () => (await window.heir.ask('13-as-of'))[0].as_of);
   ok('freeze test: stopped at 2 s, page answers after', frozen.timeout === true && String(after).startsWith('2026-12-01'), `${Date.now() - t} ms`);
+  const two = await page.evaluate(() => Promise.all([1, 2].map(() => window.heir.raw('UNWIND range(1, 100000) AS a UNWIND range(1, 100000) AS b RETURN count(*) AS n'))));
+  const after2 = await page.evaluate(async () => (await window.heir.ask('13-as-of'))[0].as_of);
+  ok('freeze test: two stalled questions at once, both end and the page answers after', two.every((r) => r.ok === false) && String(after2).startsWith('2026-12-01'));
   // the form for your own family land (kept in this browser)
   await page.click('#mine-go');
   ok('form bad path: an empty form says what to fix', (await page.textContent('#mine-out')).includes('Fix these first') && (await page.textContent('#mine-out')).includes('Pick the first owner'));
@@ -92,7 +97,7 @@ try {
   ok('form: each share names the death and the section', mo.includes('Grace Bailey died 3 March 2021') && mo.includes('Item 1(b)') && mo.includes('s.4(5)'));
   const mp = await page.textContent('#mine-papers');
   ok('form: papers to bring, missing, not sure', mp.includes('Bring these (3)') && mp.includes('Death certificate of Grace Bailey') && mp.includes('missing (1)')
-    && mp.includes('Birth certificate of Mark Bailey') && mp.includes('Blocks the shares of Kim Bailey') && mp.includes('not sure (3)'), mp.slice(0, 300));
+    && mp.includes('Birth certificate of Mark Bailey') && mp.includes('Blocks: Kim Bailey 9/40') && mp.includes('not sure (3)'), mp.slice(0, 300));
   await page.selectOption('[data-paper="birth-certificate-p4"]', 'held');
   await page.waitForFunction(() => document.querySelector('#mine-papers').textContent.includes('missing (0)'));
   ok('form: marking a paper held moves it to the list to bring', (await page.textContent('#mine-papers')).includes('Bring these (4)'));
@@ -120,6 +125,18 @@ try {
   await bad('two marriages at once', { ...EX, marriages: [...EX.marriages, { a: 'p2', b: 'p3', from: '1990-01-01', to: '' }] }, ['Marriages, row 2', 'Paul Bailey']);
   await bad('a couple that ends before it starts', { ...EX, marriages: [], partners: [{ a: 'p1', b: 'p2', from: '2010-01-01', to: '2005-01-01' }] }, ['Lived together, row 1']);
   await bad('a case the rules here do not cover', { ...EX, scope: { gifts: true } }, ['Before you start', 'Gifts made in life']);
+  const LEE = { id: 'p6', name: 'Lee Brown', born: '1945-01-01', died: '', will: false, unknown: false };
+  await bad('the same couple twice', { ...EX, marriages: [], partners: [{ a: 'p1', b: 'p2', from: '2000-01-01', to: '' }, { a: 'p2', b: 'p1', from: '2000-01-01', to: '' }] }, ['Lived together, row 2', 'twice']);
+  await bad('two partners who could each count as the spouse', { ...EX, people: [...EX.people, LEE], marriages: [], partners: [{ a: 'p1', b: 'p2', from: '2000-01-01', to: '' }, { a: 'p1', b: 'p6', from: '2001-01-01', to: '' }] }, ['Lived together', 'Grace Bailey', 'more than one partner']);
+  await bad('a marriage before a birth', { ...EX, marriages: [{ a: 'p1', b: 'p2', from: '1935-01-01', to: '' }] }, ['Marriages, row 1', 'Grace Bailey was born']);
+  await bad('a couple that starts after a death', { ...EX, people: [...EX.people, LEE], partners: [{ a: 'p4', b: 'p6', from: '2020-01-01', to: '' }] }, ['Lived together, row 1', 'Mark Bailey died']);
+  const re = await tryMine({ ...EX, people: [...EX.people, LEE], marriages: [...EX.marriages, { a: 'p2', b: 'p6', from: '2022-05-01', to: '' }] });
+  ok('form: a remarriage after a spouse died is accepted', re.text.includes('Modeled shares') && re.text.includes('11/20'), re.text.slice(0, 200));
+  const two4 = await tryMine({ ...EX, parcel: { ...EX.parcel, value: '4000000' }, people: EX.people.map((x) => (x.id === 'p2' ? { ...x, died: '2023-01-01' } : x)) });
+  ok('form: the court for each estate, from its own value', two4.text.includes('Estate of Grace Bailey') && two4.text.includes('J$4,000,000') && two4.text.includes('Supreme Court')
+    && two4.text.includes('Estate of Paul Bailey') && two4.text.includes('J$2,200,000') && two4.text.includes('court needs confirmation') && two4.text.includes('agd.gov.jm/agd-services/administration-of-estates'), two4.text.slice(-700));
+  const small = await tryMine({ ...EX, parcel: { ...EX.parcel, value: '1000000' } });
+  ok('form: a small estate goes to the Resident Magistrate court', small.text.includes('Estate of Grace Bailey') && small.text.includes('Resident Magistrate'), small.text.slice(-400));
   const ended = await tryMine({ ...EX, marriages: [], partners: [{ a: 'p1', b: 'p2', from: '2000-01-01', to: '2015-01-01' }] });
   ok('form: a couple that split before the death gets no spouse share', ended.text.includes('Modeled shares') && !ended.text.includes('Paul Bailey1') && ended.text.includes('Ruth Bailey') && ended.text.includes('1/2'), ended.text.slice(0, 200));
   const still = await tryMine({ ...EX, marriages: [], partners: [{ a: 'p1', b: 'p2', from: '2000-01-01', to: '' }] });
@@ -130,7 +147,7 @@ try {
   ok('form: a value with cents is worked out', cents.text.includes('Modeled shares') && cents.text.includes('11/20'), cents.text.slice(0, 200));
   const pr = await tryMine({ ...EX, papers: { ...EX.papers, 'death-certificate-p1': 'missing' } });
   ok('form: a missing death certificate shows the other proof and where to get it', pr.text.includes('Affidavit in Proof of Death') && pr.text.includes('Registrar General'), pr.text.slice(0, 300));
-  ok('form: the title says which shares it blocks', (await tryMine({ ...EX, papers: { ...EX.papers, 'title-land': 'missing' } })).text.includes('Blocks the shares of Paul Bailey'));
+  ok('form: the title says which shares it blocks', (await tryMine({ ...EX, papers: { ...EX.papers, 'title-land': 'missing' } })).text.includes('Blocks: Paul Bailey 11/20, Ruth Bailey 9/40, Kim Bailey 9/40'));
   ok('no script errors', errors.length === 0, errors.join(' | '));
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await phone.goto(`http://127.0.0.1:${port}/index.html`);

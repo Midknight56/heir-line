@@ -111,3 +111,22 @@ def test_cohabitation_that_ended_before_the_death_does_not_count():
                {'L': {'value': 1000000}}, [('x', 'L', '1990-01-01')])
     f['partners'] = [['x', 'p', '2010-01-01', '2019-01-01']]
     assert held(timeline.run(f)) == {'a': Fraction(1)}
+
+
+def test_a_partner_given_twice_counts_once():
+    # The same couple typed twice is one partner. x dies 2020 (estate J$1,000,000), partner p since 2010, children a, b.
+    # Item 1(b): p takes J$100,000 = 1/10, then half of the rest (9/20) as there is more than one child: p 11/20.
+    f = family({'x': P('1950-01-01', '2020-06-01'), 'p': P('1955-01-01'), 'a': P('1975-01-01'), 'b': P('1977-01-01')},
+               [('a', 'x'), ('b', 'x')], (), {'L': {'value': 1000000}}, [('x', 'L', '1990-01-01')])
+    f['partners'] = [['x', 'p', '2010-01-01', None], ['p', 'x', '2010-01-01', None]]
+    assert held(timeline.run(f))['p'] == Fraction(11, 20)
+
+
+def test_two_partners_who_could_each_count_as_spouse_are_refused():
+    # s.2(2)(a): "only one such person shall be so regarded". The engine cannot pick one, so it does not split (N12).
+    f = family({'x': P('1950-01-01', '2020-06-01'), 'p': P('1955-01-01'), 'q': P('1956-01-01'), 'a': P('1975-01-01')},
+               [('a', 'x')], (), {'L': {'value': 1000000}}, [('x', 'L', '1990-01-01')])
+    f['partners'] = [['x', 'p', '2010-01-01', None], ['x', 'q', '2012-01-01', None]]
+    shares = timeline.run(f)
+    assert held(shares) == {'x': Fraction(1)}
+    assert any('N12' in m for s in shares for m in s['marks'])

@@ -187,6 +187,7 @@ def test_holders_query_keeps_only_shares_held_on_the_record_date():
                      "MATCH (s:Share {name: 's0'}), (p:Person {name: 'b'}), (l:Parcel) CREATE (s)-[:HELD_BY]->(p), (s)-[:OF]->(l)"]:
             c.execute(stmt)
         assert ask.run(c, '01-holders-today') == []
+        assert ask.run(c, '04-who-must-sign', parcel='land') == []      # round 3: query 04 needs the same filter
 
 
 def test_the_graph_holds_exactly_the_rules_in_the_rules_file(built):
@@ -194,3 +195,14 @@ def test_the_graph_holds_exactly_the_rules_in_the_rules_file(built):
     for path in (built['notes'], os.path.join(ROOT, 'store', 'family.rl')):   # a fresh build, and the store in the repo
         with store.connect(path, read_only=True) as c:
             assert sorted(r['n'] for r in store.q(c, "MATCH (x:Rule) RETURN x.name AS n")) == want, path
+
+
+def test_check_counts_only_a_marriage_made_before_the_death(copy_of):
+    # N3 is a child who dies under 18 AND unmarried. A marriage that starts after the death does not make them married.
+    path = copy_of()
+    with store.connect(path) as c:
+        store.q(c, "MATCH (p:Person {name: 'ava-ellery'}) SET p.died = date('2026-06-01')")
+        store.q(c, "MATCH (a:Person {name: 'ava-ellery'}), (b:Person {name: 'liam-ellery'}) "
+                   "CREATE (a)-[:MARRIED_TO {from: date('2026-07-01')}]->(b)")
+    with store.connect(path, read_only=True) as c:
+        assert 'died under 18 and unmarried (N3, not handled): ava-ellery' in check.findings(c)

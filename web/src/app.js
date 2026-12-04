@@ -320,9 +320,9 @@ function showHolders() {
 
 function showWhatIf() {
   const living = S.today.filter((h) => S.scenarios[h.holder]);   // one what-if per holder known to be alive (build.py)
-  $('#tab-whatif').innerHTML = `<h3>What if a holder dies today with no will?</h3>
+  $('#tab-whatif').innerHTML = `<h3>What if a holder dies on ${nice(S.asOf)} with no will?</h3>
     <label class="small muted" for="who">Pick a holder</label>
-    <select id="who"><option value="">Nobody: show today</option>${living.map((h) => `<option value="${esc(h.holder)}">${esc(fullName(h.holder))}</option>`).join('')}</select>
+    <select id="who"><option value="">Nobody: show the record</option>${living.map((h) => `<option value="${esc(h.holder)}">${esc(fullName(h.holder))}</option>`).join('')}</select>
     <div id="whatif-out"></div>`;
   $('#who').onchange = (e) => runWhatIf(e.target.value);
 }
@@ -332,13 +332,14 @@ async function runWhatIf(person) {
   if (!person) { $('#whatif-out').innerHTML = ''; todayView(); return; }
   const refused = (S.scenarios[person] || {}).refused;
   if (refused) {
-    S.when = { text: `if ${fullName(person)} dies today`, verb: 'would hold' };
+    S.when = { text: `if ${fullName(person)} dies on ${nice(S.asOf)}`, verb: 'would hold' };
     drawBar(S.today);
-    $('#headline').innerHTML = `If ${esc(fullName(person))} dies today: <em>not worked out.</em>`;
+    $('#headline').innerHTML = `If ${esc(fullName(person))} dies on ${nice(S.asOf)}: <em>not worked out.</em>`;
     $('#status-line').textContent = '';
     $('#whatif-out').innerHTML = `<p class="big">Not worked out.</p>
       <p>${esc(refusalText(refused))}</p><p class="small muted">No share is shown rather than a wrong one. The bar shows the shares as of ${nice(S.asOf)}.</p>`;
     await refreshPapers();
+    drawBar(S.today, { blocked: true });
     if (S.selected) await showWhy(S.selected);
     return;
   }
@@ -348,9 +349,9 @@ async function runWhatIf(person) {
   const after = holdersOf([...keep, ...rows.filter((r) => r.parcel === PARCEL)]);   // scenario share ids kept: Why can follow them
   for (const h of after) if (!S.colors[h.holder]) S.colors[h.holder] = `var(--s${(Object.keys(S.colors).length % 16) + 1})`;
   const fresh = after.filter((h) => !S.today.find((t) => t.holder === h.holder)).map((h) => h.holder);
-  S.when = { text: `if ${fullName(person)} dies today`, verb: 'would hold' };
+  S.when = { text: `if ${fullName(person)} dies on ${nice(S.asOf)}`, verb: 'would hold' };
   drawBar(after, { fresh });
-  $('#headline').innerHTML = `If ${esc(fullName(person))} dies today: <em>${S.today.length} holders become ${after.length}.</em>`;
+  $('#headline').innerHTML = `If ${esc(fullName(person))} dies on ${nice(S.asOf)}: <em>${S.today.length} holders become ${after.length}.</em>`;
   statusLine(after);
   $('#whatif-out').innerHTML = `<p class="big">Holders before: <b>${S.today.length}</b>. After: <b>${after.length}</b>.</p>
     <ul class="list">${rows.filter((r) => r.parcel === PARCEL).map((r) => `<li><div class="row"><span class="dot" style="background:${S.colors[r.holder]}"></span>
@@ -358,6 +359,7 @@ async function runWhatIf(person) {
       <span class="num">+${fr([r.num, r.den])}</span></div></li>`).join('')}</ul>
     <p class="small muted">Worked out by the same law engine when the record was built. Nothing is saved. Tap a new holder on the bar to see the rule behind their share.</p>`;
   await refreshPapers();
+  drawBar(after, { fresh, blocked: true });                // the stripes need the papers of this view
   if (S.selected) await showWhy(S.selected);
 }
 function refusalText(r) {
@@ -381,6 +383,7 @@ async function showYear() {
   S.when = { text: `at the end of ${y}`, verb: 'held' };
   drawBar(list);
   await refreshPapers();
+  drawBar(list, { blocked: true });
   $('#headline').innerHTML = `At the end of ${y}: <em>${list.length} ${list.length === 1 ? 'holder' : 'holders'} of modeled shares.</em> As of ${nice(S.asOf)}: ${S.today.length}.`;
   $('#status-line').textContent = '';
   if (S.selected) await showWhy(S.selected);
@@ -460,7 +463,7 @@ async function main() {
   $('#parcel-line').textContent = `${land.title}, ${land.size}, ${land.district}, ${land.parish}. An invented family.`;
   $('#law-line').textContent = `Law: The Intestates' Estates and Property Charges Act (Jamaica), read 3 December 2026. Shares worked out as of ${nice(S.asOf)}.`;
   const nodes = counts.reduce((a, c) => a + c.n, 0), links = rels.reduce((a, c) => a + c.n, 0);
-  $('#graph-line').textContent = `${nodes} nodes and ${links} relationships, loaded from seed.cypher into Relate running in your browser in ${Math.round(performance.now() - t0)} ms. No server.`;
+  $('#graph-line').textContent = `${nodes} nodes and ${links} relationships, in Relate running in your browser. Loading seed.cypher into Relate and the first questions took ${Math.round(performance.now() - t0)} ms on this computer, after the files downloaded. No server.`;
 
   const pen = parcels.filter((p) => p.name !== PARCEL);
   const penRows = S.todayRows.filter((r) => r.parcel !== PARCEL);

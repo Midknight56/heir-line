@@ -213,6 +213,7 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
 | N9 | Spouse sum interest, chattels, debts, costs, taxes | Item 1(a), 1(c); AGD page | Not handled (A1 to A3). |
 | N10 | Half blood when one parent is unknown | Item 4(1)(a), (b) | Refused before any split when the one known parent has another child: the share stays with a mark. |
 | N11 | A death before 1 January 2015 | A4 | Marked "the law in force then was not read". Not split. |
+| N12 | More than one partner who could count as the spouse at one death | s.2(2)(a) | Refused before any split. The form names the rows first. |
 
 ## Worked cases
 

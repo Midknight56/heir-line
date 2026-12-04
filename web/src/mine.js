@@ -1,7 +1,7 @@
 // "Your family land": a form for one parcel, the family links, the deaths and the papers. It stays in this browser
 // (localStorage). Nothing is sent anywhere. engine.js works out the shares; the result is loaded into a second
 // Relate graph in the worker, and the same query files as the demo answer from it (01 holders, 02 why, 03 papers).
-import { run, allPapers, kindOf, CROWN, Fr } from './engine.js';
+import { run, allPapers, kindOf, CROWN, Fr, yearsBefore } from './engine.js';
 
 const KEY = 'heir-line-mine-v1';
 const $ = (s) => document.querySelector(s);
@@ -150,12 +150,22 @@ function problems() {
     const c = person(l.child), q = person(l.parent);
     if (c.born && q.born && c.born <= q.born) say('links', i, `${c.name} is born before their parent ${q.name}.`);
   });
+  // A marriage or a couple must start inside both lives. A marriage ends at a divorce or at the first death.
+  const inLives = (where, m, i) => {
+    for (const x of [person(m.a), person(m.b)]) {
+      if (x.born && m.from < x.born) say(where, i, `${x.name} was born ${ctx.nice(x.born)}, after this starts.`);
+      if (x.died && m.from > x.died) say(where, i, `${x.name} died ${ctx.nice(x.died)}, before this starts.`);
+    }
+  };
+  const endOf = (m) => [m.to, person(m.a).died, person(m.b).died].filter(Boolean).sort()[0] || '';
   M.marriages.forEach((m, i) => {
     if (!ids.has(m.a) || !ids.has(m.b) || m.a === m.b || !m.from) { say('marriages', i, 'A marriage needs two people and a start date.'); return; }
     if (m.to && m.to < m.from) say('marriages', i, 'The divorce is before the marriage.');
+    inLives('marriages', m, i);
     M.marriages.slice(0, i).forEach((o, j) => {
       const both = [m.a, m.b].filter((x) => x === o.a || x === o.b);
-      const overlap = (!o.to || o.to > m.from) && (!m.to || m.to > o.from);
+      const eo = endOf(o), em = endOf(m);
+      const overlap = (!eo || eo > m.from) && (!em || em > o.from);
       if (both.length === 2) say('marriages', i, `The same marriage is given twice (rows ${j + 1} and ${i + 1}).`);
       else if (both.length === 1 && overlap) say('marriages', i, `${person(both[0]).name} is married to two people at once (rows ${j + 1} and ${i + 1}).`);
     });
@@ -163,7 +173,23 @@ function problems() {
   M.partners.forEach((m, i) => {
     if (!ids.has(m.a) || !ids.has(m.b) || m.a === m.b || !m.from) { say('partners', i, 'A couple needs two people and a start date.'); return; }
     if (m.to && m.to < m.from) say('partners', i, 'It ends before it starts.');
+    inLives('partners', m, i);
+    M.partners.slice(0, i).forEach((o, j) => {
+      if ([m.a, m.b].every((x) => x === o.a || x === o.b)) say('partners', i, `The same couple is given twice (rows ${j + 1} and ${i + 1}).`);
+    });
   });
+  // s.2(2)(a): "only one such person shall be so regarded". With more than one partner who could count, this page cannot choose.
+  const aliveOn = (x, day) => (!x.born || x.born <= day) && (!x.died || x.died > day);
+  for (const d of M.people.filter((x) => x.died)) {
+    const day = d.died;
+    const wed = M.marriages.some((m) => (m.a === d.id || m.b === d.id) && m.from && m.from <= day && (!endOf(m) || endOf(m) >= day)
+      && aliveOn(person(m.a === d.id ? m.b : m.a), day));
+    if (wed) continue;
+    const rows = M.partners.map((m, i) => ({ m, i, q: m.a === d.id ? m.b : m.b === d.id ? m.a : null }))
+      .filter(({ m, q }) => q && aliveOn(person(q), day) && m.from && m.from <= yearsBefore(day, 5) && (!m.to || m.to >= day));
+    const who = [...new Set(rows.map((r) => r.q))];
+    if (who.length > 1) say('partners', rows[rows.length - 1].i, `${d.name} had more than one partner who could count as the spouse at the death (${who.map((q) => person(q).name).join(', ')}). The Act regards only one (s.2(2)(a)), and this page cannot choose: not handled (N12).`);
+  }
   const keys = new Set();
   return out.filter((p) => { const k = `${p.where}|${p.i}|${p.text}`; return !keys.has(k) && keys.add(k); });
 }
@@ -246,12 +272,24 @@ const PROOF = {
   'court-order-spouse': 'A Declaration from the Court that this person is the spouse. It needs five years living together right before the death, both single. Until then, every share of that death can change.',
   title: 'The Original Duplicate Certificate of Title for registered land. Where no title was issued: purchase receipts and the agreement for sale, a conveyance, a deed of gift or an indenture.',
 };
-function whereToGo(value) {
-  const court = value <= 1500000 ? 'the Resident Magistrate\'s Court of the parish where the deceased last lived (estates of J$1,500,000 or less)'
-    : value > 3000000 ? 'the Supreme Court (estates over J$3,000,000)' : 'the Court (the saved AGD page names no court for a value between J$1,500,000 and J$3,000,000)';
-  return `<h4>Where to go</h4><p class="small">A grant of Letters of Administration comes from ${court}. When a beneficiary is under 18, the
-    Administrator-General's Department (agd.gov.jm) is the one named to run the estate, and anyone else needs an Order of the Court to do it.
-    These words are from the Department's own pages, saved with this page.</p>`;
+const AGD_ESTATES = 'https://agd.gov.jm/agd-services/administration-of-estates/';
+const jd = (f) => { const c = f.n * 100n / f.d; return 'J$' + (Number(c) / 100).toLocaleString('en-US', { minimumFractionDigits: c % 100n ? 2 : 0 }); };
+// Each death that split the land is its own estate. Its value here is the part of this land the person held, times the land's value.
+function whereToGo(shares, value) {
+  const dead = [...new Set(shares.map((s) => s.on_death_of).filter(Boolean))];
+  const items = dead.map((d) => {
+    const died = (M.people.find((p) => p.id === d) || {}).died;
+    const part = shares.filter((s) => s.holder === d && s.until === died).reduce((a, s) => a.add(new Fr(s.num, s.den)), new Fr(0));
+    const v = part.mul(value);
+    const court = v.cmp(new Fr(1500000)) <= 0 ? 'the Resident Magistrate\'s Court of the parish where the deceased last lived (estates of J$1,500,000 or less)'
+      : v.cmp(new Fr(3000000)) > 0 ? 'the Supreme Court (estates over J$3,000,000)'
+      : `court needs confirmation: the saved page names no court for an estate between J$1,500,000 and J$3,000,000 (<a href="${AGD_ESTATES}">${AGD_ESTATES.replace('https://', '')}</a>)`;
+    return { died, html: `<li>Estate of ${esc(nameOf(d))} (died ${ctx.nice(died)}), ${jd(v)} of this land: ${court}.</li>` };
+  }).sort((a, b) => (a.died < b.died ? -1 : 1));
+  return `<h4>Where to go</h4><p class="small">A grant of Letters of Administration is needed for each estate. Each value below is only the part of this
+    land that person held, with no other property, debts or costs.</p><ul class="small">${items.map((x) => x.html).join('') || '<li>No death has split this land yet.</li>'}</ul>
+    <p class="small">When a beneficiary is under 18, the Administrator-General's Department (agd.gov.jm) is the one named to run the estate, and anyone
+    else needs an Order of the Court to do it. These words are from the Department's own pages, saved with this page (<a href="${AGD_ESTATES}">${AGD_ESTATES.replace('https://', '')}</a>).</p>`;
 }
 
 async function work() {
@@ -285,12 +323,20 @@ async function workInner(out) {
   const sections = (s) => [...new Set(s.sections)].join(', ');
   const total = rows.reduce((a, r) => a + r.num / r.den, 0);
   const rank = (id) => M.people.findIndex((p) => p.id === id);
-  const blocks = (name) => [...new Set((gaps.find((g) => g.paper === name) || { holders: [] }).holders)].sort((a, b) => rank(a) - rank(b));
+  const blocks = (name) => {
+    const g = gaps.find((x) => x.paper === name) || { holders: [], blocked_shares: [] };
+    const by = new Map();
+    g.blocked_shares.forEach((sh, k) => {
+      const r = rows.find((x) => x.share === sh);
+      if (r) by.set(g.holders[k], (by.get(g.holders[k]) || new Fr(0)).add(new Fr(r.num, r.den)));
+    });
+    return [...by].sort((a, b) => rank(a[0]) - rank(b[0]));
+  };
   const groups = { held: [], missing: [], unknown: [] };
   for (const p of papers) groups[status(p.name)].push(p);
   const paperRow = (p) => `<li><span>${paperWords(p.name)}</span>
     <select data-paper="${esc(p.name)}" aria-label="status">${['held', 'missing', 'unknown'].map((s) => `<option value="${s}"${status(p.name) === s ? ' selected' : ''}>${{ held: 'we have it', missing: 'missing', unknown: 'not sure' }[s]}</option>`).join('')}</select>
-    ${status(p.name) === 'held' || !blocks(p.name).length ? '' : `<br><span class="small muted">Blocks the shares of ${blocks(p.name).map((h) => esc(nameOf(h))).join(', ')}</span>`}
+    ${status(p.name) === 'held' || !blocks(p.name).length ? '' : `<br><span class="small muted">Blocks: ${blocks(p.name).map(([h, f]) => `${esc(nameOf(h))} ${f}`).join(', ')}</span>`}
     ${status(p.name) === 'held' ? '' : `<br><span class="small proof">${esc(PROOF[kindOf(p.name)])}</span>`}</li>`;
   out.innerHTML = `
     <h3>Modeled shares of ${esc(M.parcel.title || 'the land')} as of ${nice(M.asOf)}</h3>
@@ -312,7 +358,7 @@ async function workInner(out) {
       <h4>Bring these (${groups.held.length})</h4><ul class="list papers">${groups.held.map(paperRow).join('') || '<li class="muted">None yet.</li>'}</ul>
       <h4>Get these first: missing (${groups.missing.length})</h4><ul class="list papers">${groups.missing.map(paperRow).join('') || '<li class="muted">None.</li>'}</ul>
       <h4>Check these: not sure (${groups.unknown.length})</h4><ul class="list papers">${groups.unknown.map(paperRow).join('') || '<li class="muted">None.</li>'}</ul>
-      ${whereToGo(+M.parcel.value)}
+      ${whereToGo(shares, toMoney(M.parcel.value))}
     </div>
     <div class="actions"><button class="go" id="mine-print">Print the shares and the list</button></div>`;
   for (const s of document.querySelectorAll('#mine-out [data-paper]')) s.onchange = () => { M.papers[s.dataset.paper] = s.value; save(); work(); };

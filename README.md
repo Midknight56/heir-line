@@ -22,11 +22,11 @@ python -m venv .venv
 
 **Relate and connected context.** The answer lives in the graph's links. Each share is a node. A share made by a death is linked to the share it `CAME_FROM`, the death it came `ON_DEATH_OF`, the person it is `HELD_BY` and each rule of the Act it follows `BY_RULE`. A first owner's share starts from the title, so it has no earlier share and no death. "Why does Sonia hold 33/800?" is one walk up `CAME_FROM`. "Which shares does a missing death certificate block?" is one walk down. The Papers tab asks one more walk down for the shares on the bar, so it follows the year slider and the what if. The store ships in the repo as a folder of notes and as one `.rl` file. The same graph runs in the browser, and the family you type into the page becomes a second graph there, asked with the holders, why and papers query files.
 
-**Functionality and completeness.** For the demo family five things work: who holds a modeled share on a date, why each share exists, which papers are missing and what they block, who held the land in a past year, and what happens if a holder dies today. The form does the first three for a family you type in: dated shares, the deaths and rule sections behind each, and the papers (it has no year slider and no what if). The form checks the entries first and names the one to fix: a title dated after the report day or after the first owner's death, a parent link given twice or in a circle, a death before a birth, two marriages at once, a couple that ends before it starts. The command line what if works the shares out live inside a Relate transaction and rolls it back. The page shows what if shares worked out by the same engine when the record was built. These cases are refused before any split: a will, two deaths on one day, a child who dies under 18 with no marriage before the death, and brothers or sisters when one parent is not in the record. Gifts made in life and a child born after the death are outside the model: the form asks about both first and stops. 59 tests pass on Windows, among them 30 law cases worked from the quoted rules and the browser test with 43 checks.
+**Functionality and completeness.** For the demo family five things work: who holds a modeled share on a date, why each share exists, which papers are missing and what they block, who held the land in a past year, and what happens if a holder dies on the record's date. The form does the first three for a family you type in: dated shares, the deaths and rule sections behind each, and the papers (it has no year slider and no what if). Before it works anything out, the form runs these checks and names the entry to fix: a title dated after the report day or after the first owner's death, a parent link given twice or in a circle, a death before a birth, a marriage or a couple that starts before a birth or after a death, two marriages at once (a marriage ends at a divorce or a death), the same couple given twice, a couple that ends before it starts, and more than one partner who could count as the spouse at one death. The command line what if works the shares out live inside a Relate transaction and rolls it back. The page shows what if shares worked out by the same engine when the record was built. These cases are refused before any split: a will, two deaths on one day, a child who dies under 18 with no marriage before the death, brothers or sisters when one parent is not in the record, and more than one partner who could count as the spouse (s.2(2)(a)). Gifts made in life and a child born after the death are outside the model: the form asks about both first and stops. 62 tests pass on Windows, among them 30 law cases worked from the quoted rules and the browser test with 52 checks.
 
-**Usefulness.** When someone in Jamaica dies with no will, the Act decides who takes the land, and each later death splits the shares that person held. The Administrator General's page says a Court grant needs proof of death (a certified Death Certificate or an Affidavit in Proof of Death), and that where a beneficiary is under 18 the Administrator General is named to run the estate, while anyone else needs an Order of the Court ([docs/law/](docs/law/)). A family preparing for that has to know who holds what and which papers to find. Heir Line shows every modeled share, the words of the Act behind it, which shares are not settled, and the part of the land each missing paper holds up. The form in the page does the same for a family's own land and prints the list of papers, each with the other proof the Department's pages accept and where to get it.
+**Usefulness.** When someone in Jamaica dies with no will, the Act decides who takes the land, and each later death splits the shares that person held. The Administrator General's page says a Court grant needs proof of death (a certified Death Certificate or an Affidavit in Proof of Death), and that where a beneficiary is under 18 the Administrator General is named to run the estate, while anyone else needs an Order of the Court ([docs/law/](docs/law/)). A family preparing for that has to know who holds what and which papers to find. Heir Line shows every modeled share, the words of the Act behind it, which shares are not settled, and the part of the land each missing paper holds up. The form in the page does the same for a family's own land. Its list of papers names, for each paper not in hand, the holders it blocks and the fraction of each. Under each one it gives the other proof the Department's pages accept, and the office where those pages name one. It names a court for each estate from that estate's own value.
 
-**Documentation and reproducibility.** Each command below that has an output block is run again by a test (`tests/test_readme.py`) on a fresh copy of the files git tracks. The test starts each command as a program with its input file, the way `<` does in Bash, and on Windows it also runs the 2 PowerShell forms of the `relate` commands in Windows PowerShell. It does not open a Bash shell. The install, page build and test steps are not in that check: the page has its own browser test (`tests/test_page.py`, 43 checks). Which tests run where is listed under Tests.
+**Documentation and reproducibility.** Each command below that has an output block is run again by a test (`tests/test_readme.py`) on a fresh copy of the files git tracks. The test starts each command as a program with its input file, the way `<` does in Bash, and on Windows it also runs the 2 PowerShell forms of the `relate` commands in Windows PowerShell. It does not open a Bash shell. The install, page build and test steps are not in that check: the page has its own browser test (`tests/test_page.py`, 52 checks). Which tests run where is listed under Tests.
 
 **Creativity.** The law becomes data. The 15 rules are nodes with their own words: 14 quote the Act, and one (JM-TEXT-DATE) quotes the Ministry of Justice statute page for the date the text was last amended. Each class of relative in Item 4(1) has its own rule, so a grandparent's share quotes the grandparents clause. The reason for each share is a path through the graph, not a sentence someone typed.
 
@@ -42,7 +42,7 @@ Heir Line shows:
 | Why does this person hold this share? | the Why tab (for the year or what if on the bar), `why <person>`, `queries/02-why-this-share.cypher` |
 | Which papers are missing, and which shares do they block? | the Papers tab (for the year or what if on the bar, `queries/17-papers-for-view.cypher`), `papers` (`queries/03-missing-papers.cypher`) |
 | Who held the land in a past year? | the year slider, `history <day>`, `queries/05-held-in-year.cypher` |
-| What if a holder dies today with no will? | the What if tab (`queries/06-what-if.cypher`), `whatif <person>` (live, rolled back) |
+| What if a holder dies on the record's date with no will? | the What if tab (`queries/06-what-if.cypher`), `whatif <person>` (live, rolled back) |
 | Shares, reasons and papers for my own family land | the "Your family land" form in the page |
 
 The rules come from the Intestates' Estates and Property Charges Act of Jamaica. Each rule is quoted, with its section, in [docs/law/RULES.md](docs/law/RULES.md), together with what Heir Line assumes and what it does not handle (a will, gifts made in life, a child born after the death, deaths before 1 January 2015, and more). The cutoff date is a modeling choice: it is the last amendment date on the statute page, and Heir Line does not claim it is the law for every death since then. The value used is an assumption: the land is taken as the whole estate, with no debts or costs (A1 in RULES.md). The page says so beside the result. The family is invented. No real person is in the data ([docs/DATA.md](docs/DATA.md)).
@@ -58,7 +58,7 @@ The rules come from the Intestates' Estates and Property Charges Act of Jamaica.
 | `web/public/seed.cypher` | in memory, in a web worker | `@relate/relate-wasm` in the page |
 | the family typed into the form | in memory, a second graph in the same worker | `@relate/relate-wasm` in the page |
 
-**Why this mode.** The notes folder is the record a family or a helper can read and change in any text editor, and git shows each change. The `.rl` file is one file a judge can open with one command. The browser build cannot open either, so `python -m heir_line build` writes the same graph as a Cypher script, and the page loads it into Relate (the page prints how long it took). A test loads each of the three into Relate (the script through the Python package) and compares the counts.
+**Why this mode.** The notes folder is the record a family or a helper can read and change in any text editor, and git shows each change. The `.rl` file is one file a judge can open with one command. The browser build cannot open either, so `python -m heir_line build` writes the same graph as a Cypher script, and the page loads it into Relate (the footer prints how long loading it and the first questions took, after the files downloaded). A test loads each of the three into Relate (the script through the Python package) and compares the counts.
 
 **What the graph models.**
 
@@ -88,7 +88,7 @@ In all: 141 nodes and 376 relationships. Python works out the fractions exactly 
 
 ## Setup and run
 
-You need Python 3.12 and Relate 1.5.0 (the `relate` command). Node 20 or newer is needed only for the page and its browser test.
+You need Python 3.12 and Relate 1.5.0 (the `relate` command). Node 20 or newer is needed for the page, its browser test and the test that compares the Python and JavaScript engines. The README test needs Git (it copies the files git tracks).
 
 ### Install Relate 1.5.0
 
@@ -248,7 +248,7 @@ MISSING death-certificate-lloyd-ellery: blocks 6 shares held today by Ava Ellery
 3 missing papers
 ```
 
-What if Pearl Shaw dies today with no will. This works the shares out live in a transaction and rolls it back. A death the engine does not handle (for example `whatif andre-ellery`, a child under 18) prints "not worked out", leaves the store as it was, and exits with code 1:
+What if Pearl Shaw dies on the record's date (1 December 2026) with no will. This works the shares out live in a transaction and rolls it back. A death the engine does not handle (for example `whatif andre-ellery`, a child under 18) prints "not worked out", leaves the store as it was, and exits with code 1:
 
 ```bash
 python -m heir_line whatif pearl-shaw
@@ -296,7 +296,7 @@ pen-lot on 2016-01-01: 1 holder
   Hyacinth Ellery               1  100.00%
 ```
 
-The checks on the facts (a child born before a parent, a death before a birth, a person who is their own ancestor, a child who died under 18, shares that do not add up to 1):
+The checks on the facts (a child born before a parent, a death before a birth, a person who is their own ancestor, a child who died under 18 with no marriage before the death, shares that do not add up to 1):
 
 ```bash
 python -m heir_line check
@@ -351,8 +351,8 @@ Which tests run where:
 | Tests | Windows | Linux and macOS |
 | --- | --- | --- |
 | law cases, timeline, engine match, store, README commands | run | run (the README test runs 8 commands there, 10 on Windows) |
-| `test_guard`, the timed part of the query lint | run | skip themselves: `tools/guard.py` uses a Windows Job Object for its memory cap |
-| `test_page` (the browser test, 43 checks) | run with 8 GB or more free memory | skips itself (it runs under the same guard) |
+| `test_guard`, the timed part of the query lint | run | `test_guard` skips itself and the query lint leaves out its timed run: `tools/guard.py` uses a Windows Job Object for its memory cap |
+| `test_page` (the browser test, 52 checks) | run with 8 GB or more free memory | skips itself (it runs under the same guard) |
 
 The full suite was run on Windows only. On Linux and macOS the browser checks can be run by hand with `cd web && node tools/build.mjs && node tools/page_test.mjs`.
 
@@ -369,7 +369,7 @@ The full suite was run on Windows only. On Linux and macOS the browser checks ca
 | `docs/law/` | the Act and the Administrator General's pages, as downloaded, and `RULES.md` (each quote with its PDF page) |
 | `docs/DATA.md` | every invented person, and the cases each one shows |
 
-No key, no account and no paid service is used. `.env.example` is empty for that reason.
+No key, no account and no paid service is used. `.env.example` holds only a comment that says so.
 
 ## Licence
 

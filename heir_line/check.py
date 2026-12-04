@@ -17,9 +17,9 @@ def findings(conn):
         out.append(f"own ancestor: {r['person']}")
     days = {}
     for r in q("MATCH (p:Person) WHERE p.died IS NOT NULL RETURN p.name AS p, p.died AS d, p.born AS b, "
-               "EXISTS { MATCH (p)-[:MARRIED_TO]-() } AS wed ORDER BY p"):
+               "EXISTS { MATCH (p)-[m:MARRIED_TO]-() WHERE m.from <= p.died } AS wed ORDER BY p"):
         days.setdefault(r['d'], []).append(r['p'])
-        if r['b'] and years_before(r['d'], 18) < r['b'] and not r['wed']:
+        if r['b'] and r['b'] <= r['d'] and years_before(r['d'], 18) < r['b'] and not r['wed']:   # a death before birth is its own finding
             out.append(f"died under 18 and unmarried (N3, not handled): {r['p']}")
     for day, names in sorted(days.items()):
         if len(names) > 1:

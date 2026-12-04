@@ -26,8 +26,15 @@ def partner_line():
             'first_held': [['x', 'L', '1990-01-01']], 'missing': []}
 
 
+def partner_twice(second):
+    # One partner given twice (counts once), or two different partners (refused: N12).
+    f = partner_line()
+    f['partners'] = [['x', 'q', '2010-01-01', None], ['q', 'x', '2010-01-01', None] if not second else ['x', 'r', '2012-01-01', None]]
+    return f
+
+
 def families():
-    out = [demo.FAMILY, two_parcels(), partner_line()]
+    out = [demo.FAMILY, two_parcels(), partner_line(), partner_twice(False), partner_twice(True)]
     base = timeline.run(demo.FAMILY)
     for h in build.living_holders(demo.FAMILY, base):
         f = {**demo.FAMILY, 'people': {**demo.FAMILY['people']}}

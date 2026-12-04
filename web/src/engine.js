@@ -36,6 +36,7 @@ export const MARK_COURT = 'needs a Court order declaring the surviving spouse';
 export const MARK_COURT_OTHER = 'depends on a Court order declaring the surviving spouse: without it, this share is larger';
 export const MARK_COURT_LINE = 'came through a share that depends on a Court order declaring the surviving spouse';
 export const MARK_CHILD_DIED = 'died under 18 and unmarried: not handled (N3); not split';
+export const MARK_TWO_PARTNERS = 'more than one partner could count as the spouse, and the Act regards only one (s.2(2)(a), N12); not split';
 export const MARK_ONE_PARENT = 'one parent is not in this record: whole and half blood cannot be told apart (N10); not split';
 export const MARK_UNKNOWN = 'no known death date: nobody knows if this person is alive';
 
@@ -78,9 +79,10 @@ export class Family {
       if (!this.alive(q, day) || start === null || start > yearsBefore(day, 5)) continue;
       if (end !== null && end < day) continue;       // s.2(1): "immediately preceding the date of his death"
       if (this.marriedOn(q, day).filter((s) => this.alive(s, day)).length) continue;
-      found.push(q);
+      if (!found.includes(q)) found.push(q);        // the same couple given twice is one partner
     }
-    return found.length === 1 ? [found[0], true] : [null, false];   // s.2(2)(a)
+    if (found.length === 1) return [found[0], true];
+    return [null, found.length ? 'many' : false];   // s.2(2)(a): "only one such person shall be so regarded
   }
   hasLineAlive(p, day) { return (this.kids[p] || []).some((c) => this.alive(c, day) || this.hasLineAlive(c, day)); }
   stocks(members, day) {
@@ -132,6 +134,7 @@ export function splitEstate(family, dead, day, value) {
     }
   };
   const [spouse, byPartner] = f.spouse(dead, day);
+  if (byPartner === 'many') return { parts: new Map(), rules: new Map(), marks: [MARK_TWO_PARTNERS] };   // N12
   const issue = f.stocks(f.kids[dead] || [], day);
   const parents = (f.parents[dead] || []).filter((p) => f.alive(p, day));
   const issueIds = ['JM-ISSUE'];
