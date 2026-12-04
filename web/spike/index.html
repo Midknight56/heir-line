@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>spike</title>
+<pre id="out"></pre>
+<script type="module">
+let w, n = 0, wait = {};
+function boot(opts) {
+  w = new Worker('./worker.js', { type: 'module' });
+  w.onmessage = (e) => { const f = wait[e.data.id]; delete wait[e.data.id]; f && f(e.data); };
+  return ask({ op: 'init', ...opts });
+}
+function ask(msg, ms = 2000) {
+  return new Promise((res) => {
+    const id = ++n; wait[id] = res;
+    if (msg.op !== 'init') setTimeout(() => { if (wait[id]) { delete wait[id]; w.terminate(); res({ ok: false, timeout: true }); } }, ms);
+    w.postMessage({ id, ...msg });
+  });
+}
+window.spike = { boot, ask };
+</script>

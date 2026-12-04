@@ -1,0 +1,9 @@
+{
+  "name": "heir-line-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": { "@relate/relate-wasm": "1.5.0" },
+  "devDependencies": { "@playwright/test": "1.65.2" }
+}
