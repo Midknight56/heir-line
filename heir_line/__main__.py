@@ -6,7 +6,7 @@
   holders  who holds the land today, and what fraction each
   why      why a person holds their share: every death and rule up the chain   (why <person>)
   papers   missing papers, and the shares each one blocks
-  sign     who must sign, and the smallest group that holds more than half
+  sign     every holder, biggest first, and the smallest group that holds more than half
   history  who held the land on a past day                                      (history <YYYY-MM-DD>)
   whatif   what if a holder dies today with no will: worked out live, then rolled back   (whatif <person>)
 """
@@ -99,7 +99,7 @@ def main(argv=None):
             print(f'{len(rows)} missing papers')
         elif a.command == 'sign':
             rows, group, total = ask.who_must_sign(conn, a.parcel)
-            print(f'{a.parcel}: {len(rows)} holders must sign to sell or transfer the whole parcel')
+            print(f'{a.parcel}: {len(rows)} holders today, biggest share first')
             for f, h in rows:
                 print(f'  {name_of(conn, h):<20} {ask.show(f):>10}  {ask.pct(f):>7}')
             print(f'smallest group holding more than half: {len(group)} people, together {ask.show(total)} ({ask.pct(total)}): '
@@ -127,7 +127,7 @@ def whatif(path, person, parcel):
         finally:
             conn.rollback()
             conn.autocommit = True
-    print(f'what if {name_of_plain(before, person)} dies on {day} with no will:')
+    print(f'what if {person} dies on {day} with no will:')
     print(f'  holders before: {len(before)}   holders after: {len(after)}')
     for h, (f, _, _) in sorted(after.items(), key=lambda x: (-x[1][0], x[0])):
         old = before.get(h, [0])[0]
@@ -135,10 +135,6 @@ def whatif(path, person, parcel):
         print(f'  {h:<20} {ask.show(f):>10}  {ask.pct(f):>7}  {tag}')
     print('rolled back: the store is unchanged')
     return 0
-
-
-def name_of_plain(_, person):
-    return person
 
 
 if __name__ == '__main__':
