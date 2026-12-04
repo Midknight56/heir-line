@@ -62,7 +62,8 @@ const nice = (d) => { if (!d) return ''; const [y, m, dd] = String(d).slice(0, 1
 const yearOf = (d) => (d ? String(d).slice(0, 4) : '');
 
 // ---------- state ----------
-const S = { people: {}, tree: [], couples: [], today: [], papers: [], asOf: '', colors: {}, selected: null, scenario: null, view: [] };
+const S = { people: {}, tree: [], couples: [], today: [], papers: [], asOf: '', colors: {}, selected: null, scenario: null, view: [],
+  when: { text: 'today', verb: 'holds' }, scenarios: {} };
 const fullName = (n) => (S.people[n] ? `${S.people[n].given} ${S.people[n].family}` : n === 'the-crown' ? 'The Crown' : n);
 const firstName = (n) => (S.people[n] ? S.people[n].given : fullName(n));
 
@@ -78,6 +79,23 @@ function holdersOf(rows) {
   return Object.values(by).sort((a, b) => b.f[0] / b.f[1] - a.f[0] / a.f[1] || a.holder.localeCompare(b.holder));
 }
 
+// ---------- what a mark means ----------
+// A share is "not settled" when a will must be read or nobody knows if the holder is alive, and "conditional" when it
+// depends on a Court order. The engine writes these marks; the page only names them.
+function flags(h) {
+  const out = [];
+  for (const m of h.marks || []) {
+    if (/follows a will/.test(m)) out.push({ kind: 'unresolved', text: 'Not settled: a will must be read' });
+    else if (/no known death date/.test(m)) out.push({ kind: 'unresolved', text: 'Not settled: nobody knows if this person is alive' });
+    else if (/Court order/.test(m)) out.push({ kind: 'conditional', text: 'Depends on a Court order naming the surviving spouse' });
+    else if (/under 18/.test(m)) out.push({ kind: 'trust', text: 'Under 18: held on trust until 18' });
+    else out.push({ kind: 'other', text: m.replace(/ \(JM-[A-Z-]+\)/, '') });
+  }
+  return out;
+}
+const kindOf = (h) => { const k = flags(h).map((f) => f.kind); return k.includes('conditional') ? 'conditional' : k.includes('unresolved') ? 'unresolved' : ''; };
+const SIGN = { conditional: '!', unresolved: '?' };
+
 // ---------- the land bar ----------
 function drawBar(list, opts = {}) {
   S.view = list;
@@ -85,14 +103,15 @@ function drawBar(list, opts = {}) {
   const px = $('#bar').clientWidth || 800;
   $('#bar').innerHTML = list.map((h) => {
     const w = h.f[0] / h.f[1];
-    const label = w * px > 58 ? `<span>${esc(firstName(h.holder))}<small>${fr(h.f)}</small></span>` : '';
-    const cls = ['seg', S.selected && S.selected !== h.holder ? 'dim' : '', S.selected === h.holder ? 'on' : '',
+    const k = kindOf(h);
+    const label = w * px > 58 ? `<span>${esc(firstName(h.holder))}${k ? ` ${SIGN[k]}` : ''}<small>${fr(h.f)}</small></span>` : '';
+    const cls = ['seg', k, S.selected && S.selected !== h.holder ? 'dim' : '', S.selected === h.holder ? 'on' : '',
       opts.blocked && blocked.has(h.holder) ? 'blocked' : '', (opts.fresh || []).includes(h.holder) ? 'new' : ''].join(' ');
     return `<button class="${cls}" role="listitem" data-holder="${esc(h.holder)}" style="flex-grow:${w};background-color:${S.colors[h.holder] || 'var(--muted)'}"
-      title="${esc(fullName(h.holder))}: ${fr(h.f)} (${pct(h.f)})" aria-label="${esc(fullName(h.holder))} holds ${fr(h.f)}">${label}</button>`;
+      title="${esc(fullName(h.holder))}: ${fr(h.f)} (${pct(h.f)})${flags(h).map((f) => '. ' + f.text).join('')}" aria-label="${esc(fullName(h.holder))} holds ${fr(h.f)}${flags(h).map((f) => '. ' + f.text).join('')}">${label}</button>`;
   }).join('');
   $('#who-key').innerHTML = list.map((h) => `<button class="whochip${S.selected === h.holder ? ' on' : ''}" data-holder="${esc(h.holder)}">
-    <i style="background:${S.colors[h.holder] || 'var(--muted)'}"></i>${esc(fullName(h.holder))} <b>${fr(h.f)}</b></button>`).join('');
+    <i style="background:${S.colors[h.holder] || 'var(--muted)'}"></i>${esc(fullName(h.holder))}${kindOf(h) ? ` <u class="${kindOf(h)}">${SIGN[kindOf(h)]}</u>` : ''} <b>${fr(h.f)}</b></button>`).join('');
   for (const b of document.querySelectorAll('.seg, .whochip')) b.onclick = () => select(b.dataset.holder);
 }
 
@@ -199,11 +218,12 @@ const PLAIN = {
 };
 const ORDER = ['JM-SPOUSE-SUM', 'JM-SPOUSE-RESIDUE', 'JM-SPOUSE-DEF', 'JM-ISSUE', 'JM-ISSUE-DEF', 'JM-PARENTS', 'JM-OTHERS', 'JM-CROWN', 'JM-S4-5'];
 async function showWhy(person) {
+  // The Why panel reads the shares on the bar now: today, a past year, or a what-if. Never a fixed list.
   const box = $('#tab-why');
-  const h = S.today.find((x) => x.holder === person);
+  const h = S.view.find((x) => x.holder === person);
   const p = S.people[person];
   if (!h) {
-    box.innerHTML = `<h3>${esc(fullName(person))}</h3><p>${esc(p ? p.body : '')}</p><p class="muted">Holds no share of the land today.</p>`;
+    box.innerHTML = `<h3>${esc(fullName(person))}</h3><p>${esc(p ? p.body : '')}</p><p class="muted">Holds no share of the land ${esc(S.when.text)}.</p>`;
     drawTree([]);
     return;
   }
@@ -211,6 +231,10 @@ async function showWhy(person) {
   for (const share of h.shares) {
     const steps = await ask('02-why-this-share', { share });
     const items = steps.map((s) => {
+      if (!s.death_of) {
+        return `<li><div class="when">${nice(s.on)}</div>
+          <div class="what">${esc(fullName(s.holder))} held ${fr([s.num, s.den]) === '1' ? 'all' : fr([s.num, s.den])} of the land from ${nice(s.on)}: the first owner, by title.</div></li>`;
+      }
       flows.push({ from: s.death_of, to: s.holder, label: fr([s.num, s.den]) });
       const rules = s.rules.map((r, i) => ({ r, sec: s.sections[i], w: s.words[i] }))
         .filter((x, i, all) => all.findIndex((y) => y.r === x.r) === i)
@@ -221,8 +245,8 @@ async function showWhy(person) {
     });
     blocks.push(`<ol class="steps">${items.join('')}</ol>`);
   }
-  const marks = h.marks.map((m) => `<span class="chip warn">${esc(m.replace(/ \(JM-[A-Z-]+\)/, ''))}</span>`).join('');
-  box.innerHTML = `<h3>Why ${esc(fullName(person))} holds ${fr(h.f)} (${pct(h.f)})</h3>${marks}
+  const marks = flags(h).map((f) => `<span class="chip warn">${esc(f.text)}</span>`).join('');
+  box.innerHTML = `<h3>Why ${esc(fullName(person))} ${S.when.verb} ${fr(h.f)} (${pct(h.f)}) ${esc(S.when.text)}</h3>${marks}
     <p class="small muted">${h.shares.length > 1 ? 'Two lines of deaths lead to this person. ' : ''}Each step names the death, the share, and the words of the Act it follows.</p>
     ${blocks.join('')}`;
   drawTree(flows);
@@ -259,12 +283,12 @@ function showHolders() {
     if (!reached) group.push(h.holder);
     if (!reached && run[0] / run[1] > 0.5) reached = true;
     return `<li><div class="row"><span class="dot" style="background:${S.colors[h.holder]}"></span><span>${esc(fullName(h.holder))}
-      ${h.marks.length ? `<br><span class="small muted">${esc(h.marks[0].replace(/ \(JM-[A-Z-]+\)/, ''))}</span>` : ''}</span>
+      ${flags(h).map((f) => `<br><span class="small ${f.kind === 'trust' || f.kind === 'other' ? 'muted' : 'flag ' + f.kind}">${f.kind in SIGN ? SIGN[f.kind] + ' ' : ''}${esc(f.text)}</span>`).join('')}</span>
       <span class="num">${fr(h.f)}<br><span class="small muted">${pct(h.f)}</span></span></div>
       <div class="run"><i style="width:${Math.min(100, (100 * run[0]) / run[1])}%"></i><b></b></div></li>`;
   });
   const gf = S.today.filter((h) => group.includes(h.holder)).reduce((a, h) => add(a, h.f), [0, 1]);
-  $('#tab-holders').innerHTML = `<h3>${S.today.length} holders today, biggest first</h3>
+  $('#tab-holders').innerHTML = `<h3>${S.today.length} holders of modeled shares as of ${nice(S.asOf)}, biggest first</h3>
     <p class="big">The smallest group holding more than half: <b>${group.map(firstName).join(' and ')}</b>, together ${fr(gf)}.</p>
     <p class="small muted">The black tick is half the land. This page does not say who must sign a sale: the Act read here does not cover that.</p>
     <ul class="list">${rows.join('')}</ul>`;
@@ -281,20 +305,37 @@ function showWhatIf() {
 async function runWhatIf(person) {
   S.scenario = person || null;
   $('#year').value = $('#year').max; setYearLabel();
-  if (!person) { $('#whatif-out').innerHTML = ''; drawBar(S.today); headline(); return; }
+  if (!person) { $('#whatif-out').innerHTML = ''; todayView(); return; }
+  const refused = (S.scenarios[person] || {}).refused;
+  if (refused) {
+    S.when = { text: `if ${fullName(person)} dies today`, verb: 'would hold' };
+    drawBar(S.today);
+    $('#headline').innerHTML = `If ${esc(fullName(person))} dies today: <em>not worked out.</em>`;
+    $('#status-line').textContent = '';
+    $('#whatif-out').innerHTML = `<p class="big">Not worked out.</p>
+      <p>${esc(refusalText(refused))}</p><p class="small muted">No share is shown rather than a wrong one. The bar shows the shares as of ${nice(S.asOf)}.</p>`;
+    return;
+  }
   const rows = await ask('06-what-if', { scenario: `${person} dies` });
   const replaced = new Set(rows.map((r) => r.replaces));
   const keep = S.todayRows.filter((r) => r.parcel === PARCEL && !replaced.has(r.share));
-  const after = holdersOf([...keep, ...rows.filter((r) => r.parcel === PARCEL).map((r) => ({ ...r, share: null }))]);
+  const after = holdersOf([...keep, ...rows.filter((r) => r.parcel === PARCEL)]);   // scenario share ids kept: Why can follow them
   for (const h of after) if (!S.colors[h.holder]) S.colors[h.holder] = `var(--s${(Object.keys(S.colors).length % 16) + 1})`;
   const fresh = after.filter((h) => !S.today.find((t) => t.holder === h.holder)).map((h) => h.holder);
+  S.when = { text: `if ${fullName(person)} dies today`, verb: 'would hold' };
   drawBar(after, { fresh });
-  $('#headline').innerHTML = `If ${esc(fullName(person))} dies today: <em>${S.today.length} owners become ${after.length}.</em>`;
+  $('#headline').innerHTML = `If ${esc(fullName(person))} dies today: <em>${S.today.length} holders become ${after.length}.</em>`;
+  statusLine(after);
   $('#whatif-out').innerHTML = `<p class="big">Holders before: <b>${S.today.length}</b>. After: <b>${after.length}</b>.</p>
     <ul class="list">${rows.filter((r) => r.parcel === PARCEL).map((r) => `<li><div class="row"><span class="dot" style="background:${S.colors[r.holder]}"></span>
       <span>${esc(fullName(r.holder))}${fresh.includes(r.holder) ? ' <span class="chip">new</span>' : ''}${(r.marks || []).map((m) => `<br><span class="small muted">${esc(m.replace(/ \(JM-[A-Z-]+\)/, ''))}</span>`).join('')}</span>
       <span class="num">+${fr([r.num, r.den])}</span></div></li>`).join('')}</ul>
-    <p class="small muted">Worked out by the same law engine when the record was built. Nothing is saved.</p>`;
+    <p class="small muted">Worked out by the same law engine when the record was built. Nothing is saved. Tap a new holder on the bar to see the rule behind their share.</p>`;
+}
+function refusalText(r) {
+  if (/N3/.test(r)) return 'This person is under 18 and unmarried. A child who dies under 18 and unmarried is a case this tool does not handle (N3 in the rules file).';
+  if (/N10/.test(r)) return 'One parent is not in the record, and a brother or sister exists. Whole and half blood cannot be told apart (N10 in the rules file).';
+  return 'The engine does not split this death: ' + r;
 }
 
 // ---------- year slider ----------
@@ -306,14 +347,34 @@ async function showYear() {
   setYearLabel();
   const y = +$('#year').value;
   if (S.scenario) { $('#who').value = ''; S.scenario = null; $('#whatif-out').innerHTML = ''; }
-  if (y >= +$('#year').max) { drawBar(S.today, { blocked: true }); headline(); return; }
+  if (y >= +$('#year').max) { todayView(); return; }
   const rows = await ask('05-held-in-year', { day: `${y}-12-31` });
   const list = holdersOf(rows);
+  S.when = { text: `at the end of ${y}`, verb: 'held' };
   drawBar(list);
-  $('#headline').innerHTML = `At the end of ${y}: <em>${list.length} ${list.length === 1 ? 'owner' : 'owners'}.</em> Today: ${S.today.length}.`;
+  $('#headline').innerHTML = `At the end of ${y}: <em>${list.length} ${list.length === 1 ? 'holder' : 'holders'} of modeled shares.</em> As of ${nice(S.asOf)}: ${S.today.length}.`;
+  $('#status-line').textContent = '';
+  if (S.selected) await showWhy(S.selected);
+}
+function todayView() {
+  S.when = { text: `as of ${nice(S.asOf)}`, verb: 'holds' };
+  drawBar(S.today, { blocked: true });
+  headline();
+  if (S.selected) showWhy(S.selected);
 }
 function headline() {
-  $('#headline').innerHTML = `${S.firstCount} owner${S.firstCount === 1 ? '' : 's'} in ${S.firstYear}. <em>${S.today.length} owners today.</em>`;
+  $('#headline').innerHTML = `${S.firstCount} holder${S.firstCount === 1 ? '' : 's'} in ${S.firstYear}. <em>${S.today.length} holders of modeled shares as of ${nice(S.asOf)}.</em>`;
+  statusLine(S.today);
+}
+function statusLine(list) {
+  const n = (k) => list.filter((h) => flags(h).some((f) => f.text.startsWith(k))).length;
+  const will = n('Not settled: a will'), news = n('Not settled: nobody'), court = n('Depends on a Court'), trust = n('Under 18');
+  const parts = [];
+  if (will) parts.push(`${will} waits on a will`);
+  if (court) parts.push(`${court} depends on a Court order`);
+  if (news) parts.push(`${news} waits on news: nobody knows if the holder is alive`);
+  const tail = trust ? ` ${trust} ${trust === 1 ? 'is' : 'are'} under 18: held on trust until 18.` : '';
+  $('#status-line').textContent = parts.length ? `Not all of these are settled: ${parts.join(', ')}.${tail}` : tail.trim();
 }
 
 // ---------- selection and tabs ----------
@@ -344,6 +405,7 @@ async function main() {
   S.couples = await ask('12-couples');
   S.asOf = (await ask('13-as-of'))[0].as_of;
   const parcels = await ask('14-parcels');
+  for (const x of await ask('15-scenarios')) S.scenarios[x.person] = x;
   S.todayRows = await ask('01-holders-today');
   S.today = holdersOf(S.todayRows);
   S.papers = await ask('03-missing-papers');
@@ -364,6 +426,8 @@ async function main() {
   S.firstYear = firstYear;
   S.firstCount = holdersOf(await ask('05-held-in-year', { day: `${firstYear}-12-31` })).length;
   $('#year').min = firstYear; $('#year').max = yearOf(S.asOf); $('#year').value = yearOf(S.asOf);
+  S.when = { text: `as of ${nice(S.asOf)}`, verb: 'holds' };
+  $('#value-line').textContent = `Assumption: the land is the whole estate, worth J$${Number(land.value).toLocaleString('en-US')} (invented), with no debts or costs. The spouse's first sum is worked out from this value.`;
   $('#parcel-line').textContent = `${land.title}, ${land.size}, ${land.district}, ${land.parish}. An invented family.`;
   $('#law-line').textContent = `Law: The Intestates' Estates and Property Charges Act (Jamaica), read 3 December 2026. Shares worked out as of ${nice(S.asOf)}.`;
   const nodes = counts.reduce((a, c) => a + c.n, 0), links = rels.reduce((a, c) => a + c.n, 0);

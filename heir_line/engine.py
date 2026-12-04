@@ -20,6 +20,8 @@ CROWN = 'the-crown'                                         # Item 5
 MARK_OLD = 'the law in force then was not read'
 MARK_WILL = 'follows a will: read the will'
 MARK_COURT = 'needs a Court order declaring the surviving spouse'
+MARK_CHILD_DIED = 'died under 18 and unmarried: not handled (N3); not split'
+MARK_ONE_PARENT = 'one parent is not in this record: whole and half blood cannot be told apart (N10); not split'
 
 
 def d(x):
@@ -116,7 +118,8 @@ class Family:
 
 
 def split_estate(family, dead, day, value):
-    """Split one dead person's estate (here: their share of the land, worth `value` J$) among the heirs.
+    """Split one dead person's estate among the heirs. `value` is the whole estate in J$: every share of land the
+    person held on the day, added up (Assumption A1). Item 1(b) is counted once on that total, never per share.
 
     Returns Split(parts {heir: Fraction of the estate}, rules {heir: [rule ids]}, marks [text]).
     """
@@ -126,6 +129,10 @@ def split_estate(family, dead, day, value):
         return Split({}, {}, [MARK_WILL])
     if day <= ACT_START or day < APPLIES_FROM:
         return Split({}, {}, [MARK_OLD])
+    born = f.born(dead)
+    if born and years_before(day, 18) < born and not any(dead in (m[0], m[1]) and (m[2] is None or m[2] <= day)
+                                                         for m in f.marriages):
+        return Split({}, {}, [MARK_CHILD_DIED])                       # N3: refused before any split
     parts, rules, marks = {}, {}, []
 
     def give(heir, part, ids):
@@ -174,6 +181,8 @@ def split_estate(family, dead, day, value):
     elif parents:
         for p in parents:                                              # Item 3(a)
             give(p, Fraction(1, len(parents)), ['JM-PARENTS'])
+    elif len(f.parents.get(dead, [])) == 1 and [k for k in f.kids.get(f.parents[dead][0], []) if k != dead]:
+        return Split({}, {}, [MARK_ONE_PARENT])                       # N10: a brother or sister exists; refused
     else:
         others(f, dead, day, give, give_stocks, marks)
 
@@ -185,9 +194,7 @@ def split_estate(family, dead, day, value):
 
 
 def others(f, dead, day, give, give_stocks, marks):
-    """Item 4(1) in its order, then Item 5."""
-    if len(f.parents.get(dead, [])) < 2 and f.parents.get(dead):
-        marks.append('one parent is unknown: whole and half blood cannot be told apart (N10)')
+    """Item 4(1) in its order, then Item 5. Not called when one parent is unknown and a brother or sister exists."""
     for whole in (True, False):                                        # (a), (b)
         s = f.stocks(f.siblings(dead, whole), day)
         if s:

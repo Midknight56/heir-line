@@ -1550,6 +1550,102 @@
    "marks": [
     "follows a will: read the will"
    ]
+  },
+  {
+   "name": "a child who dies under 18 and unmarried is not split",
+   "rules": [
+    "N3"
+   ],
+   "why": "N3: s.5(1)(i) gives issue a share only if they \"attain the age of eighteen years or marry under that age\"; the engine does not handle a death before that, so it refuses before any split",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "2010-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1980-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "f": {
+      "born": "1980-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "x",
+      "m"
+     ],
+     [
+      "x",
+      "f"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {},
+   "marks": [
+    "died under 18 and unmarried"
+   ]
+  },
+  {
+   "name": "one parent unknown and a half or whole sister: not split",
+   "rules": [
+    "N10"
+   ],
+   "why": "N10: Item 4(1)(a) and (b) need whole and half blood told apart; with one parent missing from the record they cannot be, so the engine refuses",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1920-01-01",
+      "died": "2000-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "h": {
+      "born": "1955-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "x",
+      "m"
+     ],
+     [
+      "h",
+      "m"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {},
+   "marks": [
+    "whole and half blood cannot be told apart"
+   ]
   }
  ]
 }

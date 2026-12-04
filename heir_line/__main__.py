@@ -88,6 +88,10 @@ def main(argv=None):
             for s in shares:
                 print(f'share {s}:')
                 for r in ask.why(conn, s):
+                    if not r['death_of']:
+                        print(f"  {r['on']}  first owner: {name_of(conn, r['holder'])} "
+                              f"{ask.show(ask.frac(r['num'], r['den']))}  by title")
+                        continue
                     rules = ', '.join(f'{n} ({sec})' for n, sec in sorted(zip(r['rules'], r['sections'])))
                     print(f"  {r['on']}  {name_of(conn, r['death_of'])} died -> {name_of(conn, r['holder'])} "
                           f"{ask.show(ask.frac(r['num'], r['den']))}  by {rules}")
@@ -127,6 +131,12 @@ def whatif(path, person, parcel):
             store.q(conn, "MATCH (p:Person {name: $n}) SET p.died = $d, p.died_unknown = false", {'n': person, 'd': day})
             family = store.read_facts(conn)
             shares = timeline.run(family)
+            left = [s for s in shares if s['holder'] == person and s['until'] is None]
+            if left:
+                refused = sorted({m for s in left for m in s['marks'] if 'not split' in m or 'not handled' in m})
+                print(f'not worked out: {"; ".join(refused) or "the engine did not split this death"}')
+                print('rolled back: the store is unchanged')
+                return 1
             store.clear_shares(conn)
             store.write_shares(conn, shares)
             after = ask.holders(conn, parcel).get(parcel, {})

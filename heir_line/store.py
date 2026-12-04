@@ -104,3 +104,11 @@ def write_shares(conn, shares, scenario=None):
       {'rows': [[r['name'], x] for r in rows for x in r['rules']]})
     q(conn, "UNWIND $rows AS r MATCH (s:Share {name: r[0]}), (x:Paper {name: r[1]}) CREATE (s)-[:NEEDS]->(x)",
       {'rows': [[r['name'], x] for r in rows for x in r['needs']]})
+
+
+def write_scenarios(conn, rows):
+    """One Scenario node per what-if, linked to the person who dies in it. `refused` holds the reason when the engine
+    will not split that death (for example N3, a child under 18); it is null when the shares were worked out."""
+    q(conn, "MATCH (x:Scenario) DETACH DELETE x")
+    q(conn, "UNWIND $rows AS r MATCH (p:Person {name: r.person}) CREATE (x:Scenario {name: r.name})-[:DEATH_OF]->(p) "
+            "SET x.refused = r.refused", {'rows': rows})

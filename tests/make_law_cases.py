@@ -102,6 +102,15 @@ case('a death before 1 January 2015 is not split', ['JM-TEXT-DATE'], 'A4: the la
 case('a death with a will is not split', ['N1'], 'N1: follows a will: read the will',
      fam({'x': P(will=True), 'a': P('1975-01-01')}, [('a', 'x')]), {}, marks=['follows a will: read the will'])
 
+case('a child who dies under 18 and unmarried is not split', ['N3'],
+     'N3: s.5(1)(i) gives issue a share only if they "attain the age of eighteen years or marry under that age"; the engine does not handle a death before that, so it refuses before any split',
+     fam({'x': P('2010-01-01'), 'm': P('1980-01-01'), 'f': P('1980-01-01')}, [('x', 'm'), ('x', 'f')]), {},
+     marks=['died under 18 and unmarried'])
+case('one parent unknown and a half or whole sister: not split', ['N10'],
+     'N10: Item 4(1)(a) and (b) need whole and half blood told apart; with one parent missing from the record they cannot be, so the engine refuses',
+     fam({'x': P(), 'm': P('1920-01-01', '2000-01-01'), 'h': P('1955-01-01')}, [('x', 'm'), ('h', 'm')]), {},
+     marks=['whole and half blood cannot be told apart'])
+
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'law_cases.json')
 json.dump({'source': 'docs/law/RULES.md (quotes from the Act and the AGD Table of Distribution, read 3 Dec 2026)',
            'cases': cases}, open(out, 'w', encoding='utf-8'), indent=1)

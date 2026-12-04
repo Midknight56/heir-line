@@ -35,20 +35,37 @@ def split_pair(rest):
     return '-'.join(parts[:2]), '-'.join(parts[2:])
 
 
+def living_holders(family, base):
+    return sorted({s['holder'] for s in base if s['until'] is None and s['holder'] in family['people']
+                   and not family['people'][s['holder']].get('died')})
+
+
 def scenarios(family):
-    """For each living holder of a share today: the shares their death today would make (a what-if)."""
+    """For each living holder of a share today: the shares their death today would make (a what-if).
+    A death the engine refuses (see refused) makes no shares."""
     base = timeline.run(family)
-    holders = sorted({s['holder'] for s in base if s['until'] is None and s['holder'] in family['people']
-                      and not family['people'][s['holder']].get('died')})
     out = []
-    for h in holders:
+    for h in living_holders(family, base):
         label = f'{h} dies'
         after = timeline.run(family, (h, family['as_of']))
         new = [s for s in after if s['on_death_of'] == h]
         for s in new:
-            s['name'] = f"{s['name']}-if-{h}"
-            s['came_from'] = s['came_from']  # points at a base share: the base names are the same in both runs
+            s['name'] = f"{s['name']}-if-{h}"   # came_from points at a base share: the base names are the same in both runs
         out.append((label, new))
+    return out
+
+
+def refused(family):
+    """{'<person> dies': reason} for each living holder whose death today the engine will not split (N3, N10, ...)."""
+    base = timeline.run(family)
+    before = {s['name']: s['marks'] for s in base}
+    out = {}
+    for h in living_holders(family, base):
+        after = timeline.run(family, (h, family['as_of']))
+        left = [s for s in after if s['holder'] == h and s['until'] is None]
+        if left:
+            new = [m for s in left for m in s['marks'] if m not in before.get(s['name'], [])]
+            out[f'{h} dies'] = '; '.join(dict.fromkeys(new)) or 'not split'
     return out
 
 
@@ -61,8 +78,11 @@ def build(path, rl_path, seed_path):
         papers = timeline.all_papers(family, shares)
         store.write_papers(conn, papers, about_rows(papers))
         store.write_shares(conn, shares)
+        why_not = refused(family)
         for label, new in scenarios(family):
             store.write_shares(conn, new, scenario=label)
+        store.write_scenarios(conn, [{'name': label, 'person': label[:-len(' dies')], 'refused': why_not.get(label)}
+                                     for label, _ in scenarios(family)])
         set_bodies(conn, family, shares)
         nodes, rels = dump(conn)
     text = cypher_script(nodes, rels)

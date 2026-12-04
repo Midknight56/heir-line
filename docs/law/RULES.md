@@ -40,8 +40,11 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
   personal chattels), whichever is greater, free of death duties and costs;"
 - AGD: "The spouse is further entitled to $10,000.00 or 1/10 of the net estate (whichever is greater), as an absolute
   interest, with interest thereon at a rate of 10% until paid."
-- Engine: the spouse first takes the greater of J$10,000 and 1/10 of the dead person's share of the land, counted
-  as part of the land's value (see Assumption A1). The rest is "the residue".
+- Engine: the spouse first takes the greater of J$10,000 and 1/10 of the dead person's estate, counted as part of
+  the land's value (see Assumption A1). The estate is ONE sum per death: every share of land the dead person held on
+  that day, on every parcel, added up. The first sum is worked out once on that total. Each share the person held is
+  then cut by the same fractions, so every new share still points back to the share it came from. The rest is "the
+  residue". Worked tests: `tests/test_timeline.py` (two parcels; two shares of one parcel).
 
 ### JM-SPOUSE-RESIDUE: the spouse's part of the residue
 - ACT s.4(1), Item 1(d) (PDF page 6 to 7, printed page 5 to 6): "the whole or a proportion of the residue of the residuary estate (after making provisions
@@ -184,14 +187,14 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
 | --- | --- | --- | --- |
 | N1 | A death with a will, or a will that covers only part of the estate | s.2 "intestate", s.8 | Marks the share "follows a will: read the will". Not split. |
 | N2 | Gifts made in life brought into account | s.5(1)(iii) | Not handled. Shares assume none. |
-| N3 | A child who dies under 18 and unmarried, after the parent | s.5(1)(i), s.5(2) | Not handled. `check` fails if the data has one. |
+| N3 | A child who dies under 18 and unmarried, after the parent | s.5(1)(i), s.5(2) | Refused before any split: the share stays with the mark "died under 18 and unmarried: not handled". `check` fails if the data has one. A what-if for such a person says "not worked out". |
 | N4 | The Crown's power to provide for dependants | Item 5(2) | Not handled. |
 | N5 | Disclaimer of a share | s.13A | Not handled. |
 | N6 | Who survived whom when two die together | not in this Act | Refused. `check` fails. |
 | N7 | Entailed interests, settlements, powers of appointment | s.3(2), s.6, s.10, s.13 | Not handled. |
 | N8 | A child born after the death ("en ventre sa mere") | s.2 | Not handled. |
 | N9 | Spouse sum interest, chattels, debts, costs, taxes | Item 1(a), 1(c); AGD page | Not handled (A1 to A3). |
-| N10 | Half blood when one parent is unknown | Item 4(1)(a), (b) | Refused: `check` flags it. |
+| N10 | Half blood when one parent is unknown | Item 4(1)(a), (b) | Refused before any split when the one known parent has another child: the share stays with a mark. |
 | N11 | A death before 1 January 2015 | A4 | Marked "the law in force then was not read". Not split. |
 
 ## Worked cases

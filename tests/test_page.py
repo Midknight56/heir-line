@@ -21,4 +21,4 @@ def test_page():
                           node, 'tools/page_test.mjs'], cwd=WEB, capture_output=True, text=True, timeout=180)
     print(out.stdout)
     assert out.returncode == 0, out.stdout + out.stderr
-    assert out.stdout.count('PASS') == 11 and 'FAIL' not in out.stdout
+    assert out.stdout.count('PASS') == 21 and 'FAIL' not in out.stdout

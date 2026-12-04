@@ -82,16 +82,24 @@ def run(family, extra_death=None):
     deaths = sorted((d(p['died']), name) for name, p in family['people'].items() if p.get('died'))
     days = [x for x, _ in deaths]
     for day, dead in deaths:
-        for s in [s for s in shares if s['holder'] == dead and s['until'] is None]:
-            if days.count(day) > 1:
+        mine = [s for s in shares if s['holder'] == dead and s['until'] is None]
+        if not mine:
+            continue
+        if days.count(day) > 1:
+            for s in mine:
                 s['marks'].append('two deaths on the same day: who survived whom is not handled (N6)')
-                continue
-            frac = Fraction(s['num'], s['den'])
-            value = Fraction(family['parcels'][s['parcel']]['value']) * frac
-            cut = engine.split_estate(f, dead, day, value)
-            if not cut.parts:
+            continue
+        # One estate per death: Item 1(b) speaks of "the net value of the estate". Every share the dead person held,
+        # on every parcel, is added up first; the split is worked out once and each share is cut by it.
+        value = sum((Fraction(family['parcels'][s['parcel']]['value']) * Fraction(s['num'], s['den']) for s in mine),
+                    Fraction(0))
+        cut = engine.split_estate(f, dead, day, value)
+        if not cut.parts:
+            for s in mine:
                 s['marks'] += [m for m in cut.marks if m not in s['marks']]
-                continue
+            continue
+        for s in mine:
+            frac = Fraction(s['num'], s['den'])
             s['until'] = str(day)
             for heir in sorted(cut.parts):
                 marks = [m.split(': ', 1)[1] for m in cut.marks if m.startswith(heir + ': ') and 'under 18 at the death' not in m]
