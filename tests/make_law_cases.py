@@ -83,7 +83,7 @@ case('grandparents', ['JM-OTHERS'], 'Item 4(1)(c): "on the grandparents ... in e
 case('an aunt of the whole blood', ['JM-OTHERS'], 'Item 4(1)(d)',
      fam({'x': P('1990-01-01'), 'm': P('1960-01-01', '2015-01-01'), 'g1': P('1930-01-01', '2010-01-01'), 'g2': P('1932-01-01', '2011-01-01'), 'u': P('1962-01-01')},
          [('x', 'm'), ('m', 'g1'), ('m', 'g2'), ('u', 'g1'), ('u', 'g2')]), {'u': '1'})
-case('nobody left: the Crown', ['JM-CROWN'], 'Item 5(a)', fam({'x': P()}), {'The Crown': '1'})
+case('nobody left: the Crown', ['JM-CROWN'], 'Item 5(a)', fam({'x': P()}), {'the-crown': '1'})
 case('a small estate: the J$10,000 floor', ['JM-SPOUSE-SUM', 'JM-SPOUSE-RESIDUE', 'JM-ISSUE'],
      'value J$50,000: 1/10 is J$5,000, less than J$10,000, so the first sum is 10,000/50,000 = 1/5; then 1/2 of 4/5 = 2/5; spouse 3/5; children 1/5 each',
      fam(kids2(), [('a', 'x'), ('b', 'x')], [('x', 's', '1970-01-01', None)]), {'s': '3/5', 'a': '1/5', 'b': '1/5'}, value=50000)

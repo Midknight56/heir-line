@@ -15,7 +15,7 @@ RULESET = json.load(open(RULES_FILE, encoding='utf-8'))
 APPLIES_FROM = Date.fromisoformat(RULESET['applies_from'])   # JM-TEXT-DATE
 ACT_START = Date(1937, 6, 1)                                # s.3(1): "dying after the 1st June, 1937"
 SPOUSE_FLOOR = Fraction(10000)                              # Item 1(b): "ten thousand dollars"
-CROWN = 'The Crown'                                         # Item 5
+CROWN = 'the-crown'                                         # Item 5
 
 MARK_OLD = 'the law in force then was not read'
 MARK_WILL = 'follows a will: read the will'
@@ -40,9 +40,10 @@ class Family:
 
     def __init__(self, f):
         self.people = f['people']
-        self.parents, self.kids = {}, {}
+        self.parents, self.kids, self.kind = {}, {}, {}
         for link in f.get('children', []):
             child, parent = link[0], link[1]
+            self.kind[(child, parent)] = link[2] if len(link) > 2 else 'birth'
             self.parents.setdefault(child, []).append(parent)
             self.kids.setdefault(parent, []).append(child)
         self.marriages = [(m[0], m[1], d(m[2]), d(m[3]) if len(m) > 3 else None) for m in f.get('marriages', [])]
@@ -147,7 +148,8 @@ def split_estate(family, dead, day, value):
     kids = f.kids.get(dead, [])
     issue = f.stocks(kids, day)                                     # JM-ISSUE, JM-ISSUE-DEF (adopted links count)
     parents = [p for p in f.parents.get(dead, []) if f.alive(p, day)]
-    issue_ids = ['JM-ISSUE'] + (['JM-ISSUE-DEF'] if any(len(l) > 2 and l[2] == 'adopted' for l in family_links(family, dead)) else [])
+    adopted = any(f.kind.get((k, dead)) == 'adopted' for k in kids)
+    issue_ids = ['JM-ISSUE'] + (['JM-ISSUE-DEF'] if adopted else [])
 
     if spouse:
         sp_ids = ['JM-SPOUSE-SUM', 'JM-SPOUSE-RESIDUE'] + (['JM-SPOUSE-DEF'] if by_partner else [])
@@ -182,12 +184,6 @@ def split_estate(family, dead, day, value):
     return Split(parts, rules, marks)
 
 
-def family_links(family, dead):
-    if isinstance(family, Family):
-        return []
-    return [l for l in family.get('children', []) if l[1] == dead]
-
-
 def others(f, dead, day, give, give_stocks, marks):
     """Item 4(1) in its order, then Item 5."""
     if len(f.parents.get(dead, [])) < 2 and f.parents.get(dead):
@@ -209,3 +205,4 @@ def others(f, dead, day, give, give_stocks, marks):
             give_stocks(s, Fraction(1), ['JM-OTHERS'])
             return
     give(CROWN, Fraction(1), ['JM-CROWN'])                            # Item 5
+    marks.append(f'{CROWN}: no relative of {dead} is in this record; the Crown takes only if none exists (Item 5)')
