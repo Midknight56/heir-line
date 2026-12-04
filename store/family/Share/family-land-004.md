@@ -10,7 +10,6 @@ name: family-land-004
 num: 3
 BY_RULE:
   - "[[Rule/JM-ISSUE]]"
-  - "[[Rule/JM-ISSUE-DEF]]"
   - "[[Rule/JM-S4-5]]"
 CAME_FROM:
   - "[[Share/family-land-001]]"

@@ -8,7 +8,7 @@ See who holds family land today when nobody made a will, the chain of deaths beh
 
 **Relate and connected context.** The answer lives in the graph's links. Each share is a node. It is linked to the share it `CAME_FROM`, the death it came `ON_DEATH_OF`, the person it is `HELD_BY` and every rule of the Act it follows `BY_RULE`. "Why does Sonia hold 33/800?" is one walk up `CAME_FROM`. "Which shares does a missing death certificate block?" is one walk down. The store ships in the repo as a folder of notes and as one `.rl` file. The same graph runs in the browser.
 
-**Functionality and completeness.** Four questions work end to end, from the command line, from Python and in the page: who holds the land today, why each share exists, which papers are missing and what they block, and what happens if a holder dies today. The what if runs inside a Relate transaction and rolls back, so the store does not change. 41 tests pass, among them 26 law cases worked by hand.
+**Functionality and completeness.** Four questions work end to end, from the command line, from Python and in the page: who holds the land today, why each share exists, which papers are missing and what they block, and what happens if a holder dies today. The what if runs inside a Relate transaction and rolls back, so the store does not change. 43 tests pass, among them 26 law cases worked by hand.
 
 **Usefulness.** In Jamaica a lot of family land is still in the name of someone who died years ago. Before the family can sell, borrow or build, they must work out who the heirs are and find the papers. Heir Line gives them that picture in one screen: every holder, the fraction each holds, the words of the Act behind it, and the 3 papers that hold up 6 shares.
 
@@ -66,7 +66,7 @@ The rules come from the Intestates' Estates and Property Charges Act of Jamaica.
 | `BY_RULE` | Share, Rule | each rule the split followed |
 | `NEEDS` | Share, Paper | a paper the holder must show |
 
-In all: 142 nodes and 615 relationships. Python works out the fractions exactly (no rounding) from the facts in the store, then writes the shares back as nodes and links. Every question after that is a Cypher query in `queries/`.
+In all: 142 nodes and 607 relationships. Python works out the fractions exactly (no rounding) from the facts in the store, then writes the shares back as nodes and links. Every question after that is a Cypher query in `queries/`.
 
 ## Setup and run
 
@@ -173,7 +173,7 @@ python -m heir_line why sonia-reid
 ```text
 Information to help you prepare. Not legal advice. Law: The Intestates' Estates and Property Charges Act (Jamaica), read 2026-12-03.
 share family-land-013:
-  2015-06-10  Josiah Ellery died -> Lloyd Ellery 3/40  by JM-ISSUE (s.5(1)(i)), JM-ISSUE-DEF (s.2(1)), JM-S4-5 (s.4(5))
+  2015-06-10  Josiah Ellery died -> Lloyd Ellery 3/40  by JM-ISSUE (s.5(1)(i)), JM-S4-5 (s.4(5))
   2022-08-08  Lloyd Ellery died -> Sonia Reid 33/800  by JM-S4-5 (s.4(5)), JM-SPOUSE-DEF (s.2(1), s.2(2)), JM-SPOUSE-RESIDUE (s.4(1) Item 1(d)), JM-SPOUSE-SUM (s.4(1) Item 1(b))
 ```
 

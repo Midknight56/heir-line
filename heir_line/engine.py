@@ -141,15 +141,15 @@ def split_estate(family, dead, day, value):
         for m in members:
             got = {}
             f.down_the_line(m, part / len(members), day, got)
+            own = ids + (['JM-ISSUE-DEF'] if f.kind.get((m, dead)) == 'adopted' else [])  # only the adopted child's line
             for heir, p in got.items():
-                give(heir, p, ids)
+                give(heir, p, own)
 
     spouse, by_partner = f.spouse(dead, day)
     kids = f.kids.get(dead, [])
     issue = f.stocks(kids, day)                                     # JM-ISSUE, JM-ISSUE-DEF (adopted links count)
     parents = [p for p in f.parents.get(dead, []) if f.alive(p, day)]
-    adopted = any(f.kind.get((k, dead)) == 'adopted' for k in kids)
-    issue_ids = ['JM-ISSUE'] + (['JM-ISSUE-DEF'] if adopted else [])
+    issue_ids = ['JM-ISSUE']
 
     if spouse:
         sp_ids = ['JM-SPOUSE-SUM', 'JM-SPOUSE-RESIDUE'] + (['JM-SPOUSE-DEF'] if by_partner else [])

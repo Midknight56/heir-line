@@ -10,7 +10,6 @@ num: 27
 scenario: pearl-shaw dies
 BY_RULE:
   - "[[Rule/JM-ISSUE]]"
-  - "[[Rule/JM-ISSUE-DEF]]"
 CAME_FROM:
   - "[[Share/family-land-009]]"
 HELD_BY:

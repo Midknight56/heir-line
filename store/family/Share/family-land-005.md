@@ -12,7 +12,6 @@ until:
   value: 2024-11-11
 BY_RULE:
   - "[[Rule/JM-ISSUE]]"
-  - "[[Rule/JM-ISSUE-DEF]]"
   - "[[Rule/JM-S4-5]]"
 CAME_FROM:
   - "[[Share/family-land-001]]"

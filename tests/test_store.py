@@ -157,3 +157,13 @@ def test_no_real_people(built):
     with store.connect(built['notes'], read_only=True) as c:
         names = {r['n'] for r in store.q(c, 'MATCH (p:Person) RETURN p.name AS n')}
     assert names <= listed, names - listed
+
+
+def test_adoption_rule_only_on_the_adopted_line(built):
+    # Andre is adopted. Josiah's death gives him a share by JM-ISSUE-DEF. Lloyd, born to Josiah, gets none of it.
+    with store.connect(built['notes'], read_only=True) as c:
+        rows = store.q(c, "MATCH (s:Share)-[:ON_DEATH_OF]->(:Person {name: 'josiah-ellery'}), (s)-[:HELD_BY]->(h:Person), "
+                          "(s)-[:BY_RULE]->(r:Rule) WHERE s.scenario IS NULL RETURN h.name AS h, collect(r.name) AS rules")
+    rules = {r['h']: set(r['rules']) for r in rows}
+    assert 'JM-ISSUE-DEF' in rules['andre-ellery']
+    assert all('JM-ISSUE-DEF' not in v for h, v in rules.items() if h != 'andre-ellery'), rules
