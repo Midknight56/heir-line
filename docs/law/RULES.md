@@ -11,6 +11,12 @@ comes from. A rule with no quote here is not in the engine.
 | --- | --- | --- | --- |
 | ACT | The Intestates' Estates and Property Charges Act, revised text. Pages authorized by L.N. 104A/2019 and L.N. 17/1989. The official statute page says "Operational Date: June 1, 1937" and "Last Amendment: January 1, 2015". | https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act/download | `intestates-estates-act.pdf` (19 pages, a scan; read as pictures, page by page) |
 | AGD | Administrator-General's Department, "Administration of Estates", section "Table of Distribution" | https://agd.gov.jm/agd-services/administration-of-estates/ | `agd-agd-services-administration-of-estates.html` |
+
+Each Act quote below names its PDF page and printed page. All 15 were read on the page pictures and matched word for
+word on 4 Dec 2026; the clean text is in `act-quoted-sections.md`. `intestates-estates-act.txt` is machine text from
+the scan, kept as downloaded, and has many errors: do not use it to check a quote. JM-TEXT-DATE quotes the Ministry of
+Justice statute web page (`moj-statute-page.html`), not the PDF. Every other rule's words come from the Act PDF; the
+AGD lines are the AGD pages.
 | FAQ | Administrator-General's Department, "Faqs", section "How do I prove my relationship to the deceased?" | https://agd.gov.jm/about-us/faqs/ | `agd-about-us-faqs.html` |
 
 ## The rules
@@ -18,9 +24,9 @@ comes from. A rule with no quote here is not in the engine.
 Each rule has an id. The engine stores each one as a `Rule` node with the same id, section, words and source.
 
 ### JM-S3: who the Act covers
-- ACT s.3(1): "With regard to the real estate and personal inheritance of every person dying after the 1st June, 1937,
+- ACT s.3(1) (PDF page 4 to 5, printed page 4.01 to 4.02): "With regard to the real estate and personal inheritance of every person dying after the 1st June, 1937,
   there shall be abolished— (a) all existing modes, rules and canons of descent ..."
-- ACT s.4(1): "The residuary estate of an intestate shall be distributed in the manner or held on the trusts specified
+- ACT s.4(1) (PDF page 5, printed page 4.02): "The residuary estate of an intestate shall be distributed in the manner or held on the trusts specified
   in the following Table of Distribution—"
 - Engine: a death on or before 1 June 1937 is not split. It is marked "before this Act".
 
@@ -30,7 +36,7 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
   in force then was not read" and is not split (A4).
 
 ### JM-SPOUSE-SUM: the spouse's first sum
-- ACT s.4(1), Item 1(b): "ten thousand dollars or a sum equal to ten per cent of the net value of the estate (excluding
+- ACT s.4(1), Item 1(b) (PDF page 6, printed page 5): "ten thousand dollars or a sum equal to ten per cent of the net value of the estate (excluding
   personal chattels), whichever is greater, free of death duties and costs;"
 - AGD: "The spouse is further entitled to $10,000.00 or 1/10 of the net estate (whichever is greater), as an absolute
   interest, with interest thereon at a rate of 10% until paid."
@@ -38,7 +44,7 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
   as part of the land's value (see Assumption A1). The rest is "the residue".
 
 ### JM-SPOUSE-RESIDUE: the spouse's part of the residue
-- ACT s.4(1), Item 1(d): "the whole or a proportion of the residue of the residuary estate (after making provisions
+- ACT s.4(1), Item 1(d) (PDF page 6 to 7, printed page 5 to 6): "the whole or a proportion of the residue of the residuary estate (after making provisions
   pursuant to paragraphs (a), (b) and (c) apportioned on the following principles—
   (i) if there is no child or other issue and no parent surviving the intestate, the whole of the residue aforesaid,
   absolutely;
@@ -51,10 +57,10 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
   parents (in equal share if both alive)".
 
 ### JM-ISSUE: children and their lines
-- ACT s.4(1), Item 2: "There shall be held upon the statutory trusts for the issue of the intestate— (a) if the
+- ACT s.4(1), Item 2 (PDF page 7, printed page 6): "There shall be held upon the statutory trusts for the issue of the intestate— (a) if the
   intestate leaves no surviving spouse, the residuary estate; (b) if the intestate leaves a surviving spouse, the
   residuary estate after taking account of all entitlements of the surviving spouse under Item 1."
-- ACT s.5(1)(i): "in trust, in equal shares if more than one, for all or any the children or child of the intestate,
+- ACT s.5(1)(i) (PDF page 10, printed page 9): "in trust, in equal shares if more than one, for all or any the children or child of the intestate,
   living at the death of the intestate, who attain the age of eighteen years or marry under that age, and for all or
   any of the issue living at the death of the intestate who attain the age of eighteen years or marry under that age
   of any child of the intestate who predeceases the intestate, such issue to take through all degrees, according to
@@ -68,14 +74,14 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
   not counted.
 
 ### JM-S4-5: a child who died first still counts against the spouse
-- ACT s.4(5): "Where a child of an intestate predeceases the intestate and is survived by issue who survives the
+- ACT s.4(5) (PDF page 9, printed page 8): "Where a child of an intestate predeceases the intestate and is survived by issue who survives the
   intestate the issue shall take the share to which that child would have been entitled, so, however, that the
   apportionment of the estate between the spouse and issue shall be on such basis as would apply if the child of the
   intestate had survived the intestate."
 - Engine: when it picks 2/3 (one child) or 1/2 (more than one child) for the spouse, it counts such a child as alive.
 
 ### JM-PARENTS: parents
-- ACT s.4(1), Item 3: "If the intestate leaves a parent or parents and— (a) leaves no surviving spouse or issue, the
+- ACT s.4(1), Item 3 (PDF page 7 to 8, printed page 6 to 7): "If the intestate leaves a parent or parents and— (a) leaves no surviving spouse or issue, the
   parents or surviving parent, as the case may be, shall take (where more than one survive the intestate, in equal
   shares) the residuary estate, absolutely; (b) leaves a surviving spouse but no issue, the parents or surviving
   parent, as the case may be, shall take (where more than one survive the intestate, in equal shares) the residue of
@@ -85,7 +91,7 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
   parent takes absolutely."
 
 ### JM-OTHERS: brothers, sisters, grandparents, uncles and aunts
-- ACT s.4(1), Item 4(1): "If the intestate leaves no surviving spouse, issue or parents, the residuary estate shall
+- ACT s.4(1), Item 4(1) (PDF page 8, printed page 7): "If the intestate leaves no surviving spouse, issue or parents, the residuary estate shall
   devolve on the other relatives entitled under this Item who survive the intestate, in the following order and
   manner, namely— (a) firstly, be held under the statutory trusts for the brothers and sisters of the whole blood of
   the intestate; but if no person takes an absolutely vested interest under such trusts; then (b) secondly, be held
@@ -96,7 +102,7 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
   of a parent of the intestate); but if no person takes an absolutely vested interest under such trusts; then
   (e) fifthly, be held under the statutory trusts for the uncles and aunts of the intestate (being brothers and sisters
   of the half blood of a parent of the intestate)."
-- ACT s.5(3): "Where under this Part the residuary estate of an intestate or any part thereof is directed to be held
+- ACT s.5(3) (PDF page 12, printed page 11): "Where under this Part the residuary estate of an intestate or any part thereof is directed to be held
   on the statutory trusts for any class of relatives of the intestate, other than issue of the intestate, the same
   shall be held on trusts corresponding to the statutory trusts for the issue of the intestate (other than the
   provision for bringing any money or property into account) as if such trusts (other than as aforesaid) were repeated
@@ -107,21 +113,21 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
 - Whole blood means both parents shared. Half blood means one parent shared.
 
 ### JM-CROWN: nobody left
-- ACT s.4(1), Item 5: "If— (a) the intestate leaves no surviving spouse, issue, parents or other eligible relatives;
+- ACT s.4(1), Item 5 (PDF page 9, printed page 8): "If— (a) the intestate leaves no surviving spouse, issue, parents or other eligible relatives;
   or (b) for any other reason there is default of any person taking an absolute interest under the preceding Items
   of this Table, then, subject to subsection (2) the residuary estate of the intestate shall devolve on the Crown as
   bona vacantia."
-- Engine: the share goes to a holder named "The Crown". Subsection (2) (the Crown "may provide for dependants") is
+- Engine: the share goes to a holder named "The Crown". Subsection (2) (the Crown "may provide for dependants", PDF page 9, printed page 8) is
   not handled.
 
 ### JM-SPOUSE-DEF: who is a spouse
-- ACT s.2(1): "'spouse' includes— (a) a single woman who has lived and cohabited with a single man as if she were in
+- ACT s.2(1) (PDF page 4, printed page 4.01): "'spouse' includes— (a) a single woman who has lived and cohabited with a single man as if she were in
   law his wife for a period of not less than five years immediately preceding the date of his death; and (b) a single
   man who has lived and cohabited with a single woman as if he were in law her husband for a period of not less than
   five years immediately preceding the date of her death."
-- ACT s.2(1): "'single woman' and 'single man' used with reference to the definition of 'spouse' include a widow or
+- ACT s.2(1) (PDF page 4, printed page 4.01): "'single woman' and 'single man' used with reference to the definition of 'spouse' include a widow or
   widower, as the case may be, or a divorcee;"
-- ACT s.2(2): "For the purposes of this Act where a person who is a single woman or single man may be regarded as a
+- ACT s.2(2) (PDF page 4, printed page 4.01): "For the purposes of this Act where a person who is a single woman or single man may be regarded as a
   spouse of an intestate then as respects such intestate— (a) only one such person shall be so regarded; and (b) to
   be identified as the surviving spouse, that single man or woman, as the case may be, shall make an application to
   the Court for an order declaring that person to be the surviving spouse of the intestate."
@@ -130,7 +136,7 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
   else. Such a partner needs the Court order: the papers list asks for it.
 
 ### JM-ISSUE-DEF: adopted children count
-- ACT s.2(1): "'issue' includes an adopted child or a child en ventre sa mere at the death of the intestate;"
+- ACT s.2(1) (PDF page 3, printed page 4): "'issue' includes an adopted child or a child en ventre sa mere at the death of the intestate;"
 - Engine: a `CHILD_OF` link of kind `adopted` counts like kind `birth`. A child not yet born at the death is not
   handled (see N8).
 

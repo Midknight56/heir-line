@@ -40,3 +40,16 @@ def test_cases_name_known_rules():
     for c in CASES:
         for r in c['rules']:
             assert r in names or re.fullmatch(r'N\d+', r), (c['name'], r)
+
+
+def test_rule_words_are_in_the_checked_sources():
+    # Each rule's words must sit inside a source checked by hand: the Act quotes read on the PDF page pictures
+    # (docs/law/act-quoted-sections.md) or the saved Ministry of Justice statute page. Letters and digits only.
+    import html, json, os, re
+    law = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'docs', 'law')
+    norm = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())
+    act = norm(open(os.path.join(law, 'act-quoted-sections.md'), encoding='utf-8').read())
+    moj = norm(html.unescape(re.sub(r'<[^>]+>', ' ', open(os.path.join(law, 'moj-statute-page.html'), encoding='utf-8').read())))
+    rules = json.load(open(os.path.join(law, '..', '..', 'heir_line', 'rules_jm.json'), encoding='utf-8'))['rules']
+    missing = [r['name'] for r in rules if norm(r['words']) not in act and norm(r['words']) not in moj]
+    assert missing == [], missing
