@@ -1,19 +1,19 @@
-/* Palette A "Red earth" is the default. B and C exist so the owner can pick by picture (?palette=b or c). */
+/* Palette B "Hillside" (green) is the default. A "Red earth" and C stay for comparison (?palette=a or c). */
 :root {
+  --bg: #e3eddc; --paper: #f6faf1; --ink: #17261a; --muted: #55685a; --line: #c2d3ba;
+  --accent: #2f7a4a; --accent-ink: #fff; --good: #2f7a4a; --warn: #a0461c; --dead: #d8e3d1;
+  --s1: #2f7a4a; --s2: #c9a227; --s3: #5b8f3a; --s4: #1f4d33; --s5: #8bb174; --s6: #a37b1f;
+  --s7: #3e6b5c; --s8: #d1b85a; --s9: #6c8f2f; --s10: #4d5f36; --s11: #9fbf8a; --s12: #7a6a2a;
+  --s13: #2a5e4e; --s14: #b6a04a; --s15: #577a3a; --s16: #84a06a;
+  --radius: 10px; --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+:root[data-palette="a"] {
   --bg: #f5ede1; --paper: #fffaf2; --ink: #2a1c12; --muted: #6f5b4b; --line: #d9c7b1;
   --accent: #b4532a; --accent-ink: #fff; --good: #2f6b45; --warn: #9a3412; --dead: #e8ddd0;
   --s1: #b4532a; --s2: #2f6b45; --s3: #d39b2a; --s4: #6d3f2a; --s5: #4f7f8c; --s6: #8a9a3c;
   --s7: #c2765a; --s8: #3f4f2e; --s9: #a8743a; --s10: #7a5c8f; --s11: #5e8f6a; --s12: #cf8b5d;
   --s13: #8c4a3c; --s14: #9b8a5a; --s15: #47705f; --s16: #b8925f;
-  --radius: 10px; --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --serif: Georgia, "Times New Roman", serif;
-}
-:root[data-palette="b"] {
-  --bg: #edf2e8; --paper: #fbfdf8; --ink: #17261a; --muted: #55685a; --line: #c9d6c3;
-  --accent: #2f7a4a; --accent-ink: #fff; --good: #2f7a4a; --warn: #a0461c; --dead: #dfe6d9;
-  --s1: #2f7a4a; --s2: #c9a227; --s3: #5b8f3a; --s4: #1f4d33; --s5: #8bb174; --s6: #a37b1f;
-  --s7: #3e6b5c; --s8: #d1b85a; --s9: #6c8f2f; --s10: #4d5f36; --s11: #9fbf8a; --s12: #7a6a2a;
-  --s13: #2a5e4e; --s14: #b6a04a; --s15: #577a3a; --s16: #84a06a;
 }
 :root[data-palette="c"] {
   --bg: #f2ede2; --paper: #fffdf8; --ink: #0f2a30; --muted: #4f6a6e; --line: #cfd8d3;
@@ -187,6 +187,6 @@ u.conditional { border-radius: 3px; }
 .seg.dim .blk { opacity: .6; }
 
 /* the form: entries that need fixing, the scope questions, proof options */
-.mine .bad { outline: 2px solid var(--warn, #b4532a); outline-offset: 2px; border-radius: 6px; }
+.mine .bad { outline: 2px solid var(--warn, #a0461c); outline-offset: 2px; border-radius: 6px; }
 .mine label.tick { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
 .mine .proof { display: block; margin-top: 4px; color: var(--ink); opacity: .85; }

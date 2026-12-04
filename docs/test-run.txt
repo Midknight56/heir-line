@@ -70,7 +70,7 @@ PASS why uses the what if: Dane reaches the adoption rule Why Dane Shaw would ho
    
 PASS what if: Andre is refused, not split Not worked out.
       This person is under 18 and unmarried. A child who dies under 18 and unmarried is a case this tool does not handle (N3 in the rules file).
-PASS freeze test: stopped at 2 s, page answers after 2411 ms
+PASS freeze test: stopped at 2 s, page answers after 2176 ms
 PASS freeze test: two stalled questions at once, both end and the page answers after 
 PASS form bad path: an empty form says what to fix 
 PASS form: the example gives dated shares 
@@ -161,5 +161,5 @@ tests/test_timeline.py::test_cohabitation_that_ended_before_the_death_does_not_c
 tests/test_timeline.py::test_a_partner_given_twice_counts_once PASSED
 tests/test_timeline.py::test_two_partners_who_could_each_count_as_spouse_are_refused PASSED
 
-============================= 62 passed in 38.50s =============================
-guard: exit 0, peak 644 MB
+============================= 62 passed in 19.28s =============================
+guard: exit 0, peak 714 MB

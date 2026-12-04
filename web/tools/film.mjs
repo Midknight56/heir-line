@@ -22,7 +22,7 @@ const wait = (ms) => page.waitForTimeout(ms);
 try {
   await page.goto(`http://127.0.0.1:${port}/index.html`);
   await page.waitForSelector('body[data-ready="1"]', { timeout: 30000 });
-  await page.addStyleTag({ content: '#fc{position:fixed;z-index:99;width:22px;height:22px;border-radius:50%;background:rgba(42,28,18,.55);border:2px solid #fff;pointer-events:none;transform:translate(-50%,-50%);transition:left .6s ease,top .6s ease} #fc.down{background:rgba(180,83,42,.8)} header.top,main,footer{zoom:1.4} #term{position:fixed;inset:0;z-index:98;background:#1d1611;color:#f3e7d6;font:14px/1.35 Consolas,monospace;padding:40px 40px;white-space:pre-wrap;overflow:hidden} #term b{color:#e8a26f;font-weight:400}' });
+  await page.addStyleTag({ content: '#fc{position:fixed;z-index:99;width:22px;height:22px;border-radius:50%;background:rgba(23,38,26,.55);border:2px solid #fff;pointer-events:none;transform:translate(-50%,-50%);transition:left .6s ease,top .6s ease} #fc.down{background:rgba(47,122,74,.85)} header.top,main,footer{zoom:1.4} #term{position:fixed;inset:0;z-index:98;background:#14211a;color:#e8f1e3;font:14px/1.35 Consolas,monospace;padding:40px 40px;white-space:pre-wrap;overflow:hidden} #term b{color:#9fd3a8;font-weight:400}' });
   await page.evaluate(() => dispatchEvent(new Event('resize'))); await wait(300);
   await page.evaluate(() => { const c = document.createElement('div'); c.id = 'fc'; c.style.left = '960px'; c.style.top = '700px'; document.body.append(c); });
   const point = async (sel) => {
