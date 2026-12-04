@@ -1,5 +1,5 @@
 // Headless pictures of the built page. usage: node tools/shoot.mjs <out.png> [width] [height] [query] [action]
-// action: none | select:<person> | tab:<name> | year:<yyyy> | whatif:<person> | scroll:<css>, several joined by commas
+// action: none | select:<person> | tab:<name> | year:<yyyy> | whatif:<person> | scroll:<css> | click:<css>, several joined by commas
 // env SHOT_ROOT and SHOT_PREFIX serve another folder under a sub path (as GitHub Pages does)
 // env SHOT_FULL=0 keeps only the screen (no full page); SHOT_SCALE sets the pixel ratio
 import { chromium } from '@playwright/test';
@@ -23,6 +23,7 @@ try {
     if (kind === 'year') await page.$eval('#year', (el, v) => { el.value = v; el.dispatchEvent(new Event('input')); }, arg);
     if (kind === 'whatif') { await page.click('.tabs button[data-tab="whatif"]'); await page.selectOption('#who', arg); }
     if (kind === 'scroll') await page.$eval(arg, (el) => el.scrollIntoView({ block: 'start' }));
+    if (kind === 'click') { await page.click(arg); await page.waitForTimeout(1200); }
     await page.waitForTimeout(400);
   }
   await page.waitForTimeout(900);

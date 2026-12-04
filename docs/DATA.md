@@ -68,6 +68,6 @@ Not a person: `the-crown` is the holder the engine uses for Item 5 (bona vacanti
 | A death with a will (not split) | Winston Ellery |
 | A death before 1 January 2015 (not split) | Hyacinth Ellery, holder of the pen lot, died 2011 |
 | Whole blood before half blood | Desmond Grant's sister Marcia takes; half brother Delroy does not |
-| Holders under 18 today | Andre, Ava and Liam Ellery |
+| Holders under 18 today | Andre, Ava and Liam Ellery (a what if of their death is refused: N3) |
 | The J$10,000 floor on the spouse's first sum | Rohan Ellery's estate (J$67,500) |
 | Adopted children | Andre Ellery (holds a share today), Dane Shaw (shows in the what-if for Pearl Shaw) |

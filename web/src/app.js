@@ -1,18 +1,21 @@
 // Heir Line try-it page. Every answer comes from a query file in queries/, run by Relate in a web worker.
-// The page never works out a share: the law lives in the Python engine, and its results are in seed.cypher.
+// The demo family's shares were worked out by the Python engine and are in seed.cypher. The form for your own family
+// (mine.js) works them out with engine.js, the same rules, tested against the Python engine on every worked case.
+import { setupMine } from './mine.js';
 
 const PARCEL = 'family-land';
 const params = new URLSearchParams(location.search);
 if (params.get('palette')) document.documentElement.dataset.palette = params.get('palette');
 
 // ---------- Relate in a worker, with a 2 second watchdog ----------
-let worker, seq = 0, waiting = {}, seedText = '', ready = null;
+let worker, seq = 0, waiting = {}, seedText = '', ready = null, mineSeed = null;
 const texts = {};
 
 function startWorker() {
   worker = new Worker('./worker.js', { type: 'module' });
   worker.onmessage = (e) => { const f = waiting[e.data.id]; delete waiting[e.data.id]; f && f(e.data); };
-  ready = post({ op: 'init', seed: seedText }, 30000);
+  ready = post({ op: 'init', seed: seedText }, 30000)
+    .then((r) => (mineSeed ? post({ op: 'mine', seed: mineSeed }, 30000).then(() => r) : r));   // a fresh worker gets both graphs
   return ready;
 }
 async function send(msg, ms = 2000) {
@@ -33,8 +36,13 @@ function post(msg, ms) {
     worker.postMessage({ id, ...msg });
   });
 }
-async function ask(file, p = null) {
-  const r = await send({ op: 'q', q: texts[file], params: p });
+async function loadMine(seed) {
+  mineSeed = seed;
+  const r = await send({ op: 'mine', seed }, 10000);
+  if (!r.ok) throw new Error(r.timeout ? 'no answer in 10 seconds' : r.error);
+}
+async function ask(file, p = null, graph = 'demo') {
+  const r = await send({ op: 'q', q: texts[file], params: p, graph });
   if (!r.ok) throw new Error(r.timeout ? 'no answer in 2 seconds' : (r.error || JSON.stringify(r.env && r.env.error)));
   const { columns, rows } = r.env;
   return rows.map((row) => Array.isArray(row) ? Object.fromEntries(columns.map((c, i) => [c, val(row[i])])) : mapVals(row));
@@ -450,6 +458,7 @@ async function main() {
   scrollTreeTo(parcels.find((p) => p.name === PARCEL).first);
   for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => tab(b.dataset.tab);
   $('#year').oninput = () => showYear();
+  setupMine({ ask, loadMine, rules: await ask('16-rules'), plain: PLAIN, order: ORDER, nice, fr, pct });
   document.body.dataset.ready = '1';
 }
 

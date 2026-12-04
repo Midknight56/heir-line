@@ -26,7 +26,7 @@ In an MCP host's config:
 }
 ```
 
-The server gives two tools:
+Its tool list includes these two (the test checks both are there, not that there are no others):
 
 | Tool | What it does |
 | --- | --- |
@@ -48,9 +48,10 @@ The server gives two tools:
 (:Share)-[:ON_DEATH_OF]->(:Person)       the death that made it
 (:Share)-[:BY_RULE]->(:Rule)             each rule of the Act it followed
 (:Share)-[:NEEDS]->(:Paper {held})       a paper the holder must show
+(:Scenario {refused})-[:DEATH_OF]->(:Person)   one what if; refused holds the reason when it is not split
 ```
 
-A `Share` has `num` and `den` (the exact fraction), `from`, `until` (empty while it is held), `marks` (things a person must look at) and `scenario` (set only on what if shares). A `Rule` has `name`, `section` and `words` (the Act's own words). People are named by slug, such as `sonia-reid`.
+A `Share` has `num` and `den` (the exact fraction), `from`, `until` (empty while it is held), `marks` (things a person must look at) and `scenario` (set only on what if shares). A `Rule` has `name`, `section` and `words` (the Act's words, or for JM-TEXT-DATE the statute page's). A first owner's share has no `CAME_FROM`, `ON_DEATH_OF` or `BY_RULE`: it starts from the title. People are named by slug, such as `sonia-reid`.
 
 ## Questions to start with
 
@@ -58,11 +59,12 @@ Use the files in `queries/`. Each one starts with a comment that says what it an
 
 | Question | File | Parameter |
 | --- | --- | --- |
-| Who holds the land today? | `01-holders-today.cypher` | none |
+| Who holds a modeled share on the record's date (the `Meta` node's `as_of`)? | `01-holders-today.cypher` | none |
 | Why does this share exist? | `02-why-this-share.cypher` | `share`, such as `family-land-013` |
 | Which papers are missing, and what do they block? | `03-missing-papers.cypher` | none |
 | Who held the land on a day? | `05-held-in-year.cypher` | `day`, a string such as `"2016-01-01"` |
 | Who would hold what if this person died today? | `06-what-if.cypher` | `scenario`, such as `pearl-shaw dies` |
+| Which what ifs exist, and which were refused (and why)? | `15-scenarios.cypher` | none |
 
 Today's shares only: `WHERE s.until IS NULL AND s.scenario IS NULL`.
 
@@ -73,11 +75,11 @@ relate query -d store/family.rl --read-only --mode table --param 'day="2016-01-0
 relate query -d store/family.rl --read-only --mode table --param 'scenario=pearl-shaw dies' < queries/06-what-if.cypher
 ```
 
-What if shares are worked out ahead of time, at build, for every living holder. The live what if (`python -m heir_line whatif <person>`) works them out again inside a transaction and rolls back.
+What if shares are worked out ahead of time, at build, for every living holder. A death the engine does not handle (a child under 18 and unmarried, N3) has no shares: its `Scenario` node says why. The live what if (`python -m heir_line whatif <person>`) works them out again inside a transaction and rolls back.
 
 ## Rules for an agent
 
 - Say "Information to help you prepare. Not legal advice." with any answer about who holds the land.
 - Quote the Act from `Rule.words`. Do not write the law in your own words as if it were the Act.
-- Pass on every mark on a share. A mark means a person must look at something (a will, a Court order, a holder under 18, a death before 2015).
+- Pass on every mark on a share. A mark means a person must look at something (a will, a Court order, a holder under 18, a death before 2015). Call these shares modeled, not settled.
 - The family is invented. Do not present it as a real family.

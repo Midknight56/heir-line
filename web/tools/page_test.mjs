@@ -66,6 +66,29 @@ try {
   const frozen = await page.evaluate(() => window.heir.raw('UNWIND range(1, 100000) AS a UNWIND range(1, 100000) AS b RETURN count(*) AS n'));
   const after = await page.evaluate(async () => (await window.heir.ask('13-as-of'))[0].as_of);
   ok('freeze test: stopped at 2 s, page answers after', frozen.timeout === true && String(after).startsWith('2026-12-01'), `${Date.now() - t} ms`);
+  // the form for your own family land (kept in this browser)
+  await page.click('#mine-go');
+  ok('form bad path: an empty form says what to fix', (await page.textContent('#mine-out')).includes('Fix these first') && (await page.textContent('#mine-out')).includes('Pick the first owner'));
+  await page.click('#mine-example');
+  await page.waitForFunction(() => document.querySelector('#mine-out').dataset.done);
+  const mo = await page.textContent('#mine-out');
+  ok('form: the example gives dated shares', mo.includes('as of') && mo.includes('Paul Bailey') && mo.includes('11/20') && mo.includes('Ruth Bailey') && mo.includes('Kim Bailey') && mo.includes('9/40') && mo.includes('adding up to the whole land'), mo.slice(0, 200));
+  ok('form: each share names the death and the section', mo.includes('Grace Bailey died 3 March 2021') && mo.includes('Item 1(b)') && mo.includes('s.4(5)'));
+  const mp = await page.textContent('#mine-papers');
+  ok('form: papers to bring, missing, not sure', mp.includes('Bring these (3)') && mp.includes('Death certificate of Grace Bailey') && mp.includes('missing (1)')
+    && mp.includes('Birth certificate of Mark Bailey') && mp.includes('Blocks the shares of Kim Bailey') && mp.includes('not sure (3)'), mp.slice(0, 300));
+  await page.selectOption('[data-paper="birth-certificate-p4"]', 'held');
+  await page.waitForFunction(() => document.querySelector('#mine-papers').textContent.includes('missing (0)'));
+  ok('form: marking a paper held moves it to the list to bring', (await page.textContent('#mine-papers')).includes('Bring these (4)'));
+  await page.reload();
+  await page.waitForSelector('body[data-ready="1"]', { timeout: 30000 });
+  await page.waitForFunction(() => document.querySelector('#mine-out').dataset.done, null, { timeout: 15000 });
+  ok('form: kept in this browser after a reload', (await page.$$('#mine-form [data-list="people"][data-f="name"]')).length === 5 && (await page.textContent('#mine-papers')).includes('Bring these (4)'));
+  await page.evaluate(() => document.body.classList.add('printing-mine'));
+  await page.emulateMedia({ media: 'print' });
+  const shown = await page.evaluate(() => ['#mine-form', '.tree-card', '#mine-papers', '#mine-out .shares'].map((s) => getComputedStyle(document.querySelector(s)).display));
+  ok('form: the print view holds only the shares and the papers', shown[0] === 'none' && shown[1] === 'none' && shown[2] !== 'none' && shown[3] !== 'none', shown.join(','));
+  await page.emulateMedia({ media: 'screen' });
   ok('no script errors', errors.length === 0, errors.join(' | '));
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await phone.goto(`http://127.0.0.1:${port}/index.html`);

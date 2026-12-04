@@ -2,13 +2,15 @@
 import json, os, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RELATE = os.environ.get('RELATE_EXE', r'C:\Users\adria\Tools\relate-1.5.0\relate.exe')
+RELATE = os.environ.get('RELATE_EXE') or shutil.which('relate')   # the README's pinned Relate 1.5.0, found on the PATH
 
 
 def tracked_copy():
     out = tempfile.mkdtemp(prefix='heir-line-readme-')
     files = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0')
     for f in filter(None, files):
+        if not os.path.exists(os.path.join(ROOT, f)):
+            continue                      # deleted in the working tree, not yet committed
         dst = os.path.join(out, f)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(os.path.join(ROOT, f), dst)
@@ -23,9 +25,14 @@ def test_readme_commands():
                              cwd=copy, capture_output=True, text=True, timeout=300)
         print(out.stdout)
         assert out.returncode == 0, out.stdout + out.stderr
-        assert '8 commands, 0 failed' in out.stdout
+        assert '10 commands, 0 failed' in out.stdout     # 8 Bash or Python commands, 2 PowerShell forms
     finally:
         shutil.rmtree(copy, ignore_errors=True)
+
+
+def test_relate_is_the_pinned_version():
+    out = subprocess.run([RELATE, '--version'], capture_output=True, text=True, timeout=30)
+    assert out.stdout.startswith('Relate v1.5.0'), out.stdout
 
 
 def test_mcp_server_answers():
