@@ -1,0 +1,1555 @@
+{
+ "source": "docs/law/RULES.md (quotes from the Act and the AGD Table of Distribution, read 3 Dec 2026)",
+ "cases": [
+  {
+   "name": "spouse and two children",
+   "rules": [
+    "JM-SPOUSE-SUM",
+    "JM-SPOUSE-RESIDUE",
+    "JM-ISSUE"
+   ],
+   "why": "spouse 1/10 first, then 1/2 of the 9/10 left = 11/20; the other 9/20 in 2 equal parts = 9/40 each. AGD: \"\u00bd to Spouse \u00bd to children in equal shares\"",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "s": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "b": {
+      "born": "1977-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ],
+     [
+      "b",
+      "x"
+     ]
+    ],
+    "marriages": [
+     [
+      "x",
+      "s",
+      "1970-01-01",
+      null
+     ]
+    ],
+    "partners": []
+   },
+   "expect": {
+    "s": "11/20",
+    "a": "9/40",
+    "b": "9/40"
+   },
+   "marks": []
+  },
+  {
+   "name": "spouse and one child",
+   "rules": [
+    "JM-SPOUSE-SUM",
+    "JM-SPOUSE-RESIDUE",
+    "JM-ISSUE"
+   ],
+   "why": "1/10 + 2/3 of 9/10 = 7/10; the child 3/10. AGD: \"If only 1 child, 2/3 to the spouse 1/3 to the Child\"",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "s": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ]
+    ],
+    "marriages": [
+     [
+      "x",
+      "s",
+      "1970-01-01",
+      null
+     ]
+    ],
+    "partners": []
+   },
+   "expect": {
+    "s": "7/10",
+    "a": "3/10"
+   },
+   "marks": []
+  },
+  {
+   "name": "spouse, two children and both parents",
+   "rules": [
+    "JM-SPOUSE-SUM",
+    "JM-SPOUSE-RESIDUE",
+    "JM-ISSUE"
+   ],
+   "why": "as the first case; AGD: \"(Parents do not share in the estate)\"",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "s": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "b": {
+      "born": "1977-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1925-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "f": {
+      "born": "1924-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ],
+     [
+      "b",
+      "x"
+     ],
+     [
+      "x",
+      "m"
+     ],
+     [
+      "x",
+      "f"
+     ]
+    ],
+    "marriages": [
+     [
+      "x",
+      "s",
+      "1970-01-01",
+      null
+     ]
+    ],
+    "partners": []
+   },
+   "expect": {
+    "s": "11/20",
+    "a": "9/40",
+    "b": "9/40"
+   },
+   "marks": []
+  },
+  {
+   "name": "two children and a parent, no spouse",
+   "rules": [
+    "JM-ISSUE"
+   ],
+   "why": "Item 2(a): all to the issue, equal. AGD: \"Children take absolutely in equal shares (Parents do not share in the estate)\"",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "b": {
+      "born": "1977-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1925-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ],
+     [
+      "b",
+      "x"
+     ],
+     [
+      "x",
+      "m"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "a": "1/2",
+    "b": "1/2"
+   },
+   "marks": []
+  },
+  {
+   "name": "spouse and both parents, no issue",
+   "rules": [
+    "JM-SPOUSE-SUM",
+    "JM-SPOUSE-RESIDUE",
+    "JM-PARENTS"
+   ],
+   "why": "1/10 + 2/3 of 9/10 = 7/10; Item 3(b): parents share the other 3/10 equally = 3/20 each",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "s": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1925-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "f": {
+      "born": "1924-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "x",
+      "m"
+     ],
+     [
+      "x",
+      "f"
+     ]
+    ],
+    "marriages": [
+     [
+      "x",
+      "s",
+      "1970-01-01",
+      null
+     ]
+    ],
+    "partners": []
+   },
+   "expect": {
+    "s": "7/10",
+    "m": "3/20",
+    "f": "3/20"
+   },
+   "marks": []
+  },
+  {
+   "name": "spouse only",
+   "rules": [
+    "JM-SPOUSE-SUM",
+    "JM-SPOUSE-RESIDUE"
+   ],
+   "why": "Item 1(d)(i): \"the whole of the residue\"; with the first sum the spouse holds all",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "s": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [],
+    "marriages": [
+     [
+      "x",
+      "s",
+      "1970-01-01",
+      null
+     ]
+    ],
+    "partners": []
+   },
+   "expect": {
+    "s": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "both parents only",
+   "rules": [
+    "JM-PARENTS"
+   ],
+   "why": "Item 3(a): equal shares",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1925-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "f": {
+      "born": "1924-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "x",
+      "m"
+     ],
+     [
+      "x",
+      "f"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "m": "1/2",
+    "f": "1/2"
+   },
+   "marks": []
+  },
+  {
+   "name": "one parent only",
+   "rules": [
+    "JM-PARENTS"
+   ],
+   "why": "Item 3(a): \"surviving parent ... the residuary estate\"",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1925-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "f": {
+      "born": "1924-01-01",
+      "died": "2000-01-01",
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "x",
+      "m"
+     ],
+     [
+      "x",
+      "f"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "m": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "a child died first and left two children",
+   "rules": [
+    "JM-ISSUE"
+   ],
+   "why": "s.5(1)(i): 2 stocks; the dead child's 1/2 goes to her 2 children \"according to their stocks\" = 1/4 each",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "b": {
+      "born": "1977-01-01",
+      "died": "2010-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "b1": {
+      "born": "2000-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "b2": {
+      "born": "2002-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ],
+     [
+      "b",
+      "x"
+     ],
+     [
+      "b1",
+      "b"
+     ],
+     [
+      "b2",
+      "b"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "a": "1/2",
+    "b1": "1/4",
+    "b2": "1/4"
+   },
+   "marks": []
+  },
+  {
+   "name": "s.4(5): a child who died first still counts against the spouse",
+   "rules": [
+    "JM-SPOUSE-SUM",
+    "JM-SPOUSE-RESIDUE",
+    "JM-ISSUE",
+    "JM-S4-5"
+   ],
+   "why": "one living child and one dead child with a child alive: count 2 children, so the spouse takes 1/10 + 1/2 of 9/10 = 11/20, not 7/10; the two stocks get 9/40 each",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "s": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "b": {
+      "born": "1977-01-01",
+      "died": "2010-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "b1": {
+      "born": "2000-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ],
+     [
+      "b",
+      "x"
+     ],
+     [
+      "b1",
+      "b"
+     ]
+    ],
+    "marriages": [
+     [
+      "x",
+      "s",
+      "1970-01-01",
+      null
+     ]
+    ],
+    "partners": []
+   },
+   "expect": {
+    "s": "11/20",
+    "a": "9/40",
+    "b1": "9/40"
+   },
+   "marks": []
+  },
+  {
+   "name": "a child who died first with no line is not counted",
+   "rules": [
+    "JM-SPOUSE-SUM",
+    "JM-SPOUSE-RESIDUE",
+    "JM-ISSUE"
+   ],
+   "why": "only one child counts: 7/10 and 3/10",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "s": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "b": {
+      "born": "1977-01-01",
+      "died": "2010-01-01",
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ],
+     [
+      "b",
+      "x"
+     ]
+    ],
+    "marriages": [
+     [
+      "x",
+      "s",
+      "1970-01-01",
+      null
+     ]
+    ],
+    "partners": []
+   },
+   "expect": {
+    "s": "7/10",
+    "a": "3/10"
+   },
+   "marks": []
+  },
+  {
+   "name": "no issue takes whose parent is living",
+   "rules": [
+    "JM-ISSUE"
+   ],
+   "why": "s.5(1)(i): \"no issue shall take whose parent is living at the death\"",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a1": {
+      "born": "2000-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ],
+     [
+      "a1",
+      "a"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "a": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "adopted child counts",
+   "rules": [
+    "JM-ISSUE",
+    "JM-ISSUE-DEF"
+   ],
+   "why": "s.2: \"issue\" includes an adopted child",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "b": {
+      "born": "1977-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ],
+     [
+      "b",
+      "x",
+      "adopted"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "a": "1/2",
+    "b": "1/2"
+   },
+   "marks": []
+  },
+  {
+   "name": "a whole blood brother comes before a half blood sister",
+   "rules": [
+    "JM-OTHERS"
+   ],
+   "why": "Item 4(1)(a) before (b): the whole blood class takes all",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1920-01-01",
+      "died": "2000-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "f": {
+      "born": "1920-01-01",
+      "died": "2001-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "f2": {
+      "born": "1930-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "w": {
+      "born": "1952-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "h": {
+      "born": "1960-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "x",
+      "m"
+     ],
+     [
+      "x",
+      "f"
+     ],
+     [
+      "w",
+      "m"
+     ],
+     [
+      "w",
+      "f"
+     ],
+     [
+      "h",
+      "f"
+     ],
+     [
+      "h",
+      "f2"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "w": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "only a half blood sister",
+   "rules": [
+    "JM-OTHERS"
+   ],
+   "why": "Item 4(1)(b)",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1920-01-01",
+      "died": "2000-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "f": {
+      "born": "1920-01-01",
+      "died": "2001-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "f2": {
+      "born": "1930-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "h": {
+      "born": "1960-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "x",
+      "m"
+     ],
+     [
+      "x",
+      "f"
+     ],
+     [
+      "h",
+      "f"
+     ],
+     [
+      "h",
+      "f2"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "h": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "a brother died first and left two children",
+   "rules": [
+    "JM-OTHERS"
+   ],
+   "why": "s.5(3) repeats the issue trusts for brothers and sisters: 1/2 to the living sister, 1/4 to each child of the dead brother",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1920-01-01",
+      "died": "2000-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "f": {
+      "born": "1920-01-01",
+      "died": "2001-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "f2": {
+      "born": "1930-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "w": {
+      "born": "1952-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "v": {
+      "born": "1954-01-01",
+      "died": "2010-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "v1": {
+      "born": "1980-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "v2": {
+      "born": "1982-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "x",
+      "m"
+     ],
+     [
+      "x",
+      "f"
+     ],
+     [
+      "w",
+      "m"
+     ],
+     [
+      "w",
+      "f"
+     ],
+     [
+      "v",
+      "m"
+     ],
+     [
+      "v",
+      "f"
+     ],
+     [
+      "v1",
+      "v"
+     ],
+     [
+      "v2",
+      "v"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "w": "1/2",
+    "v1": "1/4",
+    "v2": "1/4"
+   },
+   "marks": []
+  },
+  {
+   "name": "grandparents",
+   "rules": [
+    "JM-OTHERS"
+   ],
+   "why": "Item 4(1)(c): \"on the grandparents ... in equal shares\"",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1990-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1960-01-01",
+      "died": "2015-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "g1": {
+      "born": "1930-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "g2": {
+      "born": "1932-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "x",
+      "m"
+     ],
+     [
+      "m",
+      "g1"
+     ],
+     [
+      "m",
+      "g2"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "g1": "1/2",
+    "g2": "1/2"
+   },
+   "marks": []
+  },
+  {
+   "name": "an aunt of the whole blood",
+   "rules": [
+    "JM-OTHERS"
+   ],
+   "why": "Item 4(1)(d)",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1990-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1960-01-01",
+      "died": "2015-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "g1": {
+      "born": "1930-01-01",
+      "died": "2010-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "g2": {
+      "born": "1932-01-01",
+      "died": "2011-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "u": {
+      "born": "1962-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "x",
+      "m"
+     ],
+     [
+      "m",
+      "g1"
+     ],
+     [
+      "m",
+      "g2"
+     ],
+     [
+      "u",
+      "g1"
+     ],
+     [
+      "u",
+      "g2"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "u": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "nobody left: the Crown",
+   "rules": [
+    "JM-CROWN"
+   ],
+   "why": "Item 5(a)",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "The Crown": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "a small estate: the J$10,000 floor",
+   "rules": [
+    "JM-SPOUSE-SUM",
+    "JM-SPOUSE-RESIDUE",
+    "JM-ISSUE"
+   ],
+   "why": "value J$50,000: 1/10 is J$5,000, less than J$10,000, so the first sum is 10,000/50,000 = 1/5; then 1/2 of 4/5 = 2/5; spouse 3/5; children 1/5 each",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 50000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "s": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "b": {
+      "born": "1977-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ],
+     [
+      "b",
+      "x"
+     ]
+    ],
+    "marriages": [
+     [
+      "x",
+      "s",
+      "1970-01-01",
+      null
+     ]
+    ],
+    "partners": []
+   },
+   "expect": {
+    "s": "3/5",
+    "a": "1/5",
+    "b": "1/5"
+   },
+   "marks": []
+  },
+  {
+   "name": "a partner of 6 years is a spouse",
+   "rules": [
+    "JM-SPOUSE-DEF",
+    "JM-SPOUSE-SUM",
+    "JM-SPOUSE-RESIDUE",
+    "JM-ISSUE"
+   ],
+   "why": "s.2(1): lived together \"not less than five years immediately preceding\" the death, both single",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "p": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ]
+    ],
+    "marriages": [],
+    "partners": [
+     [
+      "x",
+      "p",
+      "2014-01-01"
+     ]
+    ]
+   },
+   "expect": {
+    "p": "7/10",
+    "a": "3/10"
+   },
+   "marks": [
+    "p: needs a Court order declaring the surviving spouse"
+   ]
+  },
+  {
+   "name": "a partner of 4 years is not a spouse",
+   "rules": [
+    "JM-SPOUSE-DEF",
+    "JM-ISSUE"
+   ],
+   "why": "s.2(1): less than five years",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "p": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ]
+    ],
+    "marriages": [],
+    "partners": [
+     [
+      "x",
+      "p",
+      "2016-06-02"
+     ]
+    ]
+   },
+   "expect": {
+    "a": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "a partner who is still married to someone else is not a spouse",
+   "rules": [
+    "JM-SPOUSE-DEF",
+    "JM-ISSUE"
+   ],
+   "why": "s.2(1): \"a single man\" / \"a single woman\"",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "p": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "q": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ]
+    ],
+    "marriages": [
+     [
+      "p",
+      "q",
+      "1990-01-01",
+      null
+     ]
+    ],
+    "partners": [
+     [
+      "x",
+      "p",
+      "2010-01-01"
+     ]
+    ]
+   },
+   "expect": {
+    "a": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "a divorced spouse is not a spouse",
+   "rules": [
+    "JM-ISSUE"
+   ],
+   "why": "the marriage ended before the death",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "s": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ]
+    ],
+    "marriages": [
+     [
+      "x",
+      "s",
+      "1970-01-01",
+      "1999-01-01"
+     ]
+    ],
+    "partners": []
+   },
+   "expect": {
+    "a": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "a death before 1 January 2015 is not split",
+   "rules": [
+    "JM-TEXT-DATE"
+   ],
+   "why": "A4: the law in force then was not read",
+   "dead": "x",
+   "date": "2010-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2010-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {},
+   "marks": [
+    "the law in force then was not read"
+   ]
+  },
+  {
+   "name": "a death with a will is not split",
+   "rules": [
+    "N1"
+   ],
+   "why": "N1: follows a will: read the will",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": true,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {},
+   "marks": [
+    "follows a will: read the will"
+   ]
+  }
+ ]
+}

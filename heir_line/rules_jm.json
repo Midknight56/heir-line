@@ -1,0 +1,20 @@
+{
+ "jurisdiction": "Jamaica",
+ "law": "The Intestates' Estates and Property Charges Act",
+ "read_on": "2026-12-03",
+ "applies_from": "2015-01-01",
+ "applies_from_source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act",
+ "rules": [
+  {"name": "JM-TEXT-DATE", "section": "Statute page", "words": "Last Amendment : January 1, 2015", "source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act"},
+  {"name": "JM-SPOUSE-SUM", "section": "s.4(1) Item 1(b)", "words": "ten thousand dollars or a sum equal to ten per cent of the net value of the estate (excluding personal chattels), whichever is greater, free of death duties and costs;", "source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act/download"},
+  {"name": "JM-SPOUSE-RESIDUE", "section": "s.4(1) Item 1(d)", "words": "(A) if there is only one child of the intestate, two-thirds of such residue, absolutely; (B) if there is more than one child of the intestate, one-half of such residue, absolutely;", "source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act/download"},
+  {"name": "JM-ISSUE", "section": "s.5(1)(i)", "words": "such issue to take through all degrees, according to their stocks, in equal shares if more than one, the share which their parent would have taken if living at the death of the intestate", "source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act/download"},
+  {"name": "JM-S4-5", "section": "s.4(5)", "words": "the apportionment of the estate between the spouse and issue shall be on such basis as would apply if the child of the intestate had survived the intestate.", "source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act/download"},
+  {"name": "JM-PARENTS", "section": "s.4(1) Item 3", "words": "the parents or surviving parent, as the case may be, shall take (where more than one survive the intestate, in equal shares) the residuary estate, absolutely;", "source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act/download"},
+  {"name": "JM-OTHERS", "section": "s.4(1) Item 4(1)", "words": "(a) firstly, be held under the statutory trusts for the brothers and sisters of the whole blood of the intestate;", "source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act/download"},
+  {"name": "JM-CROWN", "section": "s.4(1) Item 5", "words": "the residuary estate of the intestate shall devolve on the Crown as bona vacantia.", "source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act/download"},
+  {"name": "JM-SPOUSE-DEF", "section": "s.2(1), s.2(2)", "words": "a single woman who has lived and cohabited with a single man as if she were in law his wife for a period of not less than five years immediately preceding the date of his death;", "source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act/download"},
+  {"name": "JM-ISSUE-DEF", "section": "s.2(1)", "words": "'issue' includes an adopted child or a child en ventre sa mere at the death of the intestate;", "source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act/download"},
+  {"name": "JM-MINOR", "section": "s.5(1)(i)", "words": "who attain the age of eighteen years or marry under that age", "source": "https://laws.moj.gov.jm/library/statute/the-intestates-estates-and-property-charges-act/download"}
+ ]
+}
