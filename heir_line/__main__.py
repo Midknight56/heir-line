@@ -29,7 +29,7 @@ def name_of(conn, person):
 
 def print_holders(conn, table):
     for parcel, hs in table.items():
-        print(f'{parcel}: {len(hs)} holders')
+        print(f'{parcel}: {len(hs)} holder' + ('s' if len(hs) != 1 else ''))
         for h, (f, shares, marks) in sorted(hs.items(), key=lambda x: (-x[1][0], x[0])):
             line = f'  {name_of(conn, h):<20} {ask.show(f):>10}  {ask.pct(f):>7}'
             if marks:
@@ -74,7 +74,7 @@ def main(argv=None):
         elif a.command == 'history':
             day = a.arg or '2016-01-01'
             for parcel, hs in ask.held_on(conn, day).items():
-                print(f'{parcel} on {day}: {len(hs)} holders')
+                print(f'{parcel} on {day}: {len(hs)} holder' + ('s' if len(hs) != 1 else ''))
                 for h, f in sorted(hs.items(), key=lambda x: (-x[1], x[0])):
                     print(f'  {name_of(conn, h):<20} {ask.show(f):>10}  {ask.pct(f):>7}')
         elif a.command == 'why':
@@ -107,6 +107,12 @@ def main(argv=None):
     return 0
 
 
+def store_names(path):
+    with store.connect(path, read_only=True) as conn:
+        return {r['n']: f"{r['g']} {r['f']}".strip()
+                for r in store.q(conn, "MATCH (p:Person) RETURN p.name AS n, p.given AS g, p.family AS f")}
+
+
 def whatif(path, person, parcel):
     """Opens a transaction, sets the death, runs the engine on the facts in the store, prints, and rolls back."""
     print(NOTE)
@@ -127,12 +133,13 @@ def whatif(path, person, parcel):
         finally:
             conn.rollback()
             conn.autocommit = True
-    print(f'what if {person} dies on {day} with no will:')
+    names = store_names(path)
+    print(f'what if {names.get(person, person)} dies on {day} with no will:')
     print(f'  holders before: {len(before)}   holders after: {len(after)}')
     for h, (f, _, _) in sorted(after.items(), key=lambda x: (-x[1][0], x[0])):
         old = before.get(h, [0])[0]
         tag = 'new' if h not in before else ('more' if f > old else '')
-        print(f'  {h:<20} {ask.show(f):>10}  {ask.pct(f):>7}  {tag}')
+        print(f'  {names.get(h, h):<20} {ask.show(f):>10}  {ask.pct(f):>7}  {tag}'.rstrip())
     print('rolled back: the store is unchanged')
     return 0
 

@@ -34,7 +34,7 @@ PEOPLE = {
     'pearl-shaw': _p('Pearl', 'Shaw', '1963-03-03'),
     'neville-shaw': _p('Neville', 'Shaw', '1961-07-19'),
     'simone-pennant': _p('Simone', 'Pennant', '1975-07-07'),
-    'andre-ellery': _p('Andre', 'Ellery', '2015-02-01'),
+    'andre-ellery': _p('Andre', 'Ellery', '2012-02-01'),
     # generation 3
     'marlon-ellery': _p('Marlon', 'Ellery', '1978-05-12'),
     'sharon-ellery': _p('Sharon', 'Ellery', '1981-01-25'),
@@ -62,7 +62,7 @@ CHILDREN = [
     ('hyacinth-ellery', 'obadiah-ellery', 'birth'), ('hyacinth-ellery', 'louisa-ellery', 'birth'),
     *[(c, p, 'birth') for c in ('winston-ellery', 'daphne-grant', 'lloyd-ellery', 'clive-ellery', 'pearl-shaw')
       for p in ('josiah-ellery', 'myrtle-ellery')],
-    ('andre-ellery', 'josiah-ellery', 'birth'), ('andre-ellery', 'iris-pennant', 'birth'),
+    ('andre-ellery', 'josiah-ellery', 'adopted'), ('andre-ellery', 'iris-pennant', 'adopted'),
     ('simone-pennant', 'iris-pennant', 'birth'), ('simone-pennant', 'victor-pennant', 'birth'),
     ('marlon-ellery', 'winston-ellery', 'birth'), ('marlon-ellery', 'gloria-ellery', 'birth'),
     ('sharon-ellery', 'winston-ellery', 'birth'), ('sharon-ellery', 'gloria-ellery', 'birth'),

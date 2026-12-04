@@ -9,6 +9,7 @@ name: family-land-016
 num: 11
 BY_RULE:
   - "[[Rule/JM-ISSUE]]"
+  - "[[Rule/JM-ISSUE-DEF]]"
 CAME_FROM:
   - "[[Share/family-land-006]]"
 HELD_BY:

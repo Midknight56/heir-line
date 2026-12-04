@@ -8,3 +8,4 @@ web/dist/
 .env
 spike/out/
 web/spike/wasm/
+!store/*/.relate/wal/*.log

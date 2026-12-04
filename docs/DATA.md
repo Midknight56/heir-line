@@ -32,7 +32,7 @@ through Cypher, and `python -m heir_line build` works out the shares.
 | `pearl-shaw` | Pearl Shaw | 1963-03-03 |  |
 | `neville-shaw` | Neville Shaw | 1961-07-19 |  |
 | `simone-pennant` | Simone Pennant | 1975-07-07 |  |
-| `andre-ellery` | Andre Ellery | 2015-02-01 |  |
+| `andre-ellery` | Andre Ellery | 2012-02-01 (adopted by Josiah and Iris) |  |
 | `marlon-ellery` | Marlon Ellery | 1978-05-12 |  |
 | `sharon-ellery` | Sharon Ellery | 1981-01-25 |  |
 | `marcia-francis` | Marcia Francis | 1977-08-08 |  |
@@ -70,4 +70,4 @@ Not a person: `the-crown` is the holder the engine uses for Item 5 (bona vacanti
 | Whole blood before half blood | Desmond Grant's sister Marcia takes; half brother Delroy does not |
 | Holders under 18 today | Andre, Ava and Liam Ellery |
 | The J$10,000 floor on the spouse's first sum | Rohan Ellery's estate (J$67,500) |
-| An adopted child | Dane Shaw (shows in the what-if for Pearl Shaw) |
+| Adopted children | Andre Ellery (holds a share today), Dane Shaw (shows in the what-if for Pearl Shaw) |

@@ -4,7 +4,7 @@
   "commit_ts": 99,
   "value_encoding": 2,
   "next_node_id": 143,
-  "next_rel_id": 607,
+  "next_rel_id": 616,
   "indexes": [],
   "constraints": [],
   "theater": {
@@ -64,712 +64,712 @@
     "Meta/family.md": {
       "len": 74,
       "crc": 1940703812,
-      "mtime": 1796359369046440400
+      "mtime": 1796360128003504800
     },
     "Paper/birth-certificate-andre-ellery.md": {
       "len": 129,
       "crc": 2443755340,
-      "mtime": 1796359369047953800
+      "mtime": 1796360128005504800
     },
     "Paper/birth-certificate-ava-ellery.md": {
       "len": 125,
       "crc": 1573982292,
-      "mtime": 1796359369048460300
+      "mtime": 1796360128006004600
     },
     "Paper/birth-certificate-clive-ellery.md": {
       "len": 129,
       "crc": 580464807,
-      "mtime": 1796359369049458800
+      "mtime": 1796360128007006900
     },
     "Paper/birth-certificate-daphne-grant.md": {
       "len": 129,
       "crc": 1661835791,
-      "mtime": 1796359369049960300
+      "mtime": 1796360128007509900
     },
     "Paper/birth-certificate-desmond-grant.md": {
       "len": 131,
       "crc": 3721307781,
-      "mtime": 1796359369050960900
+      "mtime": 1796360128008513500
     },
     "Paper/birth-certificate-jaden-ellery.md": {
       "len": 129,
       "crc": 3264247178,
-      "mtime": 1796359369051965400
+      "mtime": 1796360128009535900
     },
     "Paper/birth-certificate-kemar-ellery.md": {
       "len": 129,
       "crc": 60958932,
-      "mtime": 1796359369052470500
+      "mtime": 1796360128010538900
     },
     "Paper/birth-certificate-liam-ellery.md": {
       "len": 127,
       "crc": 459920787,
-      "mtime": 1796359369053473600
+      "mtime": 1796360128010538900
     },
     "Paper/birth-certificate-lloyd-ellery.md": {
       "len": 129,
       "crc": 3863350156,
-      "mtime": 1796359369053978900
+      "mtime": 1796360128011541200
     },
     "Paper/birth-certificate-marcia-francis.md": {
       "len": 133,
       "crc": 2938216542,
-      "mtime": 1796359369054979600
+      "mtime": 1796360128013073200
     },
     "Paper/birth-certificate-pearl-shaw.md": {
       "len": 125,
       "crc": 3066402154,
-      "mtime": 1796359369055478000
+      "mtime": 1796360128014576900
     },
     "Paper/birth-certificate-rohan-ellery.md": {
       "len": 129,
       "crc": 3559745410,
-      "mtime": 1796359369055979200
+      "mtime": 1796360128015574000
     },
     "Paper/birth-certificate-simone-pennant.md": {
       "len": 133,
       "crc": 2123300179,
-      "mtime": 1796359369056983400
+      "mtime": 1796360128016581100
     },
     "Paper/birth-certificate-tanya-ellery.md": {
       "len": 129,
       "crc": 2689215094,
-      "mtime": 1796359369057987800
+      "mtime": 1796360128017086100
     },
     "Paper/birth-certificate-winston-ellery.md": {
       "len": 133,
       "crc": 119596044,
-      "mtime": 1796359369058487700
+      "mtime": 1796360128018592000
     },
     "Paper/court-order-spouse-sonia-reid.md": {
       "len": 128,
       "crc": 1917194249,
-      "mtime": 1796359369058991300
+      "mtime": 1796360128019591600
     },
     "Paper/death-certificate-daphne-grant.md": {
       "len": 129,
       "crc": 3303457743,
-      "mtime": 1796359369059490600
+      "mtime": 1796360128020592200
     },
     "Paper/death-certificate-desmond-grant.md": {
       "len": 131,
       "crc": 75710320,
-      "mtime": 1796359369061002600
+      "mtime": 1796360128021091400
     },
     "Paper/death-certificate-iris-pennant.md": {
       "len": 129,
       "crc": 1684850343,
-      "mtime": 1796359369061002600
+      "mtime": 1796360128022091600
     },
     "Paper/death-certificate-josiah-ellery.md": {
       "len": 131,
       "crc": 599821060,
-      "mtime": 1796359369062510000
+      "mtime": 1796360128023091800
     },
     "Paper/death-certificate-kemar-ellery.md": {
       "len": 130,
       "crc": 3892065092,
-      "mtime": 1796359369062510000
+      "mtime": 1796360128023591600
     },
     "Paper/death-certificate-lloyd-ellery.md": {
       "len": 130,
       "crc": 35131420,
-      "mtime": 1796359369064021600
+      "mtime": 1796360128025100600
     },
     "Paper/death-certificate-rohan-ellery.md": {
       "len": 129,
       "crc": 1942371906,
-      "mtime": 1796359369064526400
+      "mtime": 1796360128026103600
     },
     "Paper/marriage-certificate-josiah-ellery-iris-pennant.md": {
       "len": 180,
       "crc": 3763640851,
-      "mtime": 1796359369066030900
+      "mtime": 1796360128027607200
     },
     "Paper/marriage-certificate-rohan-ellery-keisha-ellery.md": {
       "len": 180,
       "crc": 1890159664,
-      "mtime": 1796359369066536100
+      "mtime": 1796360128028610600
     },
     "Paper/title-family-land.md": {
       "len": 103,
       "crc": 2993522120,
-      "mtime": 1796359369067540000
+      "mtime": 1796360128029585100
     },
     "Paper/title-pen-lot.md": {
       "len": 95,
       "crc": 2101432959,
-      "mtime": 1796359369068545400
+      "mtime": 1796360128030592100
     },
     "Parcel/family-land.md": {
       "len": 148,
       "crc": 2788813999,
-      "mtime": 1796359369069045300
+      "mtime": 1796360128031089900
     },
     "Parcel/pen-lot.md": {
       "len": 137,
       "crc": 571749339,
-      "mtime": 1796359369070544600
+      "mtime": 1796360128033091100
     },
     "Person/andre-ellery.md": {
-      "len": 297,
-      "crc": 3506288428,
-      "mtime": 1796359369507748000
+      "len": 301,
+      "crc": 2424701390,
+      "mtime": 1796360128407976700
     },
     "Person/ava-ellery.md": {
       "len": 288,
       "crc": 1334072050,
-      "mtime": 1796359369507748000
+      "mtime": 1796360128408974900
     },
     "Person/beverley-brown.md": {
       "len": 184,
       "crc": 3868005709,
-      "mtime": 1796359369509257500
+      "mtime": 1796360128408974900
     },
     "Person/brianna-ellery.md": {
       "len": 245,
       "crc": 254879537,
-      "mtime": 1796359369509257500
+      "mtime": 1796360128410483100
     },
     "Person/clive-ellery.md": {
       "len": 441,
       "crc": 1862595041,
-      "mtime": 1796359369510767200
+      "mtime": 1796360128411486800
     },
     "Person/dane-shaw.md": {
       "len": 290,
       "crc": 3843415794,
-      "mtime": 1796359369511267300
+      "mtime": 1796360128411987200
     },
     "Person/daphne-grant.md": {
       "len": 456,
       "crc": 2499409204,
-      "mtime": 1796359369512267100
+      "mtime": 1796360128412998700
     },
     "Person/delroy-grant.md": {
       "len": 290,
       "crc": 849816373,
-      "mtime": 1796359369512766800
+      "mtime": 1796360128414001000
     },
     "Person/desmond-grant.md": {
       "len": 362,
       "crc": 3132230690,
-      "mtime": 1796359369513767900
+      "mtime": 1796360128414998200
     },
     "Person/errol-grant.md": {
       "len": 232,
       "crc": 1957837671,
-      "mtime": 1796359369514267500
+      "mtime": 1796360128415499300
     },
     "Person/gloria-ellery.md": {
       "len": 180,
       "crc": 2030387520,
-      "mtime": 1796359369515267300
+      "mtime": 1796360128416503000
     },
     "Person/hyacinth-ellery.md": {
       "len": 460,
       "crc": 585959700,
-      "mtime": 1796359369515767400
+      "mtime": 1796360128417008200
     },
     "Person/iris-pennant.md": {
       "len": 395,
       "crc": 2070927300,
-      "mtime": 1796359369516766800
+      "mtime": 1796360128418518400
     },
     "Person/jaden-ellery.md": {
       "len": 237,
       "crc": 3312317159,
-      "mtime": 1796359369518274900
+      "mtime": 1796360128419017900
     },
     "Person/josiah-ellery.md": {
       "len": 657,
       "crc": 2445217030,
-      "mtime": 1796359369518274900
+      "mtime": 1796360128420021800
     },
     "Person/keisha-ellery.md": {
       "len": 179,
       "crc": 3527319822,
-      "mtime": 1796359369519279100
+      "mtime": 1796360128420529800
     },
     "Person/kemar-ellery.md": {
       "len": 357,
       "crc": 3473532039,
-      "mtime": 1796359369520290400
+      "mtime": 1796360128422039600
     },
     "Person/kerry-shaw.md": {
       "len": 286,
       "crc": 842985905,
-      "mtime": 1796359369521318800
+      "mtime": 1796360128422540700
     },
     "Person/liam-ellery.md": {
       "len": 293,
       "crc": 1535174338,
-      "mtime": 1796359369521823500
+      "mtime": 1796360128423539500
     },
     "Person/lloyd-ellery.md": {
       "len": 460,
       "crc": 2748157406,
-      "mtime": 1796359369522323800
+      "mtime": 1796360128424538400
     },
     "Person/louisa-ellery.md": {
       "len": 241,
       "crc": 3005018388,
-      "mtime": 1796359369523463400
+      "mtime": 1796360128425040700
     },
     "Person/marcia-francis.md": {
       "len": 404,
       "crc": 3636940128,
-      "mtime": 1796359369523968100
+      "mtime": 1796360128426040700
     },
     "Person/marlon-ellery.md": {
       "len": 298,
       "crc": 961817804,
-      "mtime": 1796359369524972400
+      "mtime": 1796360128427038200
     },
     "Person/myrtle-ellery.md": {
       "len": 244,
       "crc": 3416249123,
-      "mtime": 1796359369525477000
+      "mtime": 1796360128428039300
     },
     "Person/neville-shaw.md": {
       "len": 175,
       "crc": 382458384,
-      "mtime": 1796359369525477000
+      "mtime": 1796360128428540200
     },
     "Person/obadiah-ellery.md": {
       "len": 354,
       "crc": 2666177934,
-      "mtime": 1796359369527203300
+      "mtime": 1796360128429537200
     },
     "Person/pearl-shaw.md": {
       "len": 392,
       "crc": 582201099,
-      "mtime": 1796359369527704900
+      "mtime": 1796360128430541000
     },
     "Person/rohan-ellery.md": {
       "len": 462,
       "crc": 1232589524,
-      "mtime": 1796359369528705400
+      "mtime": 1796360128431548200
     },
     "Person/sharon-ellery.md": {
       "len": 302,
       "crc": 452602078,
-      "mtime": 1796359369529206000
+      "mtime": 1796360128432054600
     },
     "Person/simone-pennant.md": {
       "len": 300,
       "crc": 2264220788,
-      "mtime": 1796359369530204100
+      "mtime": 1796360128433062500
     },
     "Person/sonia-reid.md": {
       "len": 169,
       "crc": 926942155,
-      "mtime": 1796359369530703400
+      "mtime": 1796360128434068300
     },
     "Person/tanya-ellery.md": {
       "len": 299,
       "crc": 3588932651,
-      "mtime": 1796359369531705400
+      "mtime": 1796360128435069100
     },
     "Person/the-crown.md": {
       "len": 97,
       "crc": 1835977286,
-      "mtime": 1796359369531705400
+      "mtime": 1796360128436067100
     },
     "Person/trevor-francis.md": {
       "len": 185,
       "crc": 2290097691,
-      "mtime": 1796359369533216500
+      "mtime": 1796360128436569700
     },
     "Person/victor-pennant.md": {
       "len": 245,
       "crc": 2078715260,
-      "mtime": 1796359369534220300
+      "mtime": 1796360128437569000
     },
     "Person/winston-ellery.md": {
       "len": 485,
       "crc": 2609681084,
-      "mtime": 1796359369534726400
+      "mtime": 1796360128438567600
     },
     "Person/yvonne-small.md": {
       "len": 176,
       "crc": 4016722634,
-      "mtime": 1796359369535726200
+      "mtime": 1796360128439567500
     },
     "Person/zara-francis.md": {
       "len": 301,
       "crc": 1254291670,
-      "mtime": 1796359369536225900
+      "mtime": 1796360128440570100
     },
     "Rule/JM-CROWN.md": {
       "len": 274,
       "crc": 2300938205,
-      "mtime": 1796359369537226000
+      "mtime": 1796360128441566500
     },
     "Rule/JM-ISSUE-DEF.md": {
       "len": 287,
       "crc": 2958886732,
-      "mtime": 1796359369537727100
+      "mtime": 1796360128442068600
     },
     "Rule/JM-ISSUE.md": {
       "len": 374,
       "crc": 2153434220,
-      "mtime": 1796359369538725800
+      "mtime": 1796360128442567200
     },
     "Rule/JM-MINOR.md": {
       "len": 248,
       "crc": 1382170244,
-      "mtime": 1796359369539228000
+      "mtime": 1796360128444077800
     },
     "Rule/JM-OTHERS.md": {
       "len": 309,
       "crc": 1483798586,
-      "mtime": 1796359369539725200
+      "mtime": 1796360128444077800
     },
     "Rule/JM-PARENTS.md": {
       "len": 352,
       "crc": 14967391,
-      "mtime": 1796359369540724500
+      "mtime": 1796360128446089100
     },
     "Rule/JM-S4-5.md": {
       "len": 340,
       "crc": 2521421446,
-      "mtime": 1796359369541728000
+      "mtime": 1796360128446588200
     },
     "Rule/JM-SPOUSE-DEF.md": {
       "len": 375,
       "crc": 1166438612,
-      "mtime": 1796359369542234000
+      "mtime": 1796360128447588500
     },
     "Rule/JM-SPOUSE-RESIDUE.md": {
       "len": 384,
       "crc": 354636777,
-      "mtime": 1796359369542234000
+      "mtime": 1796360128448091000
     },
     "Rule/JM-SPOUSE-SUM.md": {
       "len": 367,
       "crc": 2807326493,
-      "mtime": 1796359369543741300
+      "mtime": 1796360128449096900
     },
     "Rule/JM-TEXT-DATE.md": {
       "len": 220,
       "crc": 660171743,
-      "mtime": 1796359369544243400
+      "mtime": 1796360128449444500
     },
     "Share/family-land-001.md": {
       "len": 369,
       "crc": 3988876094,
-      "mtime": 1796359369545740900
+      "mtime": 1796360128451954300
     },
     "Share/family-land-003.md": {
-      "len": 612,
-      "crc": 4170208706,
-      "mtime": 1796359369546742400
+      "len": 640,
+      "crc": 2965093436,
+      "mtime": 1796360128451954300
     },
     "Share/family-land-004.md": {
-      "len": 583,
-      "crc": 186289908,
-      "mtime": 1796359369547241700
+      "len": 611,
+      "crc": 2199550148,
+      "mtime": 1796360128453462800
     },
     "Share/family-land-005.md": {
-      "len": 690,
-      "crc": 2348287301,
-      "mtime": 1796359369548241300
+      "len": 718,
+      "crc": 2782682955,
+      "mtime": 1796360128454468100
     },
     "Share/family-land-006.md": {
       "len": 646,
       "crc": 3445983782,
-      "mtime": 1796359369548741200
+      "mtime": 1796360128454975300
     },
     "Share/family-land-007.md": {
-      "len": 590,
-      "crc": 3511592016,
-      "mtime": 1796359369549240500
+      "len": 618,
+      "crc": 3164912501,
+      "mtime": 1796360128455475600
     },
     "Share/family-land-008.md": {
-      "len": 622,
-      "crc": 3162788989,
-      "mtime": 1796359369549742600
+      "len": 650,
+      "crc": 847949591,
+      "mtime": 1796360128456479300
     },
     "Share/family-land-009.md": {
-      "len": 516,
-      "crc": 1076926460,
-      "mtime": 1796359369550745500
+      "len": 544,
+      "crc": 2222289454,
+      "mtime": 1796360128456985500
     },
     "Share/family-land-010.md": {
-      "len": 561,
-      "crc": 27502554,
-      "mtime": 1796359369551118000
+      "len": 589,
+      "crc": 2443063650,
+      "mtime": 1796360128457983600
     },
     "Share/family-land-011.md": {
       "len": 616,
       "crc": 600714019,
-      "mtime": 1796359369552123200
+      "mtime": 1796360128458484800
     },
     "Share/family-land-012.md": {
       "len": 588,
       "crc": 1590777603,
-      "mtime": 1796359369553128400
+      "mtime": 1796360128458983800
     },
     "Share/family-land-013.md": {
       "len": 638,
       "crc": 3814780368,
-      "mtime": 1796359369553626900
+      "mtime": 1796360128460495200
     },
     "Share/family-land-014.md": {
       "len": 522,
       "crc": 1430082978,
-      "mtime": 1796359369554128100
+      "mtime": 1796360128460998500
     },
     "Share/family-land-015.md": {
-      "len": 588,
-      "crc": 740069801,
-      "mtime": 1796359369554629000
+      "len": 616,
+      "crc": 1272113629,
+      "mtime": 1796360128461995100
     },
     "Share/family-land-016.md": {
-      "len": 504,
-      "crc": 1153516719,
-      "mtime": 1796359369555632900
+      "len": 532,
+      "crc": 1414110289,
+      "mtime": 1796360128462495200
     },
     "Share/family-land-017.md": {
       "len": 652,
       "crc": 2630780857,
-      "mtime": 1796359369556138800
+      "mtime": 1796360128463498400
     },
     "Share/family-land-018.md": {
       "len": 585,
       "crc": 152858422,
-      "mtime": 1796359369557142100
+      "mtime": 1796360128463995400
     },
     "Share/family-land-019.md": {
       "len": 558,
       "crc": 3507405378,
-      "mtime": 1796359369557647200
+      "mtime": 1796360128464995200
     },
     "Share/family-land-020.md": {
       "len": 588,
       "crc": 3594414787,
-      "mtime": 1796359369558148800
+      "mtime": 1796360128465995300
     },
     "Share/family-land-021-if-andre-ellery.md": {
       "len": 768,
       "crc": 1975770187,
-      "mtime": 1796359369559146800
+      "mtime": 1796360128466498100
     },
     "Share/family-land-021-if-ava-ellery.md": {
       "len": 395,
       "crc": 3851481826,
-      "mtime": 1796359369559146800
+      "mtime": 1796360128467498100
     },
     "Share/family-land-021-if-clive-ellery.md": {
       "len": 768,
       "crc": 2365499372,
-      "mtime": 1796359369560149500
+      "mtime": 1796360128467996000
     },
     "Share/family-land-021-if-jaden-ellery.md": {
       "len": 495,
       "crc": 562192625,
-      "mtime": 1796359369560652300
+      "mtime": 1796360128468498000
     },
     "Share/family-land-021-if-keisha-ellery.md": {
       "len": 489,
       "crc": 88146020,
-      "mtime": 1796359369561655800
+      "mtime": 1796360128469497700
     },
     "Share/family-land-021-if-liam-ellery.md": {
       "len": 399,
       "crc": 903736147,
-      "mtime": 1796359369562160800
+      "mtime": 1796360128470495300
     },
     "Share/family-land-021-if-marcia-francis.md": {
       "len": 391,
       "crc": 1941978857,
-      "mtime": 1796359369563161000
+      "mtime": 1796360128471495200
     },
     "Share/family-land-021-if-pearl-shaw.md": {
       "len": 365,
       "crc": 2650056872,
-      "mtime": 1796359369564161000
+      "mtime": 1796360128472496700
     },
     "Share/family-land-021-if-simone-pennant.md": {
       "len": 591,
       "crc": 3200431033,
-      "mtime": 1796359369564660700
+      "mtime": 1796360128473495800
     },
     "Share/family-land-021-if-sonia-reid.md": {
       "len": 427,
       "crc": 3426176074,
-      "mtime": 1796359369565661200
+      "mtime": 1796360128473994600
     },
     "Share/family-land-021-if-tanya-ellery.md": {
       "len": 436,
       "crc": 2518363255,
-      "mtime": 1796359369566161700
+      "mtime": 1796360128474996200
     },
     "Share/family-land-022-if-andre-ellery.md": {
       "len": 554,
       "crc": 514055752,
-      "mtime": 1796359369567161300
+      "mtime": 1796360128475996500
     },
     "Share/family-land-022-if-clive-ellery.md": {
       "len": 682,
       "crc": 2582764902,
-      "mtime": 1796359369567660600
+      "mtime": 1796360128476995300
     },
     "Share/family-land-022-if-keisha-ellery.md": {
       "len": 491,
       "crc": 4273572094,
-      "mtime": 1796359369568663400
+      "mtime": 1796360128477497500
     },
     "Share/family-land-022-if-marcia-francis.md": {
       "len": 350,
       "crc": 3572641351,
-      "mtime": 1796359369569161200
+      "mtime": 1796360128477995000
     },
     "Share/family-land-022-if-pearl-shaw.md": {
       "len": 366,
       "crc": 1380337768,
-      "mtime": 1796359369570163100
+      "mtime": 1796360128478996600
     },
     "Share/family-land-023-if-andre-ellery.md": {
       "len": 682,
       "crc": 4218963833,
-      "mtime": 1796359369570660500
+      "mtime": 1796360128479995600
     },
     "Share/family-land-023-if-clive-ellery.md": {
       "len": 770,
       "crc": 4237138203,
-      "mtime": 1796359369570660500
+      "mtime": 1796360128480497900
     },
     "Share/family-land-023-if-marcia-francis.md": {
       "len": 391,
       "crc": 3554255352,
-      "mtime": 1796359369571667200
+      "mtime": 1796360128480998000
     },
     "Share/family-land-023-if-pearl-shaw.md": {
       "len": 377,
       "crc": 2046931710,
-      "mtime": 1796359369572672900
+      "mtime": 1796360128481996600
     },
     "Share/family-land-024-if-andre-ellery.md": {
       "len": 770,
       "crc": 2613793144,
-      "mtime": 1796359369573173800
+      "mtime": 1796360128482995100
     },
     "Share/family-land-024-if-clive-ellery.md": {
       "len": 592,
       "crc": 1054025789,
-      "mtime": 1796359369574179100
+      "mtime": 1796360128483497900
     },
     "Share/family-land-024-if-marcia-francis.md": {
       "len": 350,
       "crc": 3266611096,
-      "mtime": 1796359369575214100
+      "mtime": 1796360128484495900
     },
     "Share/family-land-025-if-andre-ellery.md": {
       "len": 591,
       "crc": 573230416,
-      "mtime": 1796359369575214100
+      "mtime": 1796360128484996900
     },
     "Share/family-land-025-if-clive-ellery.md": {
       "len": 497,
       "crc": 1654248109,
-      "mtime": 1796359369576741100
+      "mtime": 1796360128485995000
     },
     "Share/family-land-026-if-andre-ellery.md": {
       "len": 497,
       "crc": 1707090280,
-      "mtime": 1796359369577245100
+      "mtime": 1796360128487016400
     },
     "Share/family-land-026-if-clive-ellery.md": {
       "len": 490,
       "crc": 2862680324,
-      "mtime": 1796359369578251900
+      "mtime": 1796360128488027000
     },
     "Share/family-land-027-if-andre-ellery.md": {
       "len": 489,
       "crc": 2453130280,
-      "mtime": 1796359369578251900
+      "mtime": 1796360128489021700
     },
     "Share/family-land-027-if-clive-ellery.md": {
       "len": 497,
       "crc": 4259160883,
-      "mtime": 1796359369579759000
+      "mtime": 1796360128490023400
     },
     "Share/family-land-028-if-andre-ellery.md": {
       "len": 497,
       "crc": 3550049882,
-      "mtime": 1796359369580260000
+      "mtime": 1796360128491020700
     },
     "Share/family-land-028-if-clive-ellery.md": {
       "len": 588,
       "crc": 3785739501,
-      "mtime": 1796359369581259700
+      "mtime": 1796360128491528700
     },
     "Share/family-land-029-if-andre-ellery.md": {
       "len": 496,
       "crc": 1717078864,
-      "mtime": 1796359369581758700
+      "mtime": 1796360128492527200
     },
     "Share/family-land-030-if-andre-ellery.md": {
       "len": 588,
       "crc": 3136010056,
-      "mtime": 1796359369582259500
+      "mtime": 1796360128493526500
     },
     "Share/family-land-031-if-andre-ellery.md": {
       "len": 770,
       "crc": 2383324325,
-      "mtime": 1796359369583264100
+      "mtime": 1796360128494526100
     },
     "Share/family-land-032-if-andre-ellery.md": {
       "len": 556,
       "crc": 2395215480,
-      "mtime": 1796359369583769900
+      "mtime": 1796360128495025700
     },
     "Share/family-land-033-if-andre-ellery.md": {
       "len": 683,
       "crc": 1337472751,
-      "mtime": 1796359369584271700
+      "mtime": 1796360128495525400
     },
     "Share/family-land-034-if-andre-ellery.md": {
       "len": 772,
       "crc": 839025088,
-      "mtime": 1796359369584775000
+      "mtime": 1796360128496030900
     },
     "Share/family-land-035-if-andre-ellery.md": {
       "len": 593,
       "crc": 2666969802,
-      "mtime": 1796359369585779800
+      "mtime": 1796360128497026900
     },
     "Share/family-land-036-if-andre-ellery.md": {
       "len": 498,
       "crc": 499915384,
-      "mtime": 1796359369585779800
+      "mtime": 1796360128498026400
     },
     "Share/family-land-037-if-andre-ellery.md": {
       "len": 491,
       "crc": 387495926,
-      "mtime": 1796359369586784100
+      "mtime": 1796360128498528400
     },
     "Share/family-land-038-if-andre-ellery.md": {
       "len": 498,
       "crc": 2573255616,
-      "mtime": 1796359369587786700
+      "mtime": 1796360128499528500
     },
     "Share/family-land-039-if-andre-ellery.md": {
       "len": 498,
       "crc": 1470266908,
-      "mtime": 1796359369588792400
+      "mtime": 1796360128500525500
     },
     "Share/family-land-040-if-andre-ellery.md": {
       "len": 589,
       "crc": 3613870890,
-      "mtime": 1796359369589293400
+      "mtime": 1796360128501525600
     },
     "Share/pen-lot-002.md": {
       "len": 321,
       "crc": 953935996,
-      "mtime": 1796359369590793100
+      "mtime": 1796360128502528700
     }
   },
   "node_ids": {
@@ -946,8 +946,8 @@
     "Paper/marriage-certificate-rohan-ellery-keisha-ellery\u0001ABOUT\u0001Person/rohan-ellery\u0001{}": 84,
     "Paper/title-family-land\u0001ABOUT\u0001Parcel/family-land\u0001{}": 86,
     "Paper/title-pen-lot\u0001ABOUT\u0001Parcel/pen-lot\u0001{}": 87,
-    "Person/andre-ellery\u0001CHILD_OF\u0001Person/iris-pennant\u0001{\"kind\":\"birth\"}": 16,
-    "Person/andre-ellery\u0001CHILD_OF\u0001Person/josiah-ellery\u0001{\"kind\":\"birth\"}": 15,
+    "Person/andre-ellery\u0001CHILD_OF\u0001Person/iris-pennant\u0001{\"kind\":\"adopted\"}": 16,
+    "Person/andre-ellery\u0001CHILD_OF\u0001Person/josiah-ellery\u0001{\"kind\":\"adopted\"}": 15,
     "Person/ava-ellery\u0001CHILD_OF\u0001Person/keisha-ellery\u0001{\"kind\":\"birth\"}": 44,
     "Person/ava-ellery\u0001CHILD_OF\u0001Person/rohan-ellery\u0001{\"kind\":\"birth\"}": 43,
     "Person/brianna-ellery\u0001CHILD_OF\u0001Person/tanya-ellery\u0001{\"kind\":\"birth\"}": 42,
@@ -1005,523 +1005,532 @@
     "Person/zara-francis\u0001CHILD_OF\u0001Person/marcia-francis\u0001{\"kind\":\"birth\"}": 40,
     "Person/zara-francis\u0001CHILD_OF\u0001Person/trevor-francis\u0001{\"kind\":\"birth\"}": 41,
     "Share/family-land-001\u0001HELD_BY\u0001Person/josiah-ellery\u0001{}": 108,
-    "Share/family-land-001\u0001NEEDS\u0001Paper/title-family-land\u0001{}": 198,
+    "Share/family-land-001\u0001NEEDS\u0001Paper/title-family-land\u0001{}": 207,
     "Share/family-land-001\u0001OF\u0001Parcel/family-land\u0001{}": 88,
     "Share/family-land-003\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 164,
-    "Share/family-land-003\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 165,
+    "Share/family-land-003\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 165,
+    "Share/family-land-003\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 166,
     "Share/family-land-003\u0001CAME_FROM\u0001Share/family-land-001\u0001{}": 128,
     "Share/family-land-003\u0001HELD_BY\u0001Person/andre-ellery\u0001{}": 110,
-    "Share/family-land-003\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 201,
-    "Share/family-land-003\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 200,
+    "Share/family-land-003\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 210,
+    "Share/family-land-003\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 209,
     "Share/family-land-003\u0001OF\u0001Parcel/family-land\u0001{}": 90,
     "Share/family-land-003\u0001ON_DEATH_OF\u0001Person/josiah-ellery\u0001{}": 146,
-    "Share/family-land-004\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 166,
-    "Share/family-land-004\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 167,
+    "Share/family-land-004\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 167,
+    "Share/family-land-004\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 168,
+    "Share/family-land-004\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 169,
     "Share/family-land-004\u0001CAME_FROM\u0001Share/family-land-001\u0001{}": 129,
     "Share/family-land-004\u0001HELD_BY\u0001Person/clive-ellery\u0001{}": 111,
-    "Share/family-land-004\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 203,
-    "Share/family-land-004\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 202,
+    "Share/family-land-004\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 212,
+    "Share/family-land-004\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 211,
     "Share/family-land-004\u0001OF\u0001Parcel/family-land\u0001{}": 91,
     "Share/family-land-004\u0001ON_DEATH_OF\u0001Person/josiah-ellery\u0001{}": 147,
-    "Share/family-land-005\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 168,
-    "Share/family-land-005\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 169,
+    "Share/family-land-005\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 170,
+    "Share/family-land-005\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 171,
+    "Share/family-land-005\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 172,
     "Share/family-land-005\u0001CAME_FROM\u0001Share/family-land-001\u0001{}": 130,
     "Share/family-land-005\u0001HELD_BY\u0001Person/desmond-grant\u0001{}": 112,
-    "Share/family-land-005\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 206,
-    "Share/family-land-005\u0001NEEDS\u0001Paper/birth-certificate-desmond-grant\u0001{}": 207,
-    "Share/family-land-005\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 205,
-    "Share/family-land-005\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 204,
+    "Share/family-land-005\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 215,
+    "Share/family-land-005\u0001NEEDS\u0001Paper/birth-certificate-desmond-grant\u0001{}": 216,
+    "Share/family-land-005\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 214,
+    "Share/family-land-005\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 213,
     "Share/family-land-005\u0001OF\u0001Parcel/family-land\u0001{}": 92,
     "Share/family-land-005\u0001ON_DEATH_OF\u0001Person/josiah-ellery\u0001{}": 148,
-    "Share/family-land-006\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 172,
-    "Share/family-land-006\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 171,
-    "Share/family-land-006\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 170,
+    "Share/family-land-006\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 175,
+    "Share/family-land-006\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 174,
+    "Share/family-land-006\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 173,
     "Share/family-land-006\u0001CAME_FROM\u0001Share/family-land-001\u0001{}": 131,
     "Share/family-land-006\u0001HELD_BY\u0001Person/iris-pennant\u0001{}": 113,
-    "Share/family-land-006\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 208,
-    "Share/family-land-006\u0001NEEDS\u0001Paper/marriage-certificate-josiah-ellery-iris-pennant\u0001{}": 209,
+    "Share/family-land-006\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 217,
+    "Share/family-land-006\u0001NEEDS\u0001Paper/marriage-certificate-josiah-ellery-iris-pennant\u0001{}": 218,
     "Share/family-land-006\u0001OF\u0001Parcel/family-land\u0001{}": 93,
     "Share/family-land-006\u0001ON_DEATH_OF\u0001Person/josiah-ellery\u0001{}": 149,
-    "Share/family-land-007\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 173,
-    "Share/family-land-007\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 174,
+    "Share/family-land-007\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 176,
+    "Share/family-land-007\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 177,
+    "Share/family-land-007\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 178,
     "Share/family-land-007\u0001CAME_FROM\u0001Share/family-land-001\u0001{}": 132,
     "Share/family-land-007\u0001HELD_BY\u0001Person/lloyd-ellery\u0001{}": 114,
-    "Share/family-land-007\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 211,
-    "Share/family-land-007\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 210,
+    "Share/family-land-007\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 220,
+    "Share/family-land-007\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 219,
     "Share/family-land-007\u0001OF\u0001Parcel/family-land\u0001{}": 94,
     "Share/family-land-007\u0001ON_DEATH_OF\u0001Person/josiah-ellery\u0001{}": 150,
-    "Share/family-land-008\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 175,
-    "Share/family-land-008\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 176,
+    "Share/family-land-008\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 179,
+    "Share/family-land-008\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 180,
+    "Share/family-land-008\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 181,
     "Share/family-land-008\u0001CAME_FROM\u0001Share/family-land-001\u0001{}": 133,
     "Share/family-land-008\u0001HELD_BY\u0001Person/marcia-francis\u0001{}": 115,
-    "Share/family-land-008\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 214,
-    "Share/family-land-008\u0001NEEDS\u0001Paper/birth-certificate-marcia-francis\u0001{}": 215,
-    "Share/family-land-008\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 213,
-    "Share/family-land-008\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 212,
+    "Share/family-land-008\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 223,
+    "Share/family-land-008\u0001NEEDS\u0001Paper/birth-certificate-marcia-francis\u0001{}": 224,
+    "Share/family-land-008\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 222,
+    "Share/family-land-008\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 221,
     "Share/family-land-008\u0001OF\u0001Parcel/family-land\u0001{}": 95,
     "Share/family-land-008\u0001ON_DEATH_OF\u0001Person/josiah-ellery\u0001{}": 151,
-    "Share/family-land-009\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 177,
-    "Share/family-land-009\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 178,
+    "Share/family-land-009\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 182,
+    "Share/family-land-009\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 183,
+    "Share/family-land-009\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 184,
     "Share/family-land-009\u0001CAME_FROM\u0001Share/family-land-001\u0001{}": 134,
     "Share/family-land-009\u0001HELD_BY\u0001Person/pearl-shaw\u0001{}": 116,
-    "Share/family-land-009\u0001NEEDS\u0001Paper/birth-certificate-pearl-shaw\u0001{}": 217,
-    "Share/family-land-009\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 216,
+    "Share/family-land-009\u0001NEEDS\u0001Paper/birth-certificate-pearl-shaw\u0001{}": 226,
+    "Share/family-land-009\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 225,
     "Share/family-land-009\u0001OF\u0001Parcel/family-land\u0001{}": 96,
     "Share/family-land-009\u0001ON_DEATH_OF\u0001Person/josiah-ellery\u0001{}": 152,
-    "Share/family-land-010\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 179,
-    "Share/family-land-010\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 180,
+    "Share/family-land-010\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 185,
+    "Share/family-land-010\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 186,
+    "Share/family-land-010\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 187,
     "Share/family-land-010\u0001CAME_FROM\u0001Share/family-land-001\u0001{}": 135,
     "Share/family-land-010\u0001HELD_BY\u0001Person/winston-ellery\u0001{}": 117,
-    "Share/family-land-010\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 219,
-    "Share/family-land-010\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 218,
+    "Share/family-land-010\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 228,
+    "Share/family-land-010\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 227,
     "Share/family-land-010\u0001OF\u0001Parcel/family-land\u0001{}": 97,
     "Share/family-land-010\u0001ON_DEATH_OF\u0001Person/josiah-ellery\u0001{}": 153,
-    "Share/family-land-011\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 181,
-    "Share/family-land-011\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 182,
+    "Share/family-land-011\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 188,
+    "Share/family-land-011\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 189,
     "Share/family-land-011\u0001CAME_FROM\u0001Share/family-land-007\u0001{}": 136,
     "Share/family-land-011\u0001HELD_BY\u0001Person/jaden-ellery\u0001{}": 118,
-    "Share/family-land-011\u0001NEEDS\u0001Paper/birth-certificate-jaden-ellery\u0001{}": 223,
-    "Share/family-land-011\u0001NEEDS\u0001Paper/birth-certificate-kemar-ellery\u0001{}": 222,
-    "Share/family-land-011\u0001NEEDS\u0001Paper/death-certificate-kemar-ellery\u0001{}": 221,
-    "Share/family-land-011\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 220,
+    "Share/family-land-011\u0001NEEDS\u0001Paper/birth-certificate-jaden-ellery\u0001{}": 232,
+    "Share/family-land-011\u0001NEEDS\u0001Paper/birth-certificate-kemar-ellery\u0001{}": 231,
+    "Share/family-land-011\u0001NEEDS\u0001Paper/death-certificate-kemar-ellery\u0001{}": 230,
+    "Share/family-land-011\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 229,
     "Share/family-land-011\u0001OF\u0001Parcel/family-land\u0001{}": 98,
     "Share/family-land-011\u0001ON_DEATH_OF\u0001Person/lloyd-ellery\u0001{}": 154,
-    "Share/family-land-012\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 183,
-    "Share/family-land-012\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 184,
+    "Share/family-land-012\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 190,
+    "Share/family-land-012\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 191,
     "Share/family-land-012\u0001CAME_FROM\u0001Share/family-land-007\u0001{}": 137,
     "Share/family-land-012\u0001HELD_BY\u0001Person/rohan-ellery\u0001{}": 119,
-    "Share/family-land-012\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 225,
-    "Share/family-land-012\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 224,
+    "Share/family-land-012\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 234,
+    "Share/family-land-012\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 233,
     "Share/family-land-012\u0001OF\u0001Parcel/family-land\u0001{}": 99,
     "Share/family-land-012\u0001ON_DEATH_OF\u0001Person/lloyd-ellery\u0001{}": 155,
-    "Share/family-land-013\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 188,
-    "Share/family-land-013\u0001BY_RULE\u0001Rule/JM-SPOUSE-DEF\u0001{}": 187,
-    "Share/family-land-013\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 186,
-    "Share/family-land-013\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 185,
+    "Share/family-land-013\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 195,
+    "Share/family-land-013\u0001BY_RULE\u0001Rule/JM-SPOUSE-DEF\u0001{}": 194,
+    "Share/family-land-013\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 193,
+    "Share/family-land-013\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 192,
     "Share/family-land-013\u0001CAME_FROM\u0001Share/family-land-007\u0001{}": 138,
     "Share/family-land-013\u0001HELD_BY\u0001Person/sonia-reid\u0001{}": 120,
-    "Share/family-land-013\u0001NEEDS\u0001Paper/court-order-spouse-sonia-reid\u0001{}": 227,
-    "Share/family-land-013\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 226,
+    "Share/family-land-013\u0001NEEDS\u0001Paper/court-order-spouse-sonia-reid\u0001{}": 236,
+    "Share/family-land-013\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 235,
     "Share/family-land-013\u0001OF\u0001Parcel/family-land\u0001{}": 100,
     "Share/family-land-013\u0001ON_DEATH_OF\u0001Person/lloyd-ellery\u0001{}": 156,
-    "Share/family-land-014\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 189,
-    "Share/family-land-014\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 190,
+    "Share/family-land-014\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 196,
+    "Share/family-land-014\u0001BY_RULE\u0001Rule/JM-S4-5\u0001{}": 197,
     "Share/family-land-014\u0001CAME_FROM\u0001Share/family-land-007\u0001{}": 139,
     "Share/family-land-014\u0001HELD_BY\u0001Person/tanya-ellery\u0001{}": 121,
-    "Share/family-land-014\u0001NEEDS\u0001Paper/birth-certificate-tanya-ellery\u0001{}": 229,
-    "Share/family-land-014\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 228,
+    "Share/family-land-014\u0001NEEDS\u0001Paper/birth-certificate-tanya-ellery\u0001{}": 238,
+    "Share/family-land-014\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 237,
     "Share/family-land-014\u0001OF\u0001Parcel/family-land\u0001{}": 101,
     "Share/family-land-014\u0001ON_DEATH_OF\u0001Person/lloyd-ellery\u0001{}": 157,
-    "Share/family-land-015\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 191,
+    "Share/family-land-015\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 198,
+    "Share/family-land-015\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 199,
     "Share/family-land-015\u0001CAME_FROM\u0001Share/family-land-006\u0001{}": 140,
     "Share/family-land-015\u0001HELD_BY\u0001Person/andre-ellery\u0001{}": 122,
-    "Share/family-land-015\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 231,
-    "Share/family-land-015\u0001NEEDS\u0001Paper/death-certificate-iris-pennant\u0001{}": 230,
+    "Share/family-land-015\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 240,
+    "Share/family-land-015\u0001NEEDS\u0001Paper/death-certificate-iris-pennant\u0001{}": 239,
     "Share/family-land-015\u0001OF\u0001Parcel/family-land\u0001{}": 102,
     "Share/family-land-015\u0001ON_DEATH_OF\u0001Person/iris-pennant\u0001{}": 158,
-    "Share/family-land-016\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 192,
+    "Share/family-land-016\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 200,
+    "Share/family-land-016\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 201,
     "Share/family-land-016\u0001CAME_FROM\u0001Share/family-land-006\u0001{}": 141,
     "Share/family-land-016\u0001HELD_BY\u0001Person/simone-pennant\u0001{}": 123,
-    "Share/family-land-016\u0001NEEDS\u0001Paper/birth-certificate-simone-pennant\u0001{}": 233,
-    "Share/family-land-016\u0001NEEDS\u0001Paper/death-certificate-iris-pennant\u0001{}": 232,
+    "Share/family-land-016\u0001NEEDS\u0001Paper/birth-certificate-simone-pennant\u0001{}": 242,
+    "Share/family-land-016\u0001NEEDS\u0001Paper/death-certificate-iris-pennant\u0001{}": 241,
     "Share/family-land-016\u0001OF\u0001Parcel/family-land\u0001{}": 103,
     "Share/family-land-016\u0001ON_DEATH_OF\u0001Person/iris-pennant\u0001{}": 159,
-    "Share/family-land-017\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 193,
+    "Share/family-land-017\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 202,
     "Share/family-land-017\u0001CAME_FROM\u0001Share/family-land-005\u0001{}": 142,
     "Share/family-land-017\u0001HELD_BY\u0001Person/marcia-francis\u0001{}": 124,
-    "Share/family-land-017\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 236,
-    "Share/family-land-017\u0001NEEDS\u0001Paper/birth-certificate-desmond-grant\u0001{}": 238,
-    "Share/family-land-017\u0001NEEDS\u0001Paper/birth-certificate-marcia-francis\u0001{}": 237,
-    "Share/family-land-017\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 235,
-    "Share/family-land-017\u0001NEEDS\u0001Paper/death-certificate-desmond-grant\u0001{}": 234,
+    "Share/family-land-017\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 245,
+    "Share/family-land-017\u0001NEEDS\u0001Paper/birth-certificate-desmond-grant\u0001{}": 247,
+    "Share/family-land-017\u0001NEEDS\u0001Paper/birth-certificate-marcia-francis\u0001{}": 246,
+    "Share/family-land-017\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 244,
+    "Share/family-land-017\u0001NEEDS\u0001Paper/death-certificate-desmond-grant\u0001{}": 243,
     "Share/family-land-017\u0001OF\u0001Parcel/family-land\u0001{}": 104,
     "Share/family-land-017\u0001ON_DEATH_OF\u0001Person/desmond-grant\u0001{}": 160,
-    "Share/family-land-018\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 194,
+    "Share/family-land-018\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 203,
     "Share/family-land-018\u0001CAME_FROM\u0001Share/family-land-012\u0001{}": 143,
     "Share/family-land-018\u0001HELD_BY\u0001Person/ava-ellery\u0001{}": 125,
-    "Share/family-land-018\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 240,
-    "Share/family-land-018\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 239,
+    "Share/family-land-018\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 249,
+    "Share/family-land-018\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 248,
     "Share/family-land-018\u0001OF\u0001Parcel/family-land\u0001{}": 105,
     "Share/family-land-018\u0001ON_DEATH_OF\u0001Person/rohan-ellery\u0001{}": 161,
-    "Share/family-land-019\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 196,
-    "Share/family-land-019\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 195,
+    "Share/family-land-019\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 205,
+    "Share/family-land-019\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 204,
     "Share/family-land-019\u0001CAME_FROM\u0001Share/family-land-012\u0001{}": 144,
     "Share/family-land-019\u0001HELD_BY\u0001Person/keisha-ellery\u0001{}": 126,
-    "Share/family-land-019\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 241,
-    "Share/family-land-019\u0001NEEDS\u0001Paper/marriage-certificate-rohan-ellery-keisha-ellery\u0001{}": 242,
+    "Share/family-land-019\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 250,
+    "Share/family-land-019\u0001NEEDS\u0001Paper/marriage-certificate-rohan-ellery-keisha-ellery\u0001{}": 251,
     "Share/family-land-019\u0001OF\u0001Parcel/family-land\u0001{}": 106,
     "Share/family-land-019\u0001ON_DEATH_OF\u0001Person/rohan-ellery\u0001{}": 162,
-    "Share/family-land-020\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 197,
+    "Share/family-land-020\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 206,
     "Share/family-land-020\u0001CAME_FROM\u0001Share/family-land-012\u0001{}": 145,
     "Share/family-land-020\u0001HELD_BY\u0001Person/liam-ellery\u0001{}": 127,
-    "Share/family-land-020\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 244,
-    "Share/family-land-020\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 243,
+    "Share/family-land-020\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 253,
+    "Share/family-land-020\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 252,
     "Share/family-land-020\u0001OF\u0001Parcel/family-land\u0001{}": 107,
     "Share/family-land-020\u0001ON_DEATH_OF\u0001Person/rohan-ellery\u0001{}": 163,
-    "Share/family-land-021-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 325,
-    "Share/family-land-021-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 285,
-    "Share/family-land-021-if-andre-ellery\u0001HELD_BY\u0001Person/ava-ellery\u0001{}": 265,
-    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 351,
-    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 350,
-    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 347,
-    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 349,
-    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 345,
-    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 346,
-    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 348,
-    "Share/family-land-021-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 245,
-    "Share/family-land-021-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 305,
-    "Share/family-land-021-if-ava-ellery\u0001BY_RULE\u0001Rule/JM-PARENTS\u0001{}": 441,
-    "Share/family-land-021-if-ava-ellery\u0001CAME_FROM\u0001Share/family-land-018\u0001{}": 439,
-    "Share/family-land-021-if-ava-ellery\u0001HELD_BY\u0001Person/keisha-ellery\u0001{}": 438,
-    "Share/family-land-021-if-ava-ellery\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 442,
-    "Share/family-land-021-if-ava-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 437,
-    "Share/family-land-021-if-ava-ellery\u0001ON_DEATH_OF\u0001Person/ava-ellery\u0001{}": 440,
-    "Share/family-land-021-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 475,
-    "Share/family-land-021-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 459,
-    "Share/family-land-021-if-clive-ellery\u0001HELD_BY\u0001Person/ava-ellery\u0001{}": 451,
-    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 488,
-    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 489,
-    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 485,
-    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 487,
-    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 483,
-    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 484,
-    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 486,
-    "Share/family-land-021-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 443,
-    "Share/family-land-021-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 467,
-    "Share/family-land-021-if-jaden-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 527,
-    "Share/family-land-021-if-jaden-ellery\u0001CAME_FROM\u0001Share/family-land-011\u0001{}": 525,
-    "Share/family-land-021-if-jaden-ellery\u0001HELD_BY\u0001Person/beverley-brown\u0001{}": 524,
-    "Share/family-land-021-if-jaden-ellery\u0001NEEDS\u0001Paper/birth-certificate-jaden-ellery\u0001{}": 530,
-    "Share/family-land-021-if-jaden-ellery\u0001NEEDS\u0001Paper/birth-certificate-kemar-ellery\u0001{}": 529,
-    "Share/family-land-021-if-jaden-ellery\u0001NEEDS\u0001Paper/death-certificate-kemar-ellery\u0001{}": 528,
-    "Share/family-land-021-if-jaden-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 523,
-    "Share/family-land-021-if-jaden-ellery\u0001ON_DEATH_OF\u0001Person/jaden-ellery\u0001{}": 526,
-    "Share/family-land-021-if-keisha-ellery\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 539,
-    "Share/family-land-021-if-keisha-ellery\u0001CAME_FROM\u0001Share/family-land-019\u0001{}": 535,
-    "Share/family-land-021-if-keisha-ellery\u0001HELD_BY\u0001Person/ava-ellery\u0001{}": 533,
-    "Share/family-land-021-if-keisha-ellery\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 541,
-    "Share/family-land-021-if-keisha-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 531,
-    "Share/family-land-021-if-keisha-ellery\u0001ON_DEATH_OF\u0001Person/keisha-ellery\u0001{}": 537,
-    "Share/family-land-021-if-liam-ellery\u0001BY_RULE\u0001Rule/JM-PARENTS\u0001{}": 547,
-    "Share/family-land-021-if-liam-ellery\u0001CAME_FROM\u0001Share/family-land-020\u0001{}": 545,
-    "Share/family-land-021-if-liam-ellery\u0001HELD_BY\u0001Person/keisha-ellery\u0001{}": 544,
-    "Share/family-land-021-if-liam-ellery\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 548,
-    "Share/family-land-021-if-liam-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 543,
-    "Share/family-land-021-if-liam-ellery\u0001ON_DEATH_OF\u0001Person/liam-ellery\u0001{}": 546,
-    "Share/family-land-021-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 566,
-    "Share/family-land-021-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 565,
-    "Share/family-land-021-if-marcia-francis\u0001CAME_FROM\u0001Share/family-land-008\u0001{}": 557,
-    "Share/family-land-021-if-marcia-francis\u0001HELD_BY\u0001Person/trevor-francis\u0001{}": 553,
-    "Share/family-land-021-if-marcia-francis\u0001OF\u0001Parcel/family-land\u0001{}": 549,
-    "Share/family-land-021-if-marcia-francis\u0001ON_DEATH_OF\u0001Person/marcia-francis\u0001{}": 561,
-    "Share/family-land-021-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 583,
-    "Share/family-land-021-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 584,
-    "Share/family-land-021-if-pearl-shaw\u0001CAME_FROM\u0001Share/family-land-009\u0001{}": 577,
-    "Share/family-land-021-if-pearl-shaw\u0001HELD_BY\u0001Person/dane-shaw\u0001{}": 574,
-    "Share/family-land-021-if-pearl-shaw\u0001OF\u0001Parcel/family-land\u0001{}": 571,
-    "Share/family-land-021-if-pearl-shaw\u0001ON_DEATH_OF\u0001Person/pearl-shaw\u0001{}": 580,
-    "Share/family-land-021-if-simone-pennant\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 593,
-    "Share/family-land-021-if-simone-pennant\u0001CAME_FROM\u0001Share/family-land-016\u0001{}": 591,
-    "Share/family-land-021-if-simone-pennant\u0001HELD_BY\u0001Person/andre-ellery\u0001{}": 590,
-    "Share/family-land-021-if-simone-pennant\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 595,
-    "Share/family-land-021-if-simone-pennant\u0001NEEDS\u0001Paper/birth-certificate-simone-pennant\u0001{}": 596,
-    "Share/family-land-021-if-simone-pennant\u0001NEEDS\u0001Paper/death-certificate-iris-pennant\u0001{}": 594,
-    "Share/family-land-021-if-simone-pennant\u0001OF\u0001Parcel/family-land\u0001{}": 589,
-    "Share/family-land-021-if-simone-pennant\u0001ON_DEATH_OF\u0001Person/simone-pennant\u0001{}": 592,
-    "Share/family-land-021-if-sonia-reid\u0001BY_RULE\u0001Rule/JM-CROWN\u0001{}": 601,
-    "Share/family-land-021-if-sonia-reid\u0001CAME_FROM\u0001Share/family-land-013\u0001{}": 599,
-    "Share/family-land-021-if-sonia-reid\u0001HELD_BY\u0001Person/the-crown\u0001{}": 598,
-    "Share/family-land-021-if-sonia-reid\u0001OF\u0001Parcel/family-land\u0001{}": 597,
-    "Share/family-land-021-if-sonia-reid\u0001ON_DEATH_OF\u0001Person/sonia-reid\u0001{}": 600,
-    "Share/family-land-021-if-tanya-ellery\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 606,
-    "Share/family-land-021-if-tanya-ellery\u0001CAME_FROM\u0001Share/family-land-014\u0001{}": 604,
-    "Share/family-land-021-if-tanya-ellery\u0001HELD_BY\u0001Person/brianna-ellery\u0001{}": 603,
-    "Share/family-land-021-if-tanya-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 602,
-    "Share/family-land-021-if-tanya-ellery\u0001ON_DEATH_OF\u0001Person/tanya-ellery\u0001{}": 605,
-    "Share/family-land-022-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 326,
-    "Share/family-land-022-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 286,
-    "Share/family-land-022-if-andre-ellery\u0001HELD_BY\u0001Person/clive-ellery\u0001{}": 266,
-    "Share/family-land-022-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 354,
-    "Share/family-land-022-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 353,
-    "Share/family-land-022-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 352,
-    "Share/family-land-022-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 246,
-    "Share/family-land-022-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 306,
-    "Share/family-land-022-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 476,
-    "Share/family-land-022-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 460,
-    "Share/family-land-022-if-clive-ellery\u0001HELD_BY\u0001Person/jaden-ellery\u0001{}": 452,
-    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 496,
-    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-jaden-ellery\u0001{}": 495,
-    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-kemar-ellery\u0001{}": 494,
-    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 492,
-    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 490,
-    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-kemar-ellery\u0001{}": 493,
-    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 491,
-    "Share/family-land-022-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 444,
-    "Share/family-land-022-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 468,
-    "Share/family-land-022-if-keisha-ellery\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 540,
-    "Share/family-land-022-if-keisha-ellery\u0001CAME_FROM\u0001Share/family-land-019\u0001{}": 536,
-    "Share/family-land-022-if-keisha-ellery\u0001HELD_BY\u0001Person/liam-ellery\u0001{}": 534,
-    "Share/family-land-022-if-keisha-ellery\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 542,
-    "Share/family-land-022-if-keisha-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 532,
-    "Share/family-land-022-if-keisha-ellery\u0001ON_DEATH_OF\u0001Person/keisha-ellery\u0001{}": 538,
-    "Share/family-land-022-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 567,
-    "Share/family-land-022-if-marcia-francis\u0001CAME_FROM\u0001Share/family-land-008\u0001{}": 558,
-    "Share/family-land-022-if-marcia-francis\u0001HELD_BY\u0001Person/zara-francis\u0001{}": 554,
-    "Share/family-land-022-if-marcia-francis\u0001OF\u0001Parcel/family-land\u0001{}": 550,
-    "Share/family-land-022-if-marcia-francis\u0001ON_DEATH_OF\u0001Person/marcia-francis\u0001{}": 562,
-    "Share/family-land-022-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 585,
-    "Share/family-land-022-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 586,
-    "Share/family-land-022-if-pearl-shaw\u0001CAME_FROM\u0001Share/family-land-009\u0001{}": 578,
-    "Share/family-land-022-if-pearl-shaw\u0001HELD_BY\u0001Person/kerry-shaw\u0001{}": 575,
-    "Share/family-land-022-if-pearl-shaw\u0001OF\u0001Parcel/family-land\u0001{}": 572,
-    "Share/family-land-022-if-pearl-shaw\u0001ON_DEATH_OF\u0001Person/pearl-shaw\u0001{}": 581,
-    "Share/family-land-023-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 327,
-    "Share/family-land-023-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 287,
-    "Share/family-land-023-if-andre-ellery\u0001HELD_BY\u0001Person/jaden-ellery\u0001{}": 267,
-    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 361,
-    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-jaden-ellery\u0001{}": 360,
-    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-kemar-ellery\u0001{}": 359,
-    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 357,
-    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 355,
-    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-kemar-ellery\u0001{}": 358,
-    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 356,
-    "Share/family-land-023-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 247,
-    "Share/family-land-023-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 307,
-    "Share/family-land-023-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 477,
-    "Share/family-land-023-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 461,
-    "Share/family-land-023-if-clive-ellery\u0001HELD_BY\u0001Person/liam-ellery\u0001{}": 453,
-    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 503,
-    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 502,
-    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 499,
-    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 501,
-    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 497,
-    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 498,
-    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 500,
-    "Share/family-land-023-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 445,
-    "Share/family-land-023-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 469,
-    "Share/family-land-023-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 569,
-    "Share/family-land-023-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 568,
-    "Share/family-land-023-if-marcia-francis\u0001CAME_FROM\u0001Share/family-land-017\u0001{}": 559,
-    "Share/family-land-023-if-marcia-francis\u0001HELD_BY\u0001Person/trevor-francis\u0001{}": 555,
-    "Share/family-land-023-if-marcia-francis\u0001OF\u0001Parcel/family-land\u0001{}": 551,
-    "Share/family-land-023-if-marcia-francis\u0001ON_DEATH_OF\u0001Person/marcia-francis\u0001{}": 563,
-    "Share/family-land-023-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 588,
-    "Share/family-land-023-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 587,
-    "Share/family-land-023-if-pearl-shaw\u0001CAME_FROM\u0001Share/family-land-009\u0001{}": 579,
-    "Share/family-land-023-if-pearl-shaw\u0001HELD_BY\u0001Person/neville-shaw\u0001{}": 576,
-    "Share/family-land-023-if-pearl-shaw\u0001OF\u0001Parcel/family-land\u0001{}": 573,
-    "Share/family-land-023-if-pearl-shaw\u0001ON_DEATH_OF\u0001Person/pearl-shaw\u0001{}": 582,
-    "Share/family-land-024-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 328,
-    "Share/family-land-024-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 288,
-    "Share/family-land-024-if-andre-ellery\u0001HELD_BY\u0001Person/liam-ellery\u0001{}": 268,
-    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 368,
-    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 367,
-    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 364,
-    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 366,
-    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 362,
-    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 363,
-    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 365,
-    "Share/family-land-024-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 248,
-    "Share/family-land-024-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 308,
-    "Share/family-land-024-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 478,
-    "Share/family-land-024-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 462,
-    "Share/family-land-024-if-clive-ellery\u0001HELD_BY\u0001Person/marcia-francis\u0001{}": 454,
-    "Share/family-land-024-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 508,
-    "Share/family-land-024-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 506,
-    "Share/family-land-024-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-marcia-francis\u0001{}": 507,
-    "Share/family-land-024-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 505,
-    "Share/family-land-024-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 504,
-    "Share/family-land-024-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 446,
-    "Share/family-land-024-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 470,
-    "Share/family-land-024-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 570,
-    "Share/family-land-024-if-marcia-francis\u0001CAME_FROM\u0001Share/family-land-017\u0001{}": 560,
-    "Share/family-land-024-if-marcia-francis\u0001HELD_BY\u0001Person/zara-francis\u0001{}": 556,
-    "Share/family-land-024-if-marcia-francis\u0001OF\u0001Parcel/family-land\u0001{}": 552,
-    "Share/family-land-024-if-marcia-francis\u0001ON_DEATH_OF\u0001Person/marcia-francis\u0001{}": 564,
-    "Share/family-land-025-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 329,
-    "Share/family-land-025-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 289,
-    "Share/family-land-025-if-andre-ellery\u0001HELD_BY\u0001Person/marcia-francis\u0001{}": 269,
-    "Share/family-land-025-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 373,
-    "Share/family-land-025-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 371,
-    "Share/family-land-025-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-marcia-francis\u0001{}": 372,
-    "Share/family-land-025-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 370,
-    "Share/family-land-025-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 369,
-    "Share/family-land-025-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 249,
-    "Share/family-land-025-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 309,
-    "Share/family-land-025-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 479,
-    "Share/family-land-025-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 463,
-    "Share/family-land-025-if-clive-ellery\u0001HELD_BY\u0001Person/marlon-ellery\u0001{}": 455,
-    "Share/family-land-025-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 511,
-    "Share/family-land-025-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 510,
-    "Share/family-land-025-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 509,
-    "Share/family-land-025-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 447,
-    "Share/family-land-025-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 471,
-    "Share/family-land-026-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 330,
-    "Share/family-land-026-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 290,
-    "Share/family-land-026-if-andre-ellery\u0001HELD_BY\u0001Person/marlon-ellery\u0001{}": 270,
-    "Share/family-land-026-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 376,
-    "Share/family-land-026-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 375,
-    "Share/family-land-026-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 374,
-    "Share/family-land-026-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 250,
-    "Share/family-land-026-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 310,
-    "Share/family-land-026-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 480,
-    "Share/family-land-026-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 464,
-    "Share/family-land-026-if-clive-ellery\u0001HELD_BY\u0001Person/pearl-shaw\u0001{}": 456,
-    "Share/family-land-026-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 514,
-    "Share/family-land-026-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-pearl-shaw\u0001{}": 513,
-    "Share/family-land-026-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 512,
-    "Share/family-land-026-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 448,
-    "Share/family-land-026-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 472,
-    "Share/family-land-027-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 331,
-    "Share/family-land-027-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 291,
-    "Share/family-land-027-if-andre-ellery\u0001HELD_BY\u0001Person/pearl-shaw\u0001{}": 271,
-    "Share/family-land-027-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 379,
-    "Share/family-land-027-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-pearl-shaw\u0001{}": 378,
-    "Share/family-land-027-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 377,
-    "Share/family-land-027-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 251,
-    "Share/family-land-027-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 311,
-    "Share/family-land-027-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 481,
-    "Share/family-land-027-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 465,
-    "Share/family-land-027-if-clive-ellery\u0001HELD_BY\u0001Person/sharon-ellery\u0001{}": 457,
-    "Share/family-land-027-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 517,
-    "Share/family-land-027-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 516,
-    "Share/family-land-027-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 515,
-    "Share/family-land-027-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 449,
-    "Share/family-land-027-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 473,
-    "Share/family-land-028-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 332,
-    "Share/family-land-028-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 292,
-    "Share/family-land-028-if-andre-ellery\u0001HELD_BY\u0001Person/sharon-ellery\u0001{}": 272,
-    "Share/family-land-028-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 382,
-    "Share/family-land-028-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 381,
-    "Share/family-land-028-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 380,
-    "Share/family-land-028-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 252,
-    "Share/family-land-028-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 312,
-    "Share/family-land-028-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 482,
-    "Share/family-land-028-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 466,
-    "Share/family-land-028-if-clive-ellery\u0001HELD_BY\u0001Person/tanya-ellery\u0001{}": 458,
-    "Share/family-land-028-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 522,
-    "Share/family-land-028-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 520,
-    "Share/family-land-028-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-tanya-ellery\u0001{}": 521,
-    "Share/family-land-028-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 518,
-    "Share/family-land-028-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 519,
-    "Share/family-land-028-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 450,
-    "Share/family-land-028-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 474,
-    "Share/family-land-029-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 333,
-    "Share/family-land-029-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 293,
-    "Share/family-land-029-if-andre-ellery\u0001HELD_BY\u0001Person/simone-pennant\u0001{}": 273,
-    "Share/family-land-029-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 385,
-    "Share/family-land-029-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-simone-pennant\u0001{}": 384,
-    "Share/family-land-029-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-iris-pennant\u0001{}": 383,
-    "Share/family-land-029-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 253,
-    "Share/family-land-029-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 313,
-    "Share/family-land-030-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 334,
-    "Share/family-land-030-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 294,
-    "Share/family-land-030-if-andre-ellery\u0001HELD_BY\u0001Person/tanya-ellery\u0001{}": 274,
-    "Share/family-land-030-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 390,
-    "Share/family-land-030-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 388,
-    "Share/family-land-030-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-tanya-ellery\u0001{}": 389,
-    "Share/family-land-030-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 386,
-    "Share/family-land-030-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 387,
-    "Share/family-land-030-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 254,
-    "Share/family-land-030-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 314,
-    "Share/family-land-031-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 335,
-    "Share/family-land-031-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 295,
-    "Share/family-land-031-if-andre-ellery\u0001HELD_BY\u0001Person/ava-ellery\u0001{}": 275,
-    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 397,
-    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 396,
-    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 393,
-    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 395,
-    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 391,
-    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 392,
-    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 394,
-    "Share/family-land-031-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 255,
-    "Share/family-land-031-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 315,
-    "Share/family-land-032-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 336,
-    "Share/family-land-032-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 296,
-    "Share/family-land-032-if-andre-ellery\u0001HELD_BY\u0001Person/clive-ellery\u0001{}": 276,
-    "Share/family-land-032-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 400,
-    "Share/family-land-032-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 399,
-    "Share/family-land-032-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 398,
-    "Share/family-land-032-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 256,
-    "Share/family-land-032-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 316,
-    "Share/family-land-033-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 337,
-    "Share/family-land-033-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 297,
-    "Share/family-land-033-if-andre-ellery\u0001HELD_BY\u0001Person/jaden-ellery\u0001{}": 277,
-    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 407,
-    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-jaden-ellery\u0001{}": 406,
-    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-kemar-ellery\u0001{}": 405,
-    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 403,
-    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 401,
-    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-kemar-ellery\u0001{}": 404,
-    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 402,
-    "Share/family-land-033-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 257,
-    "Share/family-land-033-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 317,
-    "Share/family-land-034-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 338,
-    "Share/family-land-034-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 298,
-    "Share/family-land-034-if-andre-ellery\u0001HELD_BY\u0001Person/liam-ellery\u0001{}": 278,
-    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 414,
-    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 413,
-    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 410,
-    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 412,
-    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 408,
-    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 409,
-    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 411,
-    "Share/family-land-034-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 258,
-    "Share/family-land-034-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 318,
-    "Share/family-land-035-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 339,
-    "Share/family-land-035-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 299,
-    "Share/family-land-035-if-andre-ellery\u0001HELD_BY\u0001Person/marcia-francis\u0001{}": 279,
-    "Share/family-land-035-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 419,
-    "Share/family-land-035-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 417,
-    "Share/family-land-035-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-marcia-francis\u0001{}": 418,
-    "Share/family-land-035-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 416,
-    "Share/family-land-035-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 415,
-    "Share/family-land-035-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 259,
-    "Share/family-land-035-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 319,
-    "Share/family-land-036-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 340,
-    "Share/family-land-036-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 300,
-    "Share/family-land-036-if-andre-ellery\u0001HELD_BY\u0001Person/marlon-ellery\u0001{}": 280,
-    "Share/family-land-036-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 422,
-    "Share/family-land-036-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 421,
-    "Share/family-land-036-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 420,
-    "Share/family-land-036-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 260,
-    "Share/family-land-036-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 320,
-    "Share/family-land-037-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 341,
-    "Share/family-land-037-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 301,
-    "Share/family-land-037-if-andre-ellery\u0001HELD_BY\u0001Person/pearl-shaw\u0001{}": 281,
-    "Share/family-land-037-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 425,
-    "Share/family-land-037-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-pearl-shaw\u0001{}": 424,
-    "Share/family-land-037-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 423,
-    "Share/family-land-037-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 261,
-    "Share/family-land-037-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 321,
-    "Share/family-land-038-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 342,
-    "Share/family-land-038-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 302,
-    "Share/family-land-038-if-andre-ellery\u0001HELD_BY\u0001Person/sharon-ellery\u0001{}": 282,
-    "Share/family-land-038-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 428,
-    "Share/family-land-038-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 427,
-    "Share/family-land-038-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 426,
-    "Share/family-land-038-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 262,
-    "Share/family-land-038-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 322,
-    "Share/family-land-039-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 343,
-    "Share/family-land-039-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 303,
-    "Share/family-land-039-if-andre-ellery\u0001HELD_BY\u0001Person/simone-pennant\u0001{}": 283,
-    "Share/family-land-039-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 431,
-    "Share/family-land-039-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-simone-pennant\u0001{}": 430,
-    "Share/family-land-039-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-iris-pennant\u0001{}": 429,
-    "Share/family-land-039-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 263,
-    "Share/family-land-039-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 323,
-    "Share/family-land-040-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 344,
-    "Share/family-land-040-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 304,
-    "Share/family-land-040-if-andre-ellery\u0001HELD_BY\u0001Person/tanya-ellery\u0001{}": 284,
-    "Share/family-land-040-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 436,
-    "Share/family-land-040-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 434,
-    "Share/family-land-040-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-tanya-ellery\u0001{}": 435,
-    "Share/family-land-040-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 432,
-    "Share/family-land-040-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 433,
-    "Share/family-land-040-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 264,
-    "Share/family-land-040-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 324,
+    "Share/family-land-021-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 334,
+    "Share/family-land-021-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 294,
+    "Share/family-land-021-if-andre-ellery\u0001HELD_BY\u0001Person/ava-ellery\u0001{}": 274,
+    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 360,
+    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 359,
+    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 356,
+    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 358,
+    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 354,
+    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 355,
+    "Share/family-land-021-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 357,
+    "Share/family-land-021-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 254,
+    "Share/family-land-021-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 314,
+    "Share/family-land-021-if-ava-ellery\u0001BY_RULE\u0001Rule/JM-PARENTS\u0001{}": 450,
+    "Share/family-land-021-if-ava-ellery\u0001CAME_FROM\u0001Share/family-land-018\u0001{}": 448,
+    "Share/family-land-021-if-ava-ellery\u0001HELD_BY\u0001Person/keisha-ellery\u0001{}": 447,
+    "Share/family-land-021-if-ava-ellery\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 451,
+    "Share/family-land-021-if-ava-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 446,
+    "Share/family-land-021-if-ava-ellery\u0001ON_DEATH_OF\u0001Person/ava-ellery\u0001{}": 449,
+    "Share/family-land-021-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 484,
+    "Share/family-land-021-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 468,
+    "Share/family-land-021-if-clive-ellery\u0001HELD_BY\u0001Person/ava-ellery\u0001{}": 460,
+    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 497,
+    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 498,
+    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 494,
+    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 496,
+    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 492,
+    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 493,
+    "Share/family-land-021-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 495,
+    "Share/family-land-021-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 452,
+    "Share/family-land-021-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 476,
+    "Share/family-land-021-if-jaden-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 536,
+    "Share/family-land-021-if-jaden-ellery\u0001CAME_FROM\u0001Share/family-land-011\u0001{}": 534,
+    "Share/family-land-021-if-jaden-ellery\u0001HELD_BY\u0001Person/beverley-brown\u0001{}": 533,
+    "Share/family-land-021-if-jaden-ellery\u0001NEEDS\u0001Paper/birth-certificate-jaden-ellery\u0001{}": 539,
+    "Share/family-land-021-if-jaden-ellery\u0001NEEDS\u0001Paper/birth-certificate-kemar-ellery\u0001{}": 538,
+    "Share/family-land-021-if-jaden-ellery\u0001NEEDS\u0001Paper/death-certificate-kemar-ellery\u0001{}": 537,
+    "Share/family-land-021-if-jaden-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 532,
+    "Share/family-land-021-if-jaden-ellery\u0001ON_DEATH_OF\u0001Person/jaden-ellery\u0001{}": 535,
+    "Share/family-land-021-if-keisha-ellery\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 548,
+    "Share/family-land-021-if-keisha-ellery\u0001CAME_FROM\u0001Share/family-land-019\u0001{}": 544,
+    "Share/family-land-021-if-keisha-ellery\u0001HELD_BY\u0001Person/ava-ellery\u0001{}": 542,
+    "Share/family-land-021-if-keisha-ellery\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 550,
+    "Share/family-land-021-if-keisha-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 540,
+    "Share/family-land-021-if-keisha-ellery\u0001ON_DEATH_OF\u0001Person/keisha-ellery\u0001{}": 546,
+    "Share/family-land-021-if-liam-ellery\u0001BY_RULE\u0001Rule/JM-PARENTS\u0001{}": 556,
+    "Share/family-land-021-if-liam-ellery\u0001CAME_FROM\u0001Share/family-land-020\u0001{}": 554,
+    "Share/family-land-021-if-liam-ellery\u0001HELD_BY\u0001Person/keisha-ellery\u0001{}": 553,
+    "Share/family-land-021-if-liam-ellery\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 557,
+    "Share/family-land-021-if-liam-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 552,
+    "Share/family-land-021-if-liam-ellery\u0001ON_DEATH_OF\u0001Person/liam-ellery\u0001{}": 555,
+    "Share/family-land-021-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 575,
+    "Share/family-land-021-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 574,
+    "Share/family-land-021-if-marcia-francis\u0001CAME_FROM\u0001Share/family-land-008\u0001{}": 566,
+    "Share/family-land-021-if-marcia-francis\u0001HELD_BY\u0001Person/trevor-francis\u0001{}": 562,
+    "Share/family-land-021-if-marcia-francis\u0001OF\u0001Parcel/family-land\u0001{}": 558,
+    "Share/family-land-021-if-marcia-francis\u0001ON_DEATH_OF\u0001Person/marcia-francis\u0001{}": 570,
+    "Share/family-land-021-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 592,
+    "Share/family-land-021-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 593,
+    "Share/family-land-021-if-pearl-shaw\u0001CAME_FROM\u0001Share/family-land-009\u0001{}": 586,
+    "Share/family-land-021-if-pearl-shaw\u0001HELD_BY\u0001Person/dane-shaw\u0001{}": 583,
+    "Share/family-land-021-if-pearl-shaw\u0001OF\u0001Parcel/family-land\u0001{}": 580,
+    "Share/family-land-021-if-pearl-shaw\u0001ON_DEATH_OF\u0001Person/pearl-shaw\u0001{}": 589,
+    "Share/family-land-021-if-simone-pennant\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 602,
+    "Share/family-land-021-if-simone-pennant\u0001CAME_FROM\u0001Share/family-land-016\u0001{}": 600,
+    "Share/family-land-021-if-simone-pennant\u0001HELD_BY\u0001Person/andre-ellery\u0001{}": 599,
+    "Share/family-land-021-if-simone-pennant\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 604,
+    "Share/family-land-021-if-simone-pennant\u0001NEEDS\u0001Paper/birth-certificate-simone-pennant\u0001{}": 605,
+    "Share/family-land-021-if-simone-pennant\u0001NEEDS\u0001Paper/death-certificate-iris-pennant\u0001{}": 603,
+    "Share/family-land-021-if-simone-pennant\u0001OF\u0001Parcel/family-land\u0001{}": 598,
+    "Share/family-land-021-if-simone-pennant\u0001ON_DEATH_OF\u0001Person/simone-pennant\u0001{}": 601,
+    "Share/family-land-021-if-sonia-reid\u0001BY_RULE\u0001Rule/JM-CROWN\u0001{}": 610,
+    "Share/family-land-021-if-sonia-reid\u0001CAME_FROM\u0001Share/family-land-013\u0001{}": 608,
+    "Share/family-land-021-if-sonia-reid\u0001HELD_BY\u0001Person/the-crown\u0001{}": 607,
+    "Share/family-land-021-if-sonia-reid\u0001OF\u0001Parcel/family-land\u0001{}": 606,
+    "Share/family-land-021-if-sonia-reid\u0001ON_DEATH_OF\u0001Person/sonia-reid\u0001{}": 609,
+    "Share/family-land-021-if-tanya-ellery\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 615,
+    "Share/family-land-021-if-tanya-ellery\u0001CAME_FROM\u0001Share/family-land-014\u0001{}": 613,
+    "Share/family-land-021-if-tanya-ellery\u0001HELD_BY\u0001Person/brianna-ellery\u0001{}": 612,
+    "Share/family-land-021-if-tanya-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 611,
+    "Share/family-land-021-if-tanya-ellery\u0001ON_DEATH_OF\u0001Person/tanya-ellery\u0001{}": 614,
+    "Share/family-land-022-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 335,
+    "Share/family-land-022-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 295,
+    "Share/family-land-022-if-andre-ellery\u0001HELD_BY\u0001Person/clive-ellery\u0001{}": 275,
+    "Share/family-land-022-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 363,
+    "Share/family-land-022-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 362,
+    "Share/family-land-022-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 361,
+    "Share/family-land-022-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 255,
+    "Share/family-land-022-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 315,
+    "Share/family-land-022-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 485,
+    "Share/family-land-022-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 469,
+    "Share/family-land-022-if-clive-ellery\u0001HELD_BY\u0001Person/jaden-ellery\u0001{}": 461,
+    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 505,
+    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-jaden-ellery\u0001{}": 504,
+    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-kemar-ellery\u0001{}": 503,
+    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 501,
+    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 499,
+    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-kemar-ellery\u0001{}": 502,
+    "Share/family-land-022-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 500,
+    "Share/family-land-022-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 453,
+    "Share/family-land-022-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 477,
+    "Share/family-land-022-if-keisha-ellery\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 549,
+    "Share/family-land-022-if-keisha-ellery\u0001CAME_FROM\u0001Share/family-land-019\u0001{}": 545,
+    "Share/family-land-022-if-keisha-ellery\u0001HELD_BY\u0001Person/liam-ellery\u0001{}": 543,
+    "Share/family-land-022-if-keisha-ellery\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 551,
+    "Share/family-land-022-if-keisha-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 541,
+    "Share/family-land-022-if-keisha-ellery\u0001ON_DEATH_OF\u0001Person/keisha-ellery\u0001{}": 547,
+    "Share/family-land-022-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 576,
+    "Share/family-land-022-if-marcia-francis\u0001CAME_FROM\u0001Share/family-land-008\u0001{}": 567,
+    "Share/family-land-022-if-marcia-francis\u0001HELD_BY\u0001Person/zara-francis\u0001{}": 563,
+    "Share/family-land-022-if-marcia-francis\u0001OF\u0001Parcel/family-land\u0001{}": 559,
+    "Share/family-land-022-if-marcia-francis\u0001ON_DEATH_OF\u0001Person/marcia-francis\u0001{}": 571,
+    "Share/family-land-022-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 594,
+    "Share/family-land-022-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-ISSUE-DEF\u0001{}": 595,
+    "Share/family-land-022-if-pearl-shaw\u0001CAME_FROM\u0001Share/family-land-009\u0001{}": 587,
+    "Share/family-land-022-if-pearl-shaw\u0001HELD_BY\u0001Person/kerry-shaw\u0001{}": 584,
+    "Share/family-land-022-if-pearl-shaw\u0001OF\u0001Parcel/family-land\u0001{}": 581,
+    "Share/family-land-022-if-pearl-shaw\u0001ON_DEATH_OF\u0001Person/pearl-shaw\u0001{}": 590,
+    "Share/family-land-023-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 336,
+    "Share/family-land-023-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 296,
+    "Share/family-land-023-if-andre-ellery\u0001HELD_BY\u0001Person/jaden-ellery\u0001{}": 276,
+    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 370,
+    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-jaden-ellery\u0001{}": 369,
+    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-kemar-ellery\u0001{}": 368,
+    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 366,
+    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 364,
+    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-kemar-ellery\u0001{}": 367,
+    "Share/family-land-023-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 365,
+    "Share/family-land-023-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 256,
+    "Share/family-land-023-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 316,
+    "Share/family-land-023-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 486,
+    "Share/family-land-023-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 470,
+    "Share/family-land-023-if-clive-ellery\u0001HELD_BY\u0001Person/liam-ellery\u0001{}": 462,
+    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 512,
+    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 511,
+    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 508,
+    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 510,
+    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 506,
+    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 507,
+    "Share/family-land-023-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 509,
+    "Share/family-land-023-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 454,
+    "Share/family-land-023-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 478,
+    "Share/family-land-023-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 578,
+    "Share/family-land-023-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 577,
+    "Share/family-land-023-if-marcia-francis\u0001CAME_FROM\u0001Share/family-land-017\u0001{}": 568,
+    "Share/family-land-023-if-marcia-francis\u0001HELD_BY\u0001Person/trevor-francis\u0001{}": 564,
+    "Share/family-land-023-if-marcia-francis\u0001OF\u0001Parcel/family-land\u0001{}": 560,
+    "Share/family-land-023-if-marcia-francis\u0001ON_DEATH_OF\u0001Person/marcia-francis\u0001{}": 572,
+    "Share/family-land-023-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-SPOUSE-RESIDUE\u0001{}": 597,
+    "Share/family-land-023-if-pearl-shaw\u0001BY_RULE\u0001Rule/JM-SPOUSE-SUM\u0001{}": 596,
+    "Share/family-land-023-if-pearl-shaw\u0001CAME_FROM\u0001Share/family-land-009\u0001{}": 588,
+    "Share/family-land-023-if-pearl-shaw\u0001HELD_BY\u0001Person/neville-shaw\u0001{}": 585,
+    "Share/family-land-023-if-pearl-shaw\u0001OF\u0001Parcel/family-land\u0001{}": 582,
+    "Share/family-land-023-if-pearl-shaw\u0001ON_DEATH_OF\u0001Person/pearl-shaw\u0001{}": 591,
+    "Share/family-land-024-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 337,
+    "Share/family-land-024-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 297,
+    "Share/family-land-024-if-andre-ellery\u0001HELD_BY\u0001Person/liam-ellery\u0001{}": 277,
+    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 377,
+    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 376,
+    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 373,
+    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 375,
+    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 371,
+    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 372,
+    "Share/family-land-024-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 374,
+    "Share/family-land-024-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 257,
+    "Share/family-land-024-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 317,
+    "Share/family-land-024-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 487,
+    "Share/family-land-024-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 471,
+    "Share/family-land-024-if-clive-ellery\u0001HELD_BY\u0001Person/marcia-francis\u0001{}": 463,
+    "Share/family-land-024-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 517,
+    "Share/family-land-024-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 515,
+    "Share/family-land-024-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-marcia-francis\u0001{}": 516,
+    "Share/family-land-024-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 514,
+    "Share/family-land-024-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 513,
+    "Share/family-land-024-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 455,
+    "Share/family-land-024-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 479,
+    "Share/family-land-024-if-marcia-francis\u0001BY_RULE\u0001Rule/JM-ISSUE\u0001{}": 579,
+    "Share/family-land-024-if-marcia-francis\u0001CAME_FROM\u0001Share/family-land-017\u0001{}": 569,
+    "Share/family-land-024-if-marcia-francis\u0001HELD_BY\u0001Person/zara-francis\u0001{}": 565,
+    "Share/family-land-024-if-marcia-francis\u0001OF\u0001Parcel/family-land\u0001{}": 561,
+    "Share/family-land-024-if-marcia-francis\u0001ON_DEATH_OF\u0001Person/marcia-francis\u0001{}": 573,
+    "Share/family-land-025-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 338,
+    "Share/family-land-025-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 298,
+    "Share/family-land-025-if-andre-ellery\u0001HELD_BY\u0001Person/marcia-francis\u0001{}": 278,
+    "Share/family-land-025-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 382,
+    "Share/family-land-025-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 380,
+    "Share/family-land-025-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-marcia-francis\u0001{}": 381,
+    "Share/family-land-025-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 379,
+    "Share/family-land-025-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 378,
+    "Share/family-land-025-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 258,
+    "Share/family-land-025-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 318,
+    "Share/family-land-025-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 488,
+    "Share/family-land-025-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 472,
+    "Share/family-land-025-if-clive-ellery\u0001HELD_BY\u0001Person/marlon-ellery\u0001{}": 464,
+    "Share/family-land-025-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 520,
+    "Share/family-land-025-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 519,
+    "Share/family-land-025-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 518,
+    "Share/family-land-025-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 456,
+    "Share/family-land-025-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 480,
+    "Share/family-land-026-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 339,
+    "Share/family-land-026-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 299,
+    "Share/family-land-026-if-andre-ellery\u0001HELD_BY\u0001Person/marlon-ellery\u0001{}": 279,
+    "Share/family-land-026-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 385,
+    "Share/family-land-026-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 384,
+    "Share/family-land-026-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 383,
+    "Share/family-land-026-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 259,
+    "Share/family-land-026-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 319,
+    "Share/family-land-026-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 489,
+    "Share/family-land-026-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 473,
+    "Share/family-land-026-if-clive-ellery\u0001HELD_BY\u0001Person/pearl-shaw\u0001{}": 465,
+    "Share/family-land-026-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 523,
+    "Share/family-land-026-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-pearl-shaw\u0001{}": 522,
+    "Share/family-land-026-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 521,
+    "Share/family-land-026-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 457,
+    "Share/family-land-026-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 481,
+    "Share/family-land-027-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 340,
+    "Share/family-land-027-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 300,
+    "Share/family-land-027-if-andre-ellery\u0001HELD_BY\u0001Person/pearl-shaw\u0001{}": 280,
+    "Share/family-land-027-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 388,
+    "Share/family-land-027-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-pearl-shaw\u0001{}": 387,
+    "Share/family-land-027-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 386,
+    "Share/family-land-027-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 260,
+    "Share/family-land-027-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 320,
+    "Share/family-land-027-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 490,
+    "Share/family-land-027-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 474,
+    "Share/family-land-027-if-clive-ellery\u0001HELD_BY\u0001Person/sharon-ellery\u0001{}": 466,
+    "Share/family-land-027-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 526,
+    "Share/family-land-027-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 525,
+    "Share/family-land-027-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 524,
+    "Share/family-land-027-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 458,
+    "Share/family-land-027-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 482,
+    "Share/family-land-028-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 341,
+    "Share/family-land-028-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 301,
+    "Share/family-land-028-if-andre-ellery\u0001HELD_BY\u0001Person/sharon-ellery\u0001{}": 281,
+    "Share/family-land-028-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 391,
+    "Share/family-land-028-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 390,
+    "Share/family-land-028-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 389,
+    "Share/family-land-028-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 261,
+    "Share/family-land-028-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 321,
+    "Share/family-land-028-if-clive-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 491,
+    "Share/family-land-028-if-clive-ellery\u0001CAME_FROM\u0001Share/family-land-004\u0001{}": 475,
+    "Share/family-land-028-if-clive-ellery\u0001HELD_BY\u0001Person/tanya-ellery\u0001{}": 467,
+    "Share/family-land-028-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 531,
+    "Share/family-land-028-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 529,
+    "Share/family-land-028-if-clive-ellery\u0001NEEDS\u0001Paper/birth-certificate-tanya-ellery\u0001{}": 530,
+    "Share/family-land-028-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 527,
+    "Share/family-land-028-if-clive-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 528,
+    "Share/family-land-028-if-clive-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 459,
+    "Share/family-land-028-if-clive-ellery\u0001ON_DEATH_OF\u0001Person/clive-ellery\u0001{}": 483,
+    "Share/family-land-029-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 342,
+    "Share/family-land-029-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 302,
+    "Share/family-land-029-if-andre-ellery\u0001HELD_BY\u0001Person/simone-pennant\u0001{}": 282,
+    "Share/family-land-029-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 394,
+    "Share/family-land-029-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-simone-pennant\u0001{}": 393,
+    "Share/family-land-029-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-iris-pennant\u0001{}": 392,
+    "Share/family-land-029-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 262,
+    "Share/family-land-029-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 322,
+    "Share/family-land-030-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 343,
+    "Share/family-land-030-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-003\u0001{}": 303,
+    "Share/family-land-030-if-andre-ellery\u0001HELD_BY\u0001Person/tanya-ellery\u0001{}": 283,
+    "Share/family-land-030-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 399,
+    "Share/family-land-030-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 397,
+    "Share/family-land-030-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-tanya-ellery\u0001{}": 398,
+    "Share/family-land-030-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 395,
+    "Share/family-land-030-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 396,
+    "Share/family-land-030-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 263,
+    "Share/family-land-030-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 323,
+    "Share/family-land-031-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 344,
+    "Share/family-land-031-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 304,
+    "Share/family-land-031-if-andre-ellery\u0001HELD_BY\u0001Person/ava-ellery\u0001{}": 284,
+    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 406,
+    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-ava-ellery\u0001{}": 405,
+    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 402,
+    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 404,
+    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 400,
+    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 401,
+    "Share/family-land-031-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 403,
+    "Share/family-land-031-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 264,
+    "Share/family-land-031-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 324,
+    "Share/family-land-032-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 345,
+    "Share/family-land-032-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 305,
+    "Share/family-land-032-if-andre-ellery\u0001HELD_BY\u0001Person/clive-ellery\u0001{}": 285,
+    "Share/family-land-032-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 409,
+    "Share/family-land-032-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-clive-ellery\u0001{}": 408,
+    "Share/family-land-032-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 407,
+    "Share/family-land-032-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 265,
+    "Share/family-land-032-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 325,
+    "Share/family-land-033-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 346,
+    "Share/family-land-033-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 306,
+    "Share/family-land-033-if-andre-ellery\u0001HELD_BY\u0001Person/jaden-ellery\u0001{}": 286,
+    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 416,
+    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-jaden-ellery\u0001{}": 415,
+    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-kemar-ellery\u0001{}": 414,
+    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 412,
+    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 410,
+    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-kemar-ellery\u0001{}": 413,
+    "Share/family-land-033-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 411,
+    "Share/family-land-033-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 266,
+    "Share/family-land-033-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 326,
+    "Share/family-land-034-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 347,
+    "Share/family-land-034-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 307,
+    "Share/family-land-034-if-andre-ellery\u0001HELD_BY\u0001Person/liam-ellery\u0001{}": 287,
+    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 423,
+    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-liam-ellery\u0001{}": 422,
+    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 419,
+    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-rohan-ellery\u0001{}": 421,
+    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 417,
+    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 418,
+    "Share/family-land-034-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-rohan-ellery\u0001{}": 420,
+    "Share/family-land-034-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 267,
+    "Share/family-land-034-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 327,
+    "Share/family-land-035-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 348,
+    "Share/family-land-035-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 308,
+    "Share/family-land-035-if-andre-ellery\u0001HELD_BY\u0001Person/marcia-francis\u0001{}": 288,
+    "Share/family-land-035-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 428,
+    "Share/family-land-035-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-daphne-grant\u0001{}": 426,
+    "Share/family-land-035-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-marcia-francis\u0001{}": 427,
+    "Share/family-land-035-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-daphne-grant\u0001{}": 425,
+    "Share/family-land-035-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 424,
+    "Share/family-land-035-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 268,
+    "Share/family-land-035-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 328,
+    "Share/family-land-036-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 349,
+    "Share/family-land-036-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 309,
+    "Share/family-land-036-if-andre-ellery\u0001HELD_BY\u0001Person/marlon-ellery\u0001{}": 289,
+    "Share/family-land-036-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 431,
+    "Share/family-land-036-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 430,
+    "Share/family-land-036-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 429,
+    "Share/family-land-036-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 269,
+    "Share/family-land-036-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 329,
+    "Share/family-land-037-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 350,
+    "Share/family-land-037-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 310,
+    "Share/family-land-037-if-andre-ellery\u0001HELD_BY\u0001Person/pearl-shaw\u0001{}": 290,
+    "Share/family-land-037-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 434,
+    "Share/family-land-037-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-pearl-shaw\u0001{}": 433,
+    "Share/family-land-037-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 432,
+    "Share/family-land-037-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 270,
+    "Share/family-land-037-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 330,
+    "Share/family-land-038-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 351,
+    "Share/family-land-038-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 311,
+    "Share/family-land-038-if-andre-ellery\u0001HELD_BY\u0001Person/sharon-ellery\u0001{}": 291,
+    "Share/family-land-038-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 437,
+    "Share/family-land-038-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-winston-ellery\u0001{}": 436,
+    "Share/family-land-038-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 435,
+    "Share/family-land-038-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 271,
+    "Share/family-land-038-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 331,
+    "Share/family-land-039-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 352,
+    "Share/family-land-039-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 312,
+    "Share/family-land-039-if-andre-ellery\u0001HELD_BY\u0001Person/simone-pennant\u0001{}": 292,
+    "Share/family-land-039-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 440,
+    "Share/family-land-039-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-simone-pennant\u0001{}": 439,
+    "Share/family-land-039-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-iris-pennant\u0001{}": 438,
+    "Share/family-land-039-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 272,
+    "Share/family-land-039-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 332,
+    "Share/family-land-040-if-andre-ellery\u0001BY_RULE\u0001Rule/JM-OTHERS\u0001{}": 353,
+    "Share/family-land-040-if-andre-ellery\u0001CAME_FROM\u0001Share/family-land-015\u0001{}": 313,
+    "Share/family-land-040-if-andre-ellery\u0001HELD_BY\u0001Person/tanya-ellery\u0001{}": 293,
+    "Share/family-land-040-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-andre-ellery\u0001{}": 445,
+    "Share/family-land-040-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-lloyd-ellery\u0001{}": 443,
+    "Share/family-land-040-if-andre-ellery\u0001NEEDS\u0001Paper/birth-certificate-tanya-ellery\u0001{}": 444,
+    "Share/family-land-040-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-josiah-ellery\u0001{}": 441,
+    "Share/family-land-040-if-andre-ellery\u0001NEEDS\u0001Paper/death-certificate-lloyd-ellery\u0001{}": 442,
+    "Share/family-land-040-if-andre-ellery\u0001OF\u0001Parcel/family-land\u0001{}": 273,
+    "Share/family-land-040-if-andre-ellery\u0001ON_DEATH_OF\u0001Person/andre-ellery\u0001{}": 333,
     "Share/pen-lot-002\u0001HELD_BY\u0001Person/hyacinth-ellery\u0001{}": 109,
-    "Share/pen-lot-002\u0001NEEDS\u0001Paper/title-pen-lot\u0001{}": 199,
+    "Share/pen-lot-002\u0001NEEDS\u0001Paper/title-pen-lot\u0001{}": 208,
     "Share/pen-lot-002\u0001OF\u0001Parcel/pen-lot\u0001{}": 89
   }
 }
