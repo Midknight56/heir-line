@@ -22,7 +22,7 @@ const wait = (ms) => page.waitForTimeout(ms);
 try {
   await page.goto(`http://127.0.0.1:${port}/index.html`);
   await page.waitForSelector('body[data-ready="1"]', { timeout: 30000 });
-  await page.addStyleTag({ content: '#fc{position:fixed;z-index:99;width:22px;height:22px;border-radius:50%;background:rgba(42,28,18,.55);border:2px solid #fff;pointer-events:none;transform:translate(-50%,-50%);transition:left .6s ease,top .6s ease} #fc.down{background:rgba(180,83,42,.8)} header.top,main,footer{zoom:1.4} #term{position:fixed;inset:0;z-index:98;background:#1d1611;color:#f3e7d6;font:19px/1.4 Consolas,monospace;padding:56px 64px;white-space:pre-wrap;overflow:hidden} #term b{color:#e8a26f;font-weight:400}' });
+  await page.addStyleTag({ content: '#fc{position:fixed;z-index:99;width:22px;height:22px;border-radius:50%;background:rgba(42,28,18,.55);border:2px solid #fff;pointer-events:none;transform:translate(-50%,-50%);transition:left .6s ease,top .6s ease} #fc.down{background:rgba(180,83,42,.8)} header.top,main,footer{zoom:1.4} #term{position:fixed;inset:0;z-index:98;background:#1d1611;color:#f3e7d6;font:14px/1.35 Consolas,monospace;padding:40px 40px;white-space:pre-wrap;overflow:hidden} #term b{color:#e8a26f;font-weight:400}' });
   await page.evaluate(() => dispatchEvent(new Event('resize'))); await wait(300);
   await page.evaluate(() => { const c = document.createElement('div'); c.id = 'fc'; c.style.left = '960px'; c.style.top = '700px'; document.body.append(c); });
   const point = async (sel) => {
@@ -41,7 +41,7 @@ try {
   for (let y = 2015; y <= 2026; y++) { await year(y); await wait(y === 2015 || y === 2022 || y === 2023 ? 1100 : 550); }
   say('As of 1 December 2026, 12 people hold modeled shares, each worked out from the law.');
   await wait(3200);
-  say('Not all are settled. One waits on a will, one on a Court order. The bar marks them.');
+  say('Not all are settled. One waits on a will. Six depend on one Court order. The bar marks them.');
   await point('.seg.conditional'); await wait(3600);
   // 2. why one share
   say('Tap a person to see why they hold their share.');
@@ -58,7 +58,7 @@ try {
   // 3. papers
   say('Papers: 3 are missing. Together they hold up 6 shares.');
   await click('.tabs button[data-tab="papers"]'); await wait(3800);
-  say('One missing death certificate blocks 6 people at once. The graph walks down every line below it.');
+  say('One missing death certificate blocks 6 people at once. The striped part of the bar is what it holds up.');
   await point('#tab-papers li:last-child'); await wait(4200);
   // 4. what if
   say('What if Pearl Shaw dies today, with no will?');
