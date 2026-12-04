@@ -9,3 +9,5 @@ web/dist/
 spike/out/
 web/spike/wasm/
 !store/*/.relate/wal/*.log
+docs/LANE-STATE.md
+docs/HANDOFF.md
