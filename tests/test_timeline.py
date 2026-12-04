@@ -86,3 +86,28 @@ def test_andre_what_if_is_refused():
     assert out['andre-ellery dies'] == []
     assert 'andre-ellery dies' in build.refused(demo.FAMILY)
     assert 'under 18 and unmarried' in build.refused(demo.FAMILY)['andre-ellery dies']
+
+
+def test_a_court_order_for_a_partner_marks_every_branch_it_changes():
+    # x lived with p from 2010 (both single), x dies 2020 with child a: p takes as spouse only with a Court order
+    # (JM-SPOUSE-DEF). Without it, a takes all, so a's share depends on the same order. a dies 2022 leaving c:
+    # c's share came through a's, so it depends on the order too. Each of them needs the order as a paper.
+    f = family({'x': P('1950-01-01', '2020-06-01'), 'p': P('1955-01-01'), 'a': P('1975-01-01', '2022-06-01'),
+                'c': P('2000-01-01')}, [('a', 'x'), ('c', 'a')], (), {'L': {'value': 1000000}}, [('x', 'L', '1990-01-01')])
+    f['partners'] = [['x', 'p', '2010-01-01']]
+    shares = timeline.run(f)
+    now = {s['holder']: s for s in shares if s['until'] is None}
+    assert set(now) == {'p', 'c'}
+    for who in ('p', 'c'):
+        assert any('Court order' in m for m in now[who]['marks']), (who, now[who]['marks'])
+    a = next(s for s in shares if s['holder'] == 'a')
+    assert any('Court order' in m for m in a['marks']), a['marks']
+    assert 'court-order-spouse-p' in a['needs']
+
+
+def test_cohabitation_that_ended_before_the_death_does_not_count():
+    # s.2(1): five years "immediately preceding the date of his death". They lived together 2010 to 2019; x dies 2020.
+    f = family({'x': P('1950-01-01', '2020-06-01'), 'p': P('1955-01-01'), 'a': P('1975-01-01')}, [('a', 'x')], (),
+               {'L': {'value': 1000000}}, [('x', 'L', '1990-01-01')])
+    f['partners'] = [['x', 'p', '2010-01-01', '2019-01-01']]
+    assert held(timeline.run(f)) == {'a': Fraction(1)}

@@ -12,6 +12,10 @@ def free_gb():
     return int(out.stdout.strip()) / 1024 / 1024
 
 
+WINDOWS_ONLY = pytest.mark.skipif(os.name != 'nt', reason='tools/guard.py uses a Windows Job Object for its memory cap')
+
+
+@WINDOWS_ONLY
 def test_page():
     if free_gb() < 8:
         pytest.skip('less than 8 GB free: the browser test waits for memory')
@@ -21,4 +25,4 @@ def test_page():
                           node, 'tools/page_test.mjs'], cwd=WEB, capture_output=True, text=True, timeout=180)
     print(out.stdout)
     assert out.returncode == 0, out.stdout + out.stderr
-    assert out.stdout.count('PASS') == 26 and 'FAIL' not in out.stdout
+    assert out.stdout.count('PASS') == 43 and 'FAIL' not in out.stdout

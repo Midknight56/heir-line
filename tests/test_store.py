@@ -17,6 +17,10 @@ def strs(d):
     return {k: str(v) for k, v in d.items()}
 
 
+WINDOWS_ONLY = pytest.mark.skipif(os.name != 'nt', reason='tools/guard.py uses a Windows Job Object for its memory cap')
+
+
+@WINDOWS_ONLY
 def test_guard():
     out = subprocess.run([sys.executable, '-I', GUARD, '--selftest', PY], capture_output=True, text=True, timeout=120)
     assert out.stdout.count('PASS') == 4, out.stdout + out.stderr
@@ -92,6 +96,8 @@ def test_queries_are_safe(built):
             after = text[m.end():]
             after = after[after.index(')') + 1:].lstrip()
             assert re.match(r'WITH (\w+, )*collect\(DISTINCT |WITH DISTINCT \w+ SET ', after), f'{f}: unsafe clause after the walk: {after[:40]}'
+    if os.name != 'nt':
+        return                                   # the timed run below needs the Windows memory guard
     out = subprocess.run([PY, '-I', GUARD, '--mem-mb', '300', '--secs', '30', '--', PY,
                           os.path.join(ROOT, 'tools', 'time_queries.py'), built['rl']], capture_output=True, text=True, timeout=60)
     assert out.returncode == 0, out.stdout + out.stderr
@@ -167,3 +173,24 @@ def test_adoption_rule_only_on_the_adopted_line(built):
     rules = {r['h']: set(r['rules']) for r in rows}
     assert 'JM-ISSUE-DEF' in rules['andre-ellery']
     assert all('JM-ISSUE-DEF' not in v for h, v in rules.items() if h != 'andre-ellery'), rules
+
+
+def test_holders_query_keeps_only_shares_held_on_the_record_date():
+    # Judge round 2: query 01 had no start date filter, so a share that starts after the record's date showed as held.
+    # Here the title starts in 2021 and the record's date is 2020: nobody holds the land on that day.
+    with store.connect(':memory:') as c:
+        for stmt in ["CREATE (:Meta {name: 'family', as_of: date('2020-06-01')})",
+                     "CREATE (:Parcel {name: 'land'})", "CREATE (:Person {name: 'a'})", "CREATE (:Person {name: 'b'})",
+                     "CREATE (:Share {name: 's1', num: 1, den: 1, from: date('2021-01-01'), marks: []})",
+                     "CREATE (:Share {name: 's0', num: 1, den: 1, from: date('2010-01-01'), until: date('2015-01-01'), marks: []})",
+                     "MATCH (s:Share {name: 's1'}), (p:Person {name: 'a'}), (l:Parcel) CREATE (s)-[:HELD_BY]->(p), (s)-[:OF]->(l)",
+                     "MATCH (s:Share {name: 's0'}), (p:Person {name: 'b'}), (l:Parcel) CREATE (s)-[:HELD_BY]->(p), (s)-[:OF]->(l)"]:
+            c.execute(stmt)
+        assert ask.run(c, '01-holders-today') == []
+
+
+def test_the_graph_holds_exactly_the_rules_in_the_rules_file(built):
+    want = sorted(r['name'] for r in build.engine.RULESET['rules'])
+    for path in (built['notes'], os.path.join(ROOT, 'store', 'family.rl')):   # a fresh build, and the store in the repo
+        with store.connect(path, read_only=True) as c:
+            assert sorted(r['n'] for r in store.q(c, "MATCH (x:Rule) RETURN x.name AS n")) == want, path

@@ -1,13 +1,14 @@
 // "Your family land": a form for one parcel, the family links, the deaths and the papers. It stays in this browser
 // (localStorage). Nothing is sent anywhere. engine.js works out the shares; the result is loaded into a second
 // Relate graph in the worker, and the same query files as the demo answer from it (01 holders, 02 why, 03 papers).
-import { run, allPapers, kindOf, CROWN } from './engine.js';
+import { run, allPapers, kindOf, CROWN, Fr } from './engine.js';
 
 const KEY = 'heir-line-mine-v1';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const todayIso = () => new Date().toISOString().slice(0, 10);
-const blank = () => ({ asOf: todayIso(), parcel: { title: '', value: '', first: '', from: '' }, people: [], links: [], marriages: [], partners: [], papers: {} });
+const blank = () => ({ asOf: todayIso(), parcel: { title: '', value: '', first: '', from: '' }, people: [], links: [], marriages: [], partners: [], papers: {},
+  scope: { gifts: false, afterborn: false, more: false } });
 
 // An invented example, so a visitor can see the form work before typing their own family.
 const EXAMPLE = {
@@ -44,13 +45,23 @@ const input = (list, i, f, val, type = 'text', label = f) => type === 'checkbox'
   : `<input type="${type}" data-list="${list}" data-i="${i}" data-f="${f}" value="${esc(val)}" aria-label="${label}">`;
 const del = (list, i) => `<button class="x" data-del="${list}" data-i="${i}" aria-label="remove">✕</button>`;
 
+// Facts the rules in this page do not handle. Asked first, so nobody fills in the form for nothing.
+const SCOPE = [
+  ['gifts', 'Someone gave land, money or property to a child while alive, to be counted against that child\'s share'],
+  ['afterborn', 'A child was born after their parent died'],
+  ['more', 'Someone who died left other property or money, or debts, besides this land'],
+];
 function drawForm() {
   const P = M.parcel;
+  M.scope = { ...blank().scope, ...(M.scope || {}) };
   $('#mine-form').innerHTML = `
-    <fieldset><legend>The land</legend>
+    <fieldset data-where="scope"><legend>Before you start: tick any that are true</legend>
+      ${SCOPE.map(([k, words]) => `<label class="tick">${input('scope', 0, k, M.scope[k], 'checkbox', words)} ${esc(words)}</label>`).join('')}
+    </fieldset>
+    <fieldset data-where="parcel"><legend>The land</legend>
       <div class="grid2">
         <label>Name of the land ${input('parcel', 0, 'title', P.title, 'text', 'name of the land')}</label>
-        <label>Value in J$ ${input('parcel', 0, 'value', P.value, 'number', 'value')}</label>
+        <label>Value in J$ ${input('parcel', 0, 'value', P.value, 'text', 'value')}</label>
         <label>First owner ${personSelect(P.first, 'first', 0, 'parcel')}</label>
         <label>Owned from ${input('parcel', 0, 'from', P.from, 'date', 'owned from')}</label>
         <label>Work out shares as of ${input('asOf', 0, 'asOf', M.asOf, 'date', 'as of')}</label>
@@ -72,9 +83,9 @@ function drawForm() {
         <td>${input('marriages', i, 'from', m.from, 'date', 'married')}</td><td>${input('marriages', i, 'to', m.to, 'date', 'divorced')}</td><td>${del('marriages', i)}</td></tr>`).join('')}
       </tbody></table><button class="add" data-add="marriages">Add a marriage</button></fieldset>
     <fieldset><legend>Lived together, not married</legend>
-      <table class="ft"><thead><tr><th>Person</th><th>Person</th><th>Since</th><th></th></tr></thead><tbody>
+      <table class="ft"><thead><tr><th>Person</th><th>Person</th><th>Since</th><th>Until (empty if still together)</th><th></th></tr></thead><tbody>
       ${M.partners.map((m, i) => `<tr><td>${personSelect(m.a, 'a', i, 'partners')}</td><td>${personSelect(m.b, 'b', i, 'partners')}</td>
-        <td>${input('partners', i, 'from', m.from, 'date', 'since')}</td><td>${del('partners', i)}</td></tr>`).join('')}
+        <td>${input('partners', i, 'from', m.from, 'date', 'since')}</td><td>${input('partners', i, 'to', m.to || '', 'date', 'until')}</td><td>${del('partners', i)}</td></tr>`).join('')}
       </tbody></table><button class="add" data-add="partners">Add a couple</button></fieldset>
     <div class="actions"><button class="go" id="mine-go">Work out the shares</button>
       <button class="add" id="mine-example">Fill in an invented example</button>
@@ -82,7 +93,7 @@ function drawForm() {
   for (const el of document.querySelectorAll('#mine-form [data-f]')) {
     el.onchange = () => {
       const { list, i, f } = el.dataset, v = el.type === 'checkbox' ? el.checked : el.value;
-      if (list === 'asOf') M.asOf = v; else if (list === 'parcel') M.parcel[f] = v; else M[list][+i][f] = v;
+      if (list === 'asOf') M.asOf = v; else if (list === 'parcel') M.parcel[f] = v; else if (list === 'scope') M.scope[f] = v; else M[list][+i][f] = v;
       save();
       if (list === 'people' && f === 'name') drawForm();
     };
@@ -91,7 +102,7 @@ function drawForm() {
     b.onclick = () => {
       const l = b.dataset.add;
       M[l].push(l === 'people' ? { id: newId(), name: '', born: '', died: '', will: false, unknown: false }
-        : l === 'links' ? { child: '', parent: '', kind: 'birth' } : l === 'marriages' ? { a: '', b: '', from: '', to: '' } : { a: '', b: '', from: '' });
+        : l === 'links' ? { child: '', parent: '', kind: 'birth' } : { a: '', b: '', from: '', to: '' });
       save(); drawForm();
     };
   }
@@ -101,22 +112,77 @@ function drawForm() {
   $('#mine-clear').onclick = () => { M = blank(); save(); drawForm(); $('#mine-out').innerHTML = ''; };
 }
 
-// The checks a person can fix in the form. Each problem is said once, in plain words.
+// The checks a person can fix in the form. Each problem names the entry to fix: the section, the row and the person.
+const LIST_WORDS = { people: 'People', links: 'Children', marriages: 'Marriages', partners: 'Lived together' };
+const CENTS = /^\d+(\.\d{1,2})?$/;
 function problems() {
   const out = [], P = M.parcel, ids = new Set(M.people.map((p) => p.id));
-  if (!P.first || !ids.has(P.first)) out.push('Pick the first owner of the land.');
-  if (!P.from) out.push('Give the day the first owner got the land.');
-  if (!(+P.value > 0)) out.push('Give the value of the land in J$.');
-  if (!M.asOf) out.push('Give the day to work the shares out for.');
-  for (const p of M.people) {
-    if (!p.name) out.push('A person has no name.');
-    if (!p.born) out.push(`Give the birth date of ${p.name || 'each person'}.`);
-    if (p.died && p.born && p.died < p.born) out.push(`${p.name} died before being born.`);
+  const person = (id) => M.people.find((p) => p.id === id) || {};
+  const say = (where, i, text) => out.push({ where, i, text });
+  for (const [k] of SCOPE.filter(([k]) => k !== 'more')) {
+    if (M.scope && M.scope[k]) say('scope', 0, k === 'gifts'
+      ? 'Gifts made in life and counted against a share are not handled here (N2 in the rules file). These shares cannot be worked out with this page.'
+      : 'A child born after a parent died is not handled here (N8 in the rules file). These shares cannot be worked out with this page.');
   }
-  for (const l of M.links) if (!ids.has(l.child) || !ids.has(l.parent) || l.child === l.parent) out.push('A child link needs a child and a different parent.');
-  for (const m of M.marriages.concat(M.partners)) if (!ids.has(m.a) || !ids.has(m.b) || m.a === m.b || !m.from) out.push('A couple needs two people and a start date.');
-  return [...new Set(out)];
+  if (!P.first || !ids.has(P.first)) say('parcel', 0, 'Pick the first owner of the land.');
+  if (!P.from) say('parcel', 0, 'Give the day the first owner got the land.');
+  if (!CENTS.test(String(P.value).trim()) || !(+P.value > 0)) say('parcel', 0, 'Give the value of the land in J$, such as 2000000 or 2000000.50.');
+  if (!M.asOf) say('parcel', 0, 'Give the day to work the shares out for.');
+  if (P.from && M.asOf && P.from > M.asOf) say('parcel', 0, 'The day the first owner got the land is after the day to work the shares out for.');
+  const fo = person(P.first);
+  if (P.from && fo.died && fo.died < P.from) say('parcel', 0, `${fo.name} died ${ctx.nice(fo.died)}, before the day the land was got (${ctx.nice(P.from)}).`);
+  if (P.from && fo.born && fo.born > P.from) say('parcel', 0, `${fo.name} was born after the day the land was got.`);
+  M.people.forEach((p, i) => {
+    if (!p.name) say('people', i, 'This person has no name.');
+    if (!p.born) say('people', i, 'Give the birth date.');
+    if (p.died && p.born && p.died < p.born) say('people', i, 'The death date is before the birth date.');
+  });
+  const seen = new Set(), parents = {};
+  const up = (x, goal, guard = 0) => guard < 99 && (parents[x] || []).some((q) => q === goal || up(q, goal, guard + 1));
+  M.links.forEach((l, i) => {
+    if (!ids.has(l.child) || !ids.has(l.parent) || l.child === l.parent) { say('links', i, 'Pick a child and a different parent.'); return; }
+    const key = `${l.child}|${l.parent}`;
+    if (seen.has(key)) { say('links', i, `This link is given twice: ${person(l.child).name}, child of ${person(l.parent).name}.`); return; }
+    seen.add(key);
+    if (up(l.parent, l.child)) say('links', i, `This makes ${person(l.child).name} their own ancestor.`);
+    (parents[l.child] ||= []).push(l.parent);
+    if (parents[l.child].length > 2) say('links', i, `${person(l.child).name} has more than two parents.`);
+    const c = person(l.child), q = person(l.parent);
+    if (c.born && q.born && c.born <= q.born) say('links', i, `${c.name} is born before their parent ${q.name}.`);
+  });
+  M.marriages.forEach((m, i) => {
+    if (!ids.has(m.a) || !ids.has(m.b) || m.a === m.b || !m.from) { say('marriages', i, 'A marriage needs two people and a start date.'); return; }
+    if (m.to && m.to < m.from) say('marriages', i, 'The divorce is before the marriage.');
+    M.marriages.slice(0, i).forEach((o, j) => {
+      const both = [m.a, m.b].filter((x) => x === o.a || x === o.b);
+      const overlap = (!o.to || o.to > m.from) && (!m.to || m.to > o.from);
+      if (both.length === 2) say('marriages', i, `The same marriage is given twice (rows ${j + 1} and ${i + 1}).`);
+      else if (both.length === 1 && overlap) say('marriages', i, `${person(both[0]).name} is married to two people at once (rows ${j + 1} and ${i + 1}).`);
+    });
+  });
+  M.partners.forEach((m, i) => {
+    if (!ids.has(m.a) || !ids.has(m.b) || m.a === m.b || !m.from) { say('partners', i, 'A couple needs two people and a start date.'); return; }
+    if (m.to && m.to < m.from) say('partners', i, 'It ends before it starts.');
+  });
+  const keys = new Set();
+  return out.filter((p) => { const k = `${p.where}|${p.i}|${p.text}`; return !keys.has(k) && keys.add(k); });
 }
+function problemWhere(p) {
+  if (p.where === 'scope') return 'Before you start';
+  if (p.where === 'parcel') return 'The land';
+  const row = M[p.where][p.i] || {};
+  const who = p.where === 'people' ? row.name : p.where === 'links' ? nameOf(row.child) : '';
+  return `${LIST_WORDS[p.where]}, row ${p.i + 1}${who ? ` (${who})` : ''}`;
+}
+function markProblems(list) {
+  for (const el of document.querySelectorAll('#mine-form .bad')) el.classList.remove('bad');
+  for (const p of list) {
+    const el = p.where === 'scope' || p.where === 'parcel' ? $(`#mine-form [data-where="${p.where}"]`)
+      : ($(`#mine-form [data-list="${p.where}"][data-i="${p.i}"]`) || {}).closest?.('tr');
+    if (el) el.classList.add('bad');
+  }
+}
+const toMoney = (v) => { const [w, c = ''] = String(v).trim().split('.'); return new Fr(BigInt(w + c.padEnd(2, '0')), 100n); };
 
 function family() {
   const people = {};
@@ -126,8 +192,8 @@ function family() {
     people[p.id] = { given: p.name, family: '', born: p.born, died, will: !!p.will, died_unknown: !!p.unknown && !died };
   }
   return { as_of: M.asOf, people, children: M.links.map((l) => [l.child, l.parent, l.kind]),
-    marriages: M.marriages.map((m) => [m.a, m.b, m.from, m.to || null]), partners: M.partners.map((m) => [m.a, m.b, m.from]),
-    parcels: { land: { value: +M.parcel.value } }, first_held: [[M.parcel.first, 'land', M.parcel.from]] };
+    marriages: M.marriages.map((m) => [m.a, m.b, m.from, m.to || null]), partners: M.partners.map((m) => [m.a, m.b, m.from, m.to || null]),
+    parcels: { land: { value: toMoney(M.parcel.value) } }, first_held: [[M.parcel.first, 'land', M.parcel.from]] };
 }
 
 // The same graph shape as the demo record (store.py), as a Cypher script for the worker's second graph.
@@ -151,7 +217,7 @@ function script(fam, shares, papers) {
   const rel = (a, al, t, b, bl, props = '') => s.push(`MATCH (a:${al} {name: ${lit(a)}}), (b:${bl} {name: ${lit(b)}}) CREATE (a)-[:${t}${props}]->(b)`);
   for (const [c, p, k] of fam.children) rel(c, 'Person', 'CHILD_OF', p, 'Person', ` {kind: ${lit(k)}}`);
   for (const [a, b, f, t] of fam.marriages) rel(a, 'Person', 'MARRIED_TO', b, 'Person', ` {from: ${dt(f)}, to: ${dt(t)}}`);
-  for (const [a, b, f] of fam.partners) rel(a, 'Person', 'LIVED_WITH', b, 'Person', ` {from: ${dt(f)}}`);
+  for (const [a, b, f, u] of fam.partners) rel(a, 'Person', 'LIVED_WITH', b, 'Person', ` {from: ${dt(f)}, to: ${dt(u)}}`);
   rel(M.parcel.first, 'Person', 'FIRST_HELD', 'land', 'Parcel', ` {from: ${dt(M.parcel.from)}}`);
   for (const x of shares) {
     rel(x.name, 'Share', 'OF', 'land', 'Parcel');
@@ -172,10 +238,37 @@ function paperWords(name) {
   return `${KIND_WORDS[k]} ${k === 'title' ? esc(M.parcel.title || 'the land') : rest.split('-').map((id) => esc(nameOf(id))).join(' and ')}`;
 }
 
+// What can prove each paper, and where it comes from: from the saved AGD pages in docs/law (read 3 Dec 2026).
+const PROOF = {
+  'death-certificate': 'Proof of death: a certified copy of the Death Certificate, or an Affidavit in Proof of Death made by a person who knew the deceased and attended the funeral. Death, birth and marriage certificates come from the Registrar General\'s Department, Twickenham Park, St. Catherine. A photocopy signed by a Justice of the Peace is not accepted.',
+  'birth-certificate': 'Proof of the parent: a certified copy of the Birth Certificate with the parent\'s name on it. If the father\'s name is not on it: a Declaration of Paternity, an Affiliation Order or a Maintenance Order from the Court. Certificates come from the Registrar General\'s Department.',
+  'marriage-certificate': 'A certified copy of the Marriage Certificate, from the Registrar General\'s Department.',
+  'court-order-spouse': 'A Declaration from the Court that this person is the spouse. It needs five years living together right before the death, both single. Until then, every share of that death can change.',
+  title: 'The Original Duplicate Certificate of Title for registered land. Where no title was issued: purchase receipts and the agreement for sale, a conveyance, a deed of gift or an indenture.',
+};
+function whereToGo(value) {
+  const court = value <= 1500000 ? 'the Resident Magistrate\'s Court of the parish where the deceased last lived (estates of J$1,500,000 or less)'
+    : value > 3000000 ? 'the Supreme Court (estates over J$3,000,000)' : 'the Court (the saved AGD page names no court for a value between J$1,500,000 and J$3,000,000)';
+  return `<h4>Where to go</h4><p class="small">A grant of Letters of Administration comes from ${court}. When a beneficiary is under 18, the
+    Administrator-General's Department (agd.gov.jm) is the one named to run the estate, and anyone else needs an Order of the Court to do it.
+    These words are from the Department's own pages, saved with this page.</p>`;
+}
+
 async function work() {
   const out = $('#mine-out');
+  try { await workInner(out); } catch (e) {
+    out.innerHTML = `<div class="problems"><b>This could not be worked out.</b> ${esc(e.message || e)}. Check the entries above. Nothing was sent anywhere.</div>`;
+    out.dataset.done = String(Date.now());
+  }
+}
+async function workInner(out) {
   const bad = problems();
-  if (bad.length) { out.innerHTML = `<div class="problems"><b>Fix these first:</b><ul>${bad.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>`; return; }
+  markProblems(bad);
+  if (bad.length) {
+    out.innerHTML = `<div class="problems"><b>Fix these first:</b><ul>${bad.map((b) => `<li><b>${esc(problemWhere(b))}:</b> ${esc(b.text)}</li>`).join('')}</ul></div>`;
+    out.dataset.done = String(Date.now());
+    return;
+  }
   const fam = family();
   const shares = run(fam);
   const papers = allPapers(shares);
@@ -191,16 +284,19 @@ async function work() {
   const ruleWords = (s) => [...new Set(s.rules)].sort((a, b) => order.indexOf(a) - order.indexOf(b)).map((r) => plain[r]).filter(Boolean).join(' ');
   const sections = (s) => [...new Set(s.sections)].join(', ');
   const total = rows.reduce((a, r) => a + r.num / r.den, 0);
-  const blocks = (name) => (gaps.find((g) => g.paper === name) || { holders: [] }).holders;
+  const rank = (id) => M.people.findIndex((p) => p.id === id);
+  const blocks = (name) => [...new Set((gaps.find((g) => g.paper === name) || { holders: [] }).holders)].sort((a, b) => rank(a) - rank(b));
   const groups = { held: [], missing: [], unknown: [] };
   for (const p of papers) groups[status(p.name)].push(p);
   const paperRow = (p) => `<li><span>${paperWords(p.name)}</span>
     <select data-paper="${esc(p.name)}" aria-label="status">${['held', 'missing', 'unknown'].map((s) => `<option value="${s}"${status(p.name) === s ? ' selected' : ''}>${{ held: 'we have it', missing: 'missing', unknown: 'not sure' }[s]}</option>`).join('')}</select>
-    ${p.name.startsWith('title') || status(p.name) === 'held' || !blocks(p.name).length ? '' : `<br><span class="small muted">Blocks the shares of ${[...new Set(blocks(p.name))].map((h) => esc(nameOf(h))).join(', ')}</span>`}</li>`;
+    ${status(p.name) === 'held' || !blocks(p.name).length ? '' : `<br><span class="small muted">Blocks the shares of ${blocks(p.name).map((h) => esc(nameOf(h))).join(', ')}</span>`}
+    ${status(p.name) === 'held' ? '' : `<br><span class="small proof">${esc(PROOF[kindOf(p.name)])}</span>`}</li>`;
   out.innerHTML = `
     <h3>Modeled shares of ${esc(M.parcel.title || 'the land')} as of ${nice(M.asOf)}</h3>
-    <p class="small muted">Assumption: the land is the whole estate, worth J$${Number(M.parcel.value).toLocaleString('en-US')}, with no debts or costs.
+    <p class="small muted">Assumption: the land is the whole estate, worth J$${Number(M.parcel.value).toLocaleString('en-US', { minimumFractionDigits: +M.parcel.value % 1 ? 2 : 0 })}, with no debts or costs.
       Worked out by the rules in this page, from what you typed. Information to help you prepare. Not legal advice.</p>
+    ${M.scope && M.scope.more ? '<p class="problems small">You said a person who died left other property, money or debts. The spouse\'s first sum is counted on the whole net estate, so these shares can be wrong for that death.</p>' : ''}
     <table class="shares"><thead><tr><th>Holder</th><th>Share</th><th>Since</th><th>How it came</th></tr></thead><tbody>
     ${rows.map((r) => `<tr><td>${esc(nameOf(r.holder))}${(r.marks || []).map((m) => `<br><span class="chip warn">${esc(m.replace(/ \(JM-[A-Z-]+\)/, ''))}</span>`).join('')}</td>
       <td class="num">${fr([r.num, r.den])}<br><span class="small muted">${pct([r.num, r.den])}</span></td>
@@ -216,6 +312,7 @@ async function work() {
       <h4>Bring these (${groups.held.length})</h4><ul class="list papers">${groups.held.map(paperRow).join('') || '<li class="muted">None yet.</li>'}</ul>
       <h4>Get these first: missing (${groups.missing.length})</h4><ul class="list papers">${groups.missing.map(paperRow).join('') || '<li class="muted">None.</li>'}</ul>
       <h4>Check these: not sure (${groups.unknown.length})</h4><ul class="list papers">${groups.unknown.map(paperRow).join('') || '<li class="muted">None.</li>'}</ul>
+      ${whereToGo(+M.parcel.value)}
     </div>
     <div class="actions"><button class="go" id="mine-print">Print the shares and the list</button></div>`;
   for (const s of document.querySelectorAll('#mine-out [data-paper]')) s.onchange = () => { M.papers[s.dataset.paper] = s.value; save(); work(); };
@@ -225,6 +322,12 @@ async function work() {
 
 export function setupMine(c) {
   ctx = c;
+  // Used by the page tests: fill the form with a family, work it out, and read what the page says.
+  window.heir.example = () => ({ ...blank(), ...JSON.parse(JSON.stringify(EXAMPLE)) });
+  window.heir.mine = async (m) => {
+    M = { ...blank(), ...JSON.parse(JSON.stringify(m)) }; drawForm(); await work();
+    return { text: $('#mine-out').textContent.replace(/\s+/g, ' '), marked: document.querySelectorAll('#mine-form .bad').length };
+  };
   load();
   drawForm();
   save();

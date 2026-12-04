@@ -5,6 +5,7 @@ from:
   __type: date
   value: 2025-06-06
 marks:
+  - came through a share that depends on a Court order declaring the surviving spouse
   - |-
     under 18 today: held on trust until 18; the Administrator-General acts (JM-MINOR)
 name: family-land-018

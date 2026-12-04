@@ -36,8 +36,21 @@ def split_pair(rest):
 
 
 def living_holders(family, base):
+    """Holders today who are known to be alive: a holder nobody knows is alive gets no what-if."""
     return sorted({s['holder'] for s in base if s['until'] is None and s['holder'] in family['people']
-                   and not family['people'][s['holder']].get('died')})
+                   and not family['people'][s['holder']].get('died') and not family['people'][s['holder']].get('died_unknown')})
+
+
+def scenario_papers(family, label, new):
+    """The papers a what-if's shares need. The dead person's death certificate cannot exist yet: it is written
+    as missing and `hypothetical`. Any other paper keeps the record's status (held unless the record lists it missing)."""
+    who = label[:-len(' dies')]
+    out = []
+    for p in timeline.all_papers(family, new):
+        if p['name'] == timeline.paper_name('death-certificate', who):
+            p = {**p, 'held': False, 'hypothetical': True}
+        out.append(p)
+    return out
 
 
 def scenarios(family):
@@ -80,6 +93,8 @@ def build(path, rl_path, seed_path):
         store.write_shares(conn, shares)
         why_not = refused(family)
         for label, new in scenarios(family):
+            papers = scenario_papers(family, label, new)
+            store.write_papers(conn, papers, about_rows(papers))
             store.write_shares(conn, new, scenario=label)
         store.write_scenarios(conn, [{'name': label, 'person': label[:-len(' dies')], 'refused': why_not.get(label)}
                                      for label, _ in scenarios(family)])

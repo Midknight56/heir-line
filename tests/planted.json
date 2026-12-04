@@ -9,16 +9,85 @@
   "2025-06-06 Rohan dies. Wife Keisha, children Ava and Liam. Estate 9/800 of J$6,000,000 = J$67,500; 1/10 = J$6,750 < J$10,000, so the first sum is 10,000/67,500 = 4/27. Keisha: 4/27 + 1/2 of 23/27 = 31/54 of 9/800 = 31/4800. Ava and Liam: 23/108 of 9/800 = 23/9600 each."
  ],
  "held_on": {
-  "2014-06-01": {"josiah-ellery": "1"},
-  "2016-01-01": {"iris-pennant": "11/20", "winston-ellery": "3/40", "lloyd-ellery": "3/40", "clive-ellery": "3/40", "pearl-shaw": "3/40", "andre-ellery": "3/40", "marcia-francis": "3/80", "desmond-grant": "3/80"},
-  "2023-01-01": {"iris-pennant": "11/20", "winston-ellery": "3/40", "clive-ellery": "3/40", "pearl-shaw": "3/40", "andre-ellery": "3/40", "marcia-francis": "3/80", "desmond-grant": "3/80", "sonia-reid": "33/800", "tanya-ellery": "9/800", "rohan-ellery": "9/800", "jaden-ellery": "9/800"},
-  "2024-01-01": {"andre-ellery": "7/20", "simone-pennant": "11/40", "winston-ellery": "3/40", "clive-ellery": "3/40", "pearl-shaw": "3/40", "marcia-francis": "3/80", "desmond-grant": "3/80", "sonia-reid": "33/800", "tanya-ellery": "9/800", "rohan-ellery": "9/800", "jaden-ellery": "9/800"}
+  "2014-06-01": {
+   "josiah-ellery": "1"
+  },
+  "2016-01-01": {
+   "iris-pennant": "11/20",
+   "winston-ellery": "3/40",
+   "lloyd-ellery": "3/40",
+   "clive-ellery": "3/40",
+   "pearl-shaw": "3/40",
+   "andre-ellery": "3/40",
+   "marcia-francis": "3/80",
+   "desmond-grant": "3/80"
+  },
+  "2023-01-01": {
+   "iris-pennant": "11/20",
+   "winston-ellery": "3/40",
+   "clive-ellery": "3/40",
+   "pearl-shaw": "3/40",
+   "andre-ellery": "3/40",
+   "marcia-francis": "3/80",
+   "desmond-grant": "3/80",
+   "sonia-reid": "33/800",
+   "tanya-ellery": "9/800",
+   "rohan-ellery": "9/800",
+   "jaden-ellery": "9/800"
+  },
+  "2024-01-01": {
+   "andre-ellery": "7/20",
+   "simone-pennant": "11/40",
+   "winston-ellery": "3/40",
+   "clive-ellery": "3/40",
+   "pearl-shaw": "3/40",
+   "marcia-francis": "3/80",
+   "desmond-grant": "3/80",
+   "sonia-reid": "33/800",
+   "tanya-ellery": "9/800",
+   "rohan-ellery": "9/800",
+   "jaden-ellery": "9/800"
+  }
  },
- "today": {"andre-ellery": "7/20", "simone-pennant": "11/40", "winston-ellery": "3/40", "clive-ellery": "3/40", "pearl-shaw": "3/40", "marcia-francis": "3/40", "sonia-reid": "33/800", "tanya-ellery": "9/800", "jaden-ellery": "9/800", "keisha-ellery": "31/4800", "ava-ellery": "23/9600", "liam-ellery": "23/9600"},
- "pen_lot_today": {"hyacinth-ellery": {"fraction": "1", "mark": "the law in force then was not read"}},
+ "today": {
+  "andre-ellery": "7/20",
+  "simone-pennant": "11/40",
+  "winston-ellery": "3/40",
+  "clive-ellery": "3/40",
+  "pearl-shaw": "3/40",
+  "marcia-francis": "3/40",
+  "sonia-reid": "33/800",
+  "tanya-ellery": "9/800",
+  "jaden-ellery": "9/800",
+  "keisha-ellery": "31/4800",
+  "ava-ellery": "23/9600",
+  "liam-ellery": "23/9600"
+ },
+ "pen_lot_today": {
+  "hyacinth-ellery": {
+   "fraction": "1",
+   "mark": "the law in force then was not read"
+  }
+ },
  "missing_papers": {
-  "court-order-spouse-sonia-reid": ["sonia-reid"],
-  "death-certificate-kemar-ellery": ["jaden-ellery"],
-  "death-certificate-lloyd-ellery": ["ava-ellery", "jaden-ellery", "keisha-ellery", "liam-ellery", "sonia-reid", "tanya-ellery"]
+  "court-order-spouse-sonia-reid": [
+   "ava-ellery",
+   "jaden-ellery",
+   "keisha-ellery",
+   "liam-ellery",
+   "sonia-reid",
+   "tanya-ellery"
+  ],
+  "death-certificate-kemar-ellery": [
+   "jaden-ellery"
+  ],
+  "death-certificate-lloyd-ellery": [
+   "ava-ellery",
+   "jaden-ellery",
+   "keisha-ellery",
+   "liam-ellery",
+   "sonia-reid",
+   "tanya-ellery"
+  ]
  }
 }

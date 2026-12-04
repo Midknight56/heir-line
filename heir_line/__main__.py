@@ -98,7 +98,7 @@ def main(argv=None):
         elif a.command == 'papers':
             rows = ask.papers(conn)
             for r in rows:
-                print(f"MISSING {r['paper']}: blocks {len(r['blocked_shares'])} shares held today by "
+                print(f"MISSING {r['paper']}: blocks {len(r['blocked_shares'])} {'share' if len(r['blocked_shares']) == 1 else 'shares'} held today by "
                       + ', '.join(name_of(conn, h) for h in sorted(set(r['holders']))))
             print(f'{len(rows)} missing papers')
         elif a.command == 'sign':

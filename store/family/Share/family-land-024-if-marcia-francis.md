@@ -14,6 +14,9 @@ CAME_FROM:
   - "[[Share/family-land-017]]"
 HELD_BY:
   - "[[Person/zara-francis]]"
+NEEDS:
+  - "[[Paper/birth-certificate-zara-francis]]"
+  - "[[Paper/death-certificate-marcia-francis]]"
 OF:
   - "[[Parcel/family-land]]"
 ON_DEATH_OF:

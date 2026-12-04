@@ -14,6 +14,9 @@ CAME_FROM:
   - "[[Share/family-land-009]]"
 HELD_BY:
   - "[[Person/kerry-shaw]]"
+NEEDS:
+  - "[[Paper/birth-certificate-kerry-shaw]]"
+  - "[[Paper/death-certificate-pearl-shaw]]"
 OF:
   - "[[Parcel/family-land]]"
 ON_DEATH_OF:

@@ -19,6 +19,10 @@ def test_law_case(c):
         assert any(m in x for x in got.marks), (m, got.marks)
     for heir in c['expect']:
         assert got.rules[heir], heir
+        # A relative group's own rule (Item 4(1)(a) to (e)) is the one quoted to its heirs, never another group's words.
+        for r in c['rules']:
+            if r.startswith('JM-OTHERS'):
+                assert r in got.rules[heir], (heir, r, got.rules[heir])
 
 
 def _flat(s):

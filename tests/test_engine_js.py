@@ -17,8 +17,17 @@ def two_parcels():
             'first_held': [['x', 'A', '1990-01-01'], ['x', 'B', '1990-01-01']], 'missing': []}
 
 
+def partner_line():
+    # A partner who needs a Court order, a child's branch that depends on it, and that child's own heir later.
+    p = lambda born, died=None: {'given': 'X', 'family': 'Y', 'born': born, 'died': died, 'will': False, 'died_unknown': False}
+    return {'as_of': '2026-12-01', 'people': {'x': p('1950-01-01', '2020-06-01'), 'q': p('1955-01-01'), 'r': p('1956-01-01'),
+            'a': p('1975-01-01', '2022-06-01'), 'c': p('2000-01-01')}, 'children': [['a', 'x'], ['c', 'a']], 'marriages': [],
+            'partners': [['x', 'q', '2010-01-01', None], ['x', 'r', '2001-01-01', '2009-01-01']], 'parcels': {'L': {'value': 1000000}},
+            'first_held': [['x', 'L', '1990-01-01']], 'missing': []}
+
+
 def families():
-    out = [demo.FAMILY, two_parcels()]
+    out = [demo.FAMILY, two_parcels(), partner_line()]
     base = timeline.run(demo.FAMILY)
     for h in build.living_holders(demo.FAMILY, base):
         f = {**demo.FAMILY, 'people': {**demo.FAMILY['people']}}
@@ -43,7 +52,7 @@ def test_js_engine_matches_python():
         got = json.loads(out.stdout)
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    assert len(got['cases']) == len(CASES) == 28
+    assert len(got['cases']) == len(CASES) == 30
     for c, g in zip(CASES, got['cases']):
         py = engine.split_estate(c['family'], c['dead'], c['date'], c['value'])
         assert g['parts'] == {k: str(v) for k, v in py.parts.items()}, c['name']

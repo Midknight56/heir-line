@@ -66,21 +66,21 @@ case('no issue takes whose parent is living', ['JM-ISSUE'],
 case('adopted child counts', ['JM-ISSUE', 'JM-ISSUE-DEF'], 's.2: "issue" includes an adopted child',
      fam({'x': P(), 'a': P('1975-01-01'), 'b': P('1977-01-01')}, [('a', 'x'), ('b', 'x', 'adopted')]), {'a': '1/2', 'b': '1/2'})
 sib = lambda extra=None: {'x': P(), 'm': P('1920-01-01', '2000-01-01'), 'f': P('1920-01-01', '2001-01-01'), 'f2': P('1930-01-01'), **(extra or {})}
-case('a whole blood brother comes before a half blood sister', ['JM-OTHERS'],
+case('a whole blood brother comes before a half blood sister', ['JM-OTHERS-A'],
      'Item 4(1)(a) before (b): the whole blood class takes all',
      fam(sib({'w': P('1952-01-01'), 'h': P('1960-01-01')}), [('x', 'm'), ('x', 'f'), ('w', 'm'), ('w', 'f'), ('h', 'f'), ('h', 'f2')]),
      {'w': '1'})
-case('only a half blood sister', ['JM-OTHERS'], 'Item 4(1)(b)',
+case('only a half blood sister', ['JM-OTHERS-B'], 'Item 4(1)(b)',
      fam(sib({'h': P('1960-01-01')}), [('x', 'm'), ('x', 'f'), ('h', 'f'), ('h', 'f2')]), {'h': '1'})
-case('a brother died first and left two children', ['JM-OTHERS'],
+case('a brother died first and left two children', ['JM-OTHERS-A'],
      's.5(3) repeats the issue trusts for brothers and sisters: 1/2 to the living sister, 1/4 to each child of the dead brother',
      fam(sib({'w': P('1952-01-01'), 'v': P('1954-01-01', '2010-01-01'), 'v1': P('1980-01-01'), 'v2': P('1982-01-01')}),
          [('x', 'm'), ('x', 'f'), ('w', 'm'), ('w', 'f'), ('v', 'm'), ('v', 'f'), ('v1', 'v'), ('v2', 'v')]),
      {'w': '1/2', 'v1': '1/4', 'v2': '1/4'})
-case('grandparents', ['JM-OTHERS'], 'Item 4(1)(c): "on the grandparents ... in equal shares"',
+case('grandparents', ['JM-OTHERS-C'], 'Item 4(1)(c): "on the grandparents ... in equal shares"',
      fam({'x': P('1990-01-01'), 'm': P('1960-01-01', '2015-01-01'), 'g1': P('1930-01-01'), 'g2': P('1932-01-01')},
          [('x', 'm'), ('m', 'g1'), ('m', 'g2')]), {'g1': '1/2', 'g2': '1/2'})
-case('an aunt of the whole blood', ['JM-OTHERS'], 'Item 4(1)(d)',
+case('an aunt of the whole blood', ['JM-OTHERS-D'], 'Item 4(1)(d)',
      fam({'x': P('1990-01-01'), 'm': P('1960-01-01', '2015-01-01'), 'g1': P('1930-01-01', '2010-01-01'), 'g2': P('1932-01-01', '2011-01-01'), 'u': P('1962-01-01')},
          [('x', 'm'), ('m', 'g1'), ('m', 'g2'), ('u', 'g1'), ('u', 'g2')]), {'u': '1'})
 case('nobody left: the Crown', ['JM-CROWN'], 'Item 5(a)', fam({'x': P()}), {'the-crown': '1'})
@@ -90,9 +90,16 @@ case('a small estate: the J$10,000 floor', ['JM-SPOUSE-SUM', 'JM-SPOUSE-RESIDUE'
 case('a partner of 6 years is a spouse', ['JM-SPOUSE-DEF', 'JM-SPOUSE-SUM', 'JM-SPOUSE-RESIDUE', 'JM-ISSUE'],
      's.2(1): lived together "not less than five years immediately preceding" the death, both single',
      fam({'x': P(), 'p': P(), 'a': P('1975-01-01')}, [('a', 'x')], partners=[('x', 'p', '2014-01-01')]), {'p': '7/10', 'a': '3/10'},
-     marks=['p: needs a Court order declaring the surviving spouse'])
+     marks=['p: needs a Court order declaring the surviving spouse', 'a: depends on a Court order declaring the surviving spouse'])
 case('a partner of 4 years is not a spouse', ['JM-SPOUSE-DEF', 'JM-ISSUE'], 's.2(1): less than five years',
      fam({'x': P(), 'p': P(), 'a': P('1975-01-01')}, [('a', 'x')], partners=[('x', 'p', '2016-06-02')]), {'a': '1'})
+case('a partner who stopped living with the dead person before the death is not a spouse', ['JM-SPOUSE-DEF', 'JM-ISSUE'],
+     's.2(1): the five years must be "immediately preceding the date of his death"; they lived together 2010 to 2019',
+     fam({'x': P(), 'p': P(), 'a': P('1975-01-01')}, [('a', 'x')], partners=[('x', 'p', '2010-01-01', '2019-01-01')]), {'a': '1'})
+case('an uncle of the half blood', ['JM-OTHERS-E'], 'Item 4(1)(e): no whole blood uncle or aunt; the half brother of the dead mother takes',
+     fam({'x': P('1990-01-01'), 'm': P('1960-01-01', '2015-01-01'), 'g1': P('1930-01-01', '2010-01-01'), 'g2': P('1932-01-01', '2011-01-01'),
+          'g3': P('1935-01-01', '2012-01-01'), 'u': P('1965-01-01')},
+         [('x', 'm'), ('m', 'g1'), ('m', 'g2'), ('u', 'g1'), ('u', 'g3')]), {'u': '1'})
 case('a partner who is still married to someone else is not a spouse', ['JM-SPOUSE-DEF', 'JM-ISSUE'], 's.2(1): "a single man" / "a single woman"',
      fam({'x': P(), 'p': P(), 'q': P(), 'a': P('1975-01-01')}, [('a', 'x')], [('p', 'q', '1990-01-01', None)], [('x', 'p', '2010-01-01')]), {'a': '1'})
 case('a divorced spouse is not a spouse', ['JM-ISSUE'], 'the marriage ended before the death',

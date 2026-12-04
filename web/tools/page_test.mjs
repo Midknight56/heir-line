@@ -20,7 +20,7 @@ try {
   const head = await page.textContent('#headline');
   ok('headline shows the store counts', head === `1 holder in 2014. ${today} holders of modeled shares as of 1 December 2026.`, head);
   const status = await page.textContent('#status-line');
-  ok('headline names what is not settled', status.includes('1 waits on a will') && status.includes('1 depends on a Court order') && status.includes('1 waits on news'), status);
+  ok('headline names what is not settled', status.includes('1 waits on a will') && status.includes('6 depend on a Court order') && status.includes('1 waits on news'), status);
   ok('the value assumption sits beside the result', (await page.textContent('#value-line')).includes('the land is the whole estate'));
   ok('the bar marks an unresolved share', !!(await page.$('.seg.unresolved[data-holder="winston-ellery"]')));
   ok('the bar marks a conditional share', !!(await page.$('.seg.conditional[data-holder="sonia-reid"]')));
@@ -48,6 +48,21 @@ try {
   ok('why uses the year: Josiah in 2014 shows his first holding', jw.includes('at the end of 2014') && jw.includes('first owner') && !jw.includes('no share'), jw.slice(0, 160));
   await page.click('.seg[data-holder="josiah-ellery"]');
   await page.click('.tabs button[data-tab="whatif"]');
+  ok('what if: only holders known to be alive are offered', !(await page.$('#who option[value="clive-ellery"]')) && !!(await page.$('#who option[value="pearl-shaw"]')));
+  await page.$eval('#year', (el) => { el.value = el.max; el.dispatchEvent(new Event('input')); });
+  await page.waitForFunction(() => document.querySelector('#headline').textContent.startsWith('1 holder'));
+  await page.click('.whochip[data-holder="sonia-reid"]');
+  await page.waitForSelector('#tab-why .steps li');
+  await page.click('.tabs button[data-tab="whatif"]');
+  await page.selectOption('#who', 'pearl-shaw');
+  await page.waitForFunction(() => document.querySelector('#tab-why h3').textContent.includes('if Pearl Shaw dies today'), null, { timeout: 5000 }).catch(() => {});
+  ok('why follows a what if chosen after it', (await page.textContent('#tab-why h3')).includes('if Pearl Shaw dies today'), await page.textContent('#tab-why h3'));
+  await page.click('.tabs button[data-tab="papers"]');
+  const wp = await page.textContent('#tab-papers');
+  ok('papers follow the what if: her new shares need proof of her death', wp.includes('death certificate of Pearl Shaw') && wp.includes('Dane Shaw'), wp.slice(0, 200));
+  await page.click('.whochip[data-holder="sonia-reid"]');
+  await page.click('.tabs button[data-tab="whatif"]');
+  await page.selectOption('#who', '');
   await page.selectOption('#who', 'pearl-shaw');
   await page.waitForFunction(() => document.querySelector('#headline').textContent.startsWith('If Pearl'));
   ok('what if: Pearl Shaw', (await page.textContent('#headline')).includes(`${today} holders become 14`), await page.textContent('#headline'));
@@ -69,6 +84,7 @@ try {
   // the form for your own family land (kept in this browser)
   await page.click('#mine-go');
   ok('form bad path: an empty form says what to fix', (await page.textContent('#mine-out')).includes('Fix these first') && (await page.textContent('#mine-out')).includes('Pick the first owner'));
+  await page.evaluate(() => { document.querySelector('#mine-out').dataset.done = ''; });
   await page.click('#mine-example');
   await page.waitForFunction(() => document.querySelector('#mine-out').dataset.done);
   const mo = await page.textContent('#mine-out');
@@ -89,6 +105,32 @@ try {
   const shown = await page.evaluate(() => ['#mine-form', '.tree-card', '#mine-papers', '#mine-out .shares'].map((s) => getComputedStyle(document.querySelector(s)).display));
   ok('form: the print view holds only the shares and the papers', shown[0] === 'none' && shown[1] === 'none' && shown[2] !== 'none' && shown[3] !== 'none', shown.join(','));
   await page.emulateMedia({ media: 'screen' });
+  // the form's checks: each bad entry is named, and nothing is worked out until it is fixed
+  const EX = await page.evaluate(() => window.heir.example());
+  const tryMine = (m) => page.evaluate((x) => window.heir.mine(x), m);
+  const bad = async (name, m, words) => {
+    const r = await tryMine(m);
+    ok(`form check: ${name}`, r.text.includes('Fix these first') && words.every((w) => r.text.includes(w)) && r.marked > 0 && !r.text.includes('Modeled shares'), r.text.slice(0, 200));
+  };
+  await bad('title after the report date', { ...EX, parcel: { ...EX.parcel, from: '2030-01-01' }, asOf: '2026-12-04' }, ['The land', 'after the day']);
+  await bad('title after the first owner died', { ...EX, parcel: { ...EX.parcel, from: '2022-01-01' }, asOf: '2026-12-04' }, ['The land', 'Grace Bailey died']);
+  await bad('the same parent link twice', { ...EX, links: [...EX.links, { child: 'p3', parent: 'p1', kind: 'birth' }] }, ['Children, row 4', 'twice']);
+  await bad('a circle of parent links', { ...EX, links: [...EX.links, { child: 'p1', parent: 'p5', kind: 'birth' }] }, ['Children, row 4', 'own ancestor']);
+  await bad('a death before a birth', { ...EX, people: EX.people.map((p) => (p.id === 'p3' ? { ...p, died: '1960-01-01' } : p)) }, ['People, row 3', 'Ruth Bailey']);
+  await bad('two marriages at once', { ...EX, marriages: [...EX.marriages, { a: 'p2', b: 'p3', from: '1990-01-01', to: '' }] }, ['Marriages, row 2', 'Paul Bailey']);
+  await bad('a couple that ends before it starts', { ...EX, marriages: [], partners: [{ a: 'p1', b: 'p2', from: '2010-01-01', to: '2005-01-01' }] }, ['Lived together, row 1']);
+  await bad('a case the rules here do not cover', { ...EX, scope: { gifts: true } }, ['Before you start', 'Gifts made in life']);
+  const ended = await tryMine({ ...EX, marriages: [], partners: [{ a: 'p1', b: 'p2', from: '2000-01-01', to: '2015-01-01' }] });
+  ok('form: a couple that split before the death gets no spouse share', ended.text.includes('Modeled shares') && !ended.text.includes('Paul Bailey1') && ended.text.includes('Ruth Bailey') && ended.text.includes('1/2'), ended.text.slice(0, 200));
+  const still = await tryMine({ ...EX, marriages: [], partners: [{ a: 'p1', b: 'p2', from: '2000-01-01', to: '' }] });
+  ok('form: a couple still together at the death needs a Court order, and so does every other share', still.text.includes('Paul Bailey') && (still.text.match(/Court order/g) || []).length >= 3, still.text.slice(0, 200));
+  const early = await tryMine({ ...EX, asOf: '2020-06-01' });
+  ok('form: shares on a date before the death show the first owner only', early.text.includes('as of 1 June 2020') && early.text.includes('Grace Bailey') && !early.text.includes('Paul Bailey11/20'), early.text.slice(0, 200));
+  const cents = await tryMine({ ...EX, parcel: { ...EX.parcel, value: '2000000.50' } });
+  ok('form: a value with cents is worked out', cents.text.includes('Modeled shares') && cents.text.includes('11/20'), cents.text.slice(0, 200));
+  const pr = await tryMine({ ...EX, papers: { ...EX.papers, 'death-certificate-p1': 'missing' } });
+  ok('form: a missing death certificate shows the other proof and where to get it', pr.text.includes('Affidavit in Proof of Death') && pr.text.includes('Registrar General'), pr.text.slice(0, 300));
+  ok('form: the title says which shares it blocks', (await tryMine({ ...EX, papers: { ...EX.papers, 'title-land': 'missing' } })).text.includes('Blocks the shares of Paul Bailey'));
   ok('no script errors', errors.length === 0, errors.join(' | '));
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await phone.goto(`http://127.0.0.1:${port}/index.html`);

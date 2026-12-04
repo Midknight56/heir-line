@@ -79,9 +79,9 @@ function holdersOf(rows) {
   const by = {};
   for (const r of rows) {
     if (r.parcel && r.parcel !== PARCEL) continue;
-    const h = by[r.holder] || (by[r.holder] = { holder: r.holder, f: [0, 1], shares: [], marks: [] });
+    const h = by[r.holder] || (by[r.holder] = { holder: r.holder, f: [0, 1], shares: [], parts: {}, marks: [] });
     h.f = add(h.f, [r.num, r.den]);
-    if (r.share) h.shares.push(r.share);
+    if (r.share) { h.shares.push(r.share); h.parts[r.share] = [r.num, r.den]; }
     for (const m of r.marks || []) if (!h.marks.includes(m)) h.marks.push(m);
   }
   return Object.values(by).sort((a, b) => b.f[0] / b.f[1] - a.f[0] / a.f[1] || a.holder.localeCompare(b.holder));
@@ -105,18 +105,25 @@ const kindOf = (h) => { const k = flags(h).map((f) => f.kind); return k.includes
 const SIGN = { conditional: '!', unresolved: '?' };
 
 // ---------- the land bar ----------
+// The part of a holder's land that a missing paper blocks: only the blocked shares, not the whole holding.
+function blockedPart(h) {
+  const ids = new Set(S.papers.flatMap((p) => p.blocked_shares));
+  return h.shares.filter((s) => ids.has(s)).reduce((a, s) => add(a, h.parts[s]), [0, 1]);
+}
 function drawBar(list, opts = {}) {
   S.view = list;
-  const blocked = new Set(S.papers.flatMap((p) => p.holders));
   const px = $('#bar').clientWidth || 800;
   $('#bar').innerHTML = list.map((h) => {
     const w = h.f[0] / h.f[1];
     const k = kindOf(h);
+    const b = blockedPart(h), bw = Math.min(100, (100 * (b[0] / b[1])) / w);
     const label = w * px > 58 ? `<span>${esc(firstName(h.holder))}${k ? ` ${SIGN[k]}` : ''}<small>${fr(h.f)}</small></span>` : '';
     const cls = ['seg', k, S.selected && S.selected !== h.holder ? 'dim' : '', S.selected === h.holder ? 'on' : '',
-      opts.blocked && blocked.has(h.holder) ? 'blocked' : '', (opts.fresh || []).includes(h.holder) ? 'new' : ''].join(' ');
+      (opts.fresh || []).includes(h.holder) ? 'new' : ''].join(' ');
+    const stripe = opts.blocked && b[0] ? `<i class="blk" data-part="${fr(b)}" style="width:${bw.toFixed(2)}%"></i>` : '';
+    const blockText = b[0] ? `. A missing paper blocks ${b[0] === h.f[0] && b[1] === h.f[1] ? 'all of it' : fr(b) + ' of the land'}` : '';
     return `<button class="${cls}" role="listitem" data-holder="${esc(h.holder)}" style="flex-grow:${w};background-color:${S.colors[h.holder] || 'var(--muted)'}"
-      title="${esc(fullName(h.holder))}: ${fr(h.f)} (${pct(h.f)})${flags(h).map((f) => '. ' + f.text).join('')}" aria-label="${esc(fullName(h.holder))} holds ${fr(h.f)}${flags(h).map((f) => '. ' + f.text).join('')}">${label}</button>`;
+      title="${esc(fullName(h.holder))}: ${fr(h.f)} (${pct(h.f)})${flags(h).map((f) => '. ' + f.text).join('')}${blockText}" aria-label="${esc(fullName(h.holder))} holds ${fr(h.f)}${flags(h).map((f) => '. ' + f.text).join('')}${blockText}">${stripe}${label}</button>`;
   }).join('');
   $('#who-key').innerHTML = list.map((h) => `<button class="whochip${S.selected === h.holder ? ' on' : ''}" data-holder="${esc(h.holder)}">
     <i style="background:${S.colors[h.holder] || 'var(--muted)'}"></i>${esc(fullName(h.holder))}${kindOf(h) ? ` <u class="${kindOf(h)}">${SIGN[kindOf(h)]}</u>` : ''} <b>${fr(h.f)}</b></button>`).join('');
@@ -218,13 +225,17 @@ const PLAIN = {
   'JM-ISSUE': 'Children share equally. A child who died first is replaced by their own children.',
   'JM-S4-5': 'A child who died first, but left children, still counts when the share of the spouse is worked out.',
   'JM-PARENTS': 'With no spouse and no children, the parents take, in equal shares.',
-  'JM-OTHERS': 'With no spouse, children or parents: brothers and sisters of the whole blood come first.',
+  'JM-OTHERS-A': 'With no spouse, children or parents: brothers and sisters who share both parents take first.',
+  'JM-OTHERS-B': 'With no brother or sister who shares both parents: those who share one parent take.',
+  'JM-OTHERS-C': 'With no brother or sister in the line: the grandparents take, in equal shares.',
+  'JM-OTHERS-D': 'With no grandparent: uncles and aunts who share both parents with a parent of the dead person take.',
+  'JM-OTHERS-E': 'With none of those: uncles and aunts who share one parent with a parent of the dead person take.',
   'JM-CROWN': 'With no relative at all, the land goes to the Crown.',
   'JM-SPOUSE-DEF': 'A partner of five years or more, both single, counts as a spouse, once a Court says so.',
   'JM-ISSUE-DEF': 'An adopted child counts as a child.',
   'JM-MINOR': 'A share of someone under 18 is held for them until they are 18.',
 };
-const ORDER = ['JM-SPOUSE-SUM', 'JM-SPOUSE-RESIDUE', 'JM-SPOUSE-DEF', 'JM-ISSUE', 'JM-ISSUE-DEF', 'JM-PARENTS', 'JM-OTHERS', 'JM-CROWN', 'JM-S4-5'];
+const ORDER = ['JM-SPOUSE-SUM', 'JM-SPOUSE-RESIDUE', 'JM-SPOUSE-DEF', 'JM-ISSUE', 'JM-ISSUE-DEF', 'JM-PARENTS', 'JM-OTHERS-A', 'JM-OTHERS-B', 'JM-OTHERS-C', 'JM-OTHERS-D', 'JM-OTHERS-E', 'JM-CROWN', 'JM-S4-5'];
 async function showWhy(person) {
   // The Why panel reads the shares on the bar now: today, a past year, or a what-if. Never a fixed list.
   const box = $('#tab-why');
@@ -266,13 +277,18 @@ function scrollTreeTo(person) {
   if (p && box.scrollWidth > box.clientWidth) box.scrollTo({ left: Math.max(0, p.x - box.clientWidth / 2), behavior: 'smooth' });
 }
 
+// The Papers tab answers for the shares on the bar: today, a past year, or a what-if (query 17).
+async function refreshPapers() {
+  S.papers = await ask('17-papers-for-view', { shares: S.view.flatMap((h) => h.shares) });
+  showPapers();
+}
 function showPapers() {
-  const total = S.paperCount;
-  const items = S.papers.map((p) => `<li><div class="miss">Missing: ${esc(paperLabel(p.paper))}</div>
-    <div>Blocks ${p.blocked_shares.length} of today's shares: ${[...new Set(p.holders)].map((h) => `<span class="chip">${esc(fullName(h))}</span>`).join('')}</div></li>`);
-  $('#tab-papers').innerHTML = `<h3>${S.papers.length} papers missing</h3>
-    <p class="small muted">A missing paper blocks every share that came through it. Striped shares on the bar are blocked. The other ${total - S.papers.length} papers the chains need are held.</p>
-    <ul class="list">${items.join('')}</ul>`;
+  const real = S.papers.filter((p) => !p.hypothetical), would = S.papers.filter((p) => p.hypothetical);
+  const item = (p, word) => `<li><div class="miss">${word}: ${esc(paperLabel(p.paper))}</div>
+    <div>Blocks ${p.blocked_shares.length} of the shares on the bar: ${[...new Set(p.holders)].map((h) => `<span class="chip">${esc(fullName(h))}</span>`).join('')}</div></li>`;
+  $('#tab-papers').innerHTML = `<h3>${real.length} ${real.length === 1 ? 'paper' : 'papers'} missing ${esc(S.when.text)}</h3>
+    <p class="small muted">A missing paper blocks every share that came through it. The striped part of the bar is the part it blocks.</p>
+    <ul class="list">${real.map((p) => item(p, 'Missing')).join('')}${would.map((p) => item(p, 'Would be needed (this death has not happened)')).join('')}</ul>`;
 }
 function paperLabel(name) {
   const kinds = { 'death-certificate': 'death certificate of', 'birth-certificate': 'birth certificate of', 'marriage-certificate': 'marriage certificate of',
@@ -293,17 +309,17 @@ function showHolders() {
     return `<li><div class="row"><span class="dot" style="background:${S.colors[h.holder]}"></span><span>${esc(fullName(h.holder))}
       ${flags(h).map((f) => `<br><span class="small ${f.kind === 'trust' || f.kind === 'other' ? 'muted' : 'flag ' + f.kind}">${f.kind in SIGN ? SIGN[f.kind] + ' ' : ''}${esc(f.text)}</span>`).join('')}</span>
       <span class="num">${fr(h.f)}<br><span class="small muted">${pct(h.f)}</span></span></div>
-      <div class="run"><i style="width:${Math.min(100, (100 * run[0]) / run[1])}%"></i><b></b></div></li>`;
+      <div class="run"><i style="width:${Math.min(100, (100 * h.f[0]) / h.f[1])}%"></i><b></b></div></li>`;
   });
   const gf = S.today.filter((h) => group.includes(h.holder)).reduce((a, h) => add(a, h.f), [0, 1]);
   $('#tab-holders').innerHTML = `<h3>${S.today.length} holders of modeled shares as of ${nice(S.asOf)}, biggest first</h3>
     <p class="big">The smallest group holding more than half: <b>${group.map(firstName).join(' and ')}</b>, together ${fr(gf)}.</p>
-    <p class="small muted">The black tick is half the land. This page does not say who must sign a sale: the Act read here does not cover that.</p>
+    <p class="small muted">Each bar is that holder's part of the whole land. The black tick is half the land. This page does not say who must sign a sale: the Act read here does not cover that.</p>
     <ul class="list">${rows.join('')}</ul>`;
 }
 
 function showWhatIf() {
-  const living = S.today.filter((h) => S.people[h.holder] && !S.people[h.holder].died);
+  const living = S.today.filter((h) => S.scenarios[h.holder]);   // one what-if per holder known to be alive (build.py)
   $('#tab-whatif').innerHTML = `<h3>What if a holder dies today with no will?</h3>
     <label class="small muted" for="who">Pick a holder</label>
     <select id="who"><option value="">Nobody: show today</option>${living.map((h) => `<option value="${esc(h.holder)}">${esc(fullName(h.holder))}</option>`).join('')}</select>
@@ -322,6 +338,8 @@ async function runWhatIf(person) {
     $('#status-line').textContent = '';
     $('#whatif-out').innerHTML = `<p class="big">Not worked out.</p>
       <p>${esc(refusalText(refused))}</p><p class="small muted">No share is shown rather than a wrong one. The bar shows the shares as of ${nice(S.asOf)}.</p>`;
+    await refreshPapers();
+    if (S.selected) await showWhy(S.selected);
     return;
   }
   const rows = await ask('06-what-if', { scenario: `${person} dies` });
@@ -339,6 +357,8 @@ async function runWhatIf(person) {
       <span>${esc(fullName(r.holder))}${fresh.includes(r.holder) ? ' <span class="chip">new</span>' : ''}${(r.marks || []).map((m) => `<br><span class="small muted">${esc(m.replace(/ \(JM-[A-Z-]+\)/, ''))}</span>`).join('')}</span>
       <span class="num">+${fr([r.num, r.den])}</span></div></li>`).join('')}</ul>
     <p class="small muted">Worked out by the same law engine when the record was built. Nothing is saved. Tap a new holder on the bar to see the rule behind their share.</p>`;
+  await refreshPapers();
+  if (S.selected) await showWhy(S.selected);
 }
 function refusalText(r) {
   if (/N3/.test(r)) return 'This person is under 18 and unmarried. A child who dies under 18 and unmarried is a case this tool does not handle (N3 in the rules file).';
@@ -360,15 +380,18 @@ async function showYear() {
   const list = holdersOf(rows);
   S.when = { text: `at the end of ${y}`, verb: 'held' };
   drawBar(list);
+  await refreshPapers();
   $('#headline').innerHTML = `At the end of ${y}: <em>${list.length} ${list.length === 1 ? 'holder' : 'holders'} of modeled shares.</em> As of ${nice(S.asOf)}: ${S.today.length}.`;
   $('#status-line').textContent = '';
   if (S.selected) await showWhy(S.selected);
 }
-function todayView() {
+async function todayView() {
   S.when = { text: `as of ${nice(S.asOf)}`, verb: 'holds' };
   drawBar(S.today, { blocked: true });
   headline();
-  if (S.selected) showWhy(S.selected);
+  await refreshPapers();
+  drawBar(S.today, { blocked: true });
+  if (S.selected) await showWhy(S.selected);
 }
 function headline() {
   $('#headline').innerHTML = `${S.firstCount} holder${S.firstCount === 1 ? '' : 's'} in ${S.firstYear}. <em>${S.today.length} holders of modeled shares as of ${nice(S.asOf)}.</em>`;
@@ -379,7 +402,7 @@ function statusLine(list) {
   const will = n('Not settled: a will'), news = n('Not settled: nobody'), court = n('Depends on a Court'), trust = n('Under 18');
   const parts = [];
   if (will) parts.push(`${will} waits on a will`);
-  if (court) parts.push(`${court} depends on a Court order`);
+  if (court) parts.push(`${court} ${court === 1 ? 'depends' : 'depend'} on a Court order`);
   if (news) parts.push(`${news} waits on news: nobody knows if the holder is alive`);
   const tail = trust ? ` ${trust} ${trust === 1 ? 'is' : 'are'} under 18: held on trust until 18.` : '';
   $('#status-line').textContent = parts.length ? `Not all of these are settled: ${parts.join(', ')}.${tail}` : tail.trim();
@@ -389,7 +412,7 @@ function statusLine(list) {
 function tab(name) {
   for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', String(b.dataset.tab === name));
   for (const t of document.querySelectorAll('.tab')) t.hidden = t.id !== `tab-${name}`;
-  drawBar(S.view, { blocked: name === 'papers' || !S.scenario });
+  drawBar(S.view, { blocked: true });
 }
 async function select(person) {
   S.selected = S.selected === person ? null : person;
@@ -416,10 +439,8 @@ async function main() {
   for (const x of await ask('15-scenarios')) S.scenarios[x.person] = x;
   S.todayRows = await ask('01-holders-today');
   S.today = holdersOf(S.todayRows);
-  S.papers = await ask('03-missing-papers');
   const counts = await ask('07-counts');
   const rels = await ask('08-relationship-counts');
-  S.paperCount = (counts.find((c) => c.label === 'Paper') || { n: 0 }).n;
   const land = parcels.find((p) => p.name === PARCEL);
   // colours: every holder ever, in order of their first share
   const ever = await ask('05-held-in-year', { day: '9999-12-31' });
@@ -451,10 +472,12 @@ async function main() {
 
   S.layout = layoutTree();
   headline();
+  S.view = S.today;
+  await refreshPapers();
   drawBar(S.today, { blocked: true });
   drawTree([]);
   $('#tab-why').innerHTML = whyIntro();
-  showPapers(); showHolders(); showWhatIf();
+  showHolders(); showWhatIf();
   scrollTreeTo(parcels.find((p) => p.name === PARCEL).first);
   for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => tab(b.dataset.tab);
   $('#year').oninput = () => showYear();

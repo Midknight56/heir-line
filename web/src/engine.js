@@ -22,6 +22,8 @@ export class Fr {
   toString() { return this.d === 1n ? String(this.n) : `${this.n}/${this.d}`; }
 }
 const ZERO = new Fr(0), ONE = new Fr(1);
+// A value in J$: a whole number, or an exact fraction (the form passes cents as n/100).
+export const money = (v) => (v instanceof Fr ? v : new Fr(v));
 
 // ---------- the rule set (the same constants as engine.py) ----------
 export const APPLIES_FROM = '2015-01-01';     // JM-TEXT-DATE
@@ -31,6 +33,8 @@ export const CROWN = 'the-crown';             // Item 5
 export const MARK_OLD = 'the law in force then was not read';
 export const MARK_WILL = 'follows a will: read the will';
 export const MARK_COURT = 'needs a Court order declaring the surviving spouse';
+export const MARK_COURT_OTHER = 'depends on a Court order declaring the surviving spouse: without it, this share is larger';
+export const MARK_COURT_LINE = 'came through a share that depends on a Court order declaring the surviving spouse';
 export const MARK_CHILD_DIED = 'died under 18 and unmarried: not handled (N3); not split';
 export const MARK_ONE_PARENT = 'one parent is not in this record: whole and half blood cannot be told apart (N10); not split';
 export const MARK_UNKNOWN = 'no known death date: nobody knows if this person is alive';
@@ -52,7 +56,7 @@ export class Family {
       (this.kids[parent] ||= []).push(child);
     }
     this.marriages = (f.marriages || []).map((m) => [m[0], m[1], m[2] || null, m.length > 3 ? m[3] || null : null]);
-    this.partners = (f.partners || []).map((p) => [p[0], p[1], p[2] || null]);
+    this.partners = (f.partners || []).map((p) => [p[0], p[1], p[2] || null, p.length > 3 ? p[3] || null : null]);
   }
   born(p) { return this.people[p].born || null; }
   died(p) { return this.people[p].died || null; }
@@ -68,10 +72,11 @@ export class Family {
     const wed = this.marriedOn(p, day).filter((s) => this.alive(s, day));
     if (wed.length) return [wed[0], false];
     const found = [];
-    for (const [a, b, start] of this.partners) {
+    for (const [a, b, start, end] of this.partners) {
       if (p !== a && p !== b) continue;
       const q = a === p ? b : a;
       if (!this.alive(q, day) || start === null || start > yearsBefore(day, 5)) continue;
+      if (end !== null && end < day) continue;       // s.2(1): "immediately preceding the date of his death"
       if (this.marriedOn(q, day).filter((s) => this.alive(s, day)).length) continue;
       found.push(q);
     }
@@ -148,7 +153,10 @@ export function splitEstate(family, dead, day, value) {
     } else {
       give(spouse, ONE, spIds);                                                     // Item 1(d)(i)
     }
-    if (byPartner) marks.push(`${spouse}: ${MARK_COURT}`);
+    if (byPartner) {
+      marks.push(`${spouse}: ${MARK_COURT}`);
+      for (const h of [...parts.keys()].sort()) if (h !== spouse) marks.push(`${h}: ${MARK_COURT_OTHER}`);
+    }
   } else if (issue.length) {
     giveStocks(issue, ONE, issueIds);                                               // Item 2(a)
   } else if (parents.length) {
@@ -168,14 +176,14 @@ export function splitEstate(family, dead, day, value) {
 function others(f, dead, day, give, giveStocks, marks) {
   for (const whole of [true, false]) {                                              // Item 4(1)(a), (b)
     const s = f.stocks(f.siblings(dead, whole), day);
-    if (s.length) { giveStocks(s, ONE, ['JM-OTHERS']); return; }
+    if (s.length) { giveStocks(s, ONE, [whole ? 'JM-OTHERS-A' : 'JM-OTHERS-B']); return; }
   }
   const grand = sortedUnique((f.parents[dead] || []).flatMap((p) => f.parents[p] || [])).filter((g) => f.alive(g, day));
-  if (grand.length) { for (const g of grand) give(g, new Fr(1, grand.length), ['JM-OTHERS']); return; }   // (c)
+  if (grand.length) { for (const g of grand) give(g, new Fr(1, grand.length), ['JM-OTHERS-C']); return; }   // (c)
   for (const whole of [true, false]) {                                              // (d), (e)
     const uncles = sortedUnique((f.parents[dead] || []).flatMap((p) => f.siblings(p, whole)));
     const s = f.stocks(uncles, day);
-    if (s.length) { giveStocks(s, ONE, ['JM-OTHERS']); return; }
+    if (s.length) { giveStocks(s, ONE, [whole ? 'JM-OTHERS-D' : 'JM-OTHERS-E']); return; }
   }
   give(CROWN, ONE, ['JM-CROWN']);                                                   // Item 5
   marks.push(`${CROWN}: no relative of ${dead} is in this record; the Crown takes only if none exists (Item 5)`);
@@ -215,7 +223,7 @@ function papersFor(f, family, dead, heir, ruleIds) {
     need.push(paperName('birth-certificate', x));
   }
   need.push(paperName('birth-certificate', heir));
-  if (ruleIds.includes('JM-OTHERS')) need.push(paperName('birth-certificate', dead));
+  if (ruleIds.some((r) => r.startsWith('JM-OTHERS'))) need.push(paperName('birth-certificate', dead));
   return [...new Set(need)];
 }
 
@@ -243,18 +251,23 @@ export function run(family) {
       continue;
     }
     // One estate per death (Item 1(b), "the net value of the estate"): add up every share first, split once.
-    const value = mine.reduce((a, s) => a.add(new Fr(family.parcels[s.parcel].value).mul(new Fr(s.num, s.den))), ZERO);
+    const value = mine.reduce((a, s) => a.add(money(family.parcels[s.parcel].value).mul(new Fr(s.num, s.den))), ZERO);
     const cut = splitEstate(f, dead, day, value);
     if (!cut.parts.size) {
       for (const s of mine) for (const m of cut.marks) if (!s.marks.includes(m)) s.marks.push(m);
       continue;
     }
+    // A partner's spouse share needs a Court order; every other share of this death depends on the same order.
+    const order = [...cut.parts.keys()].sort().filter((h) => cut.rules.get(h).includes('JM-SPOUSE-DEF')).map((h) => paperName('court-order-spouse', h));
     for (const s of mine) {
       const frac = new Fr(s.num, s.den);
       s.until = day;
+      const line = s.marks.some((m) => m.includes('Court order')) ? [MARK_COURT_LINE] : [];
       for (const heir of [...cut.parts.keys()].sort()) {
         const marks = cut.marks.filter((m) => m.startsWith(heir + ': ') && !m.includes('under 18 at the death')).map((m) => m.split(': ').slice(1).join(': '));
-        add(s.parcel, heir, frac.mul(cut.parts.get(heir)), day, s.name, dead, cut.rules.get(heir), marks, papersFor(f, family, dead, heir, cut.rules.get(heir)));
+        if (!marks.some((x) => x.includes('Court order'))) marks.push(...line);
+        const needs = [...new Set(papersFor(f, family, dead, heir, cut.rules.get(heir)).concat(order))];
+        add(s.parcel, heir, frac.mul(cut.parts.get(heir)), day, s.name, dead, cut.rules.get(heir), marks, needs);
       }
     }
   }

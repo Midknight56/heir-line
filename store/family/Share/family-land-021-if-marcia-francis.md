@@ -15,6 +15,9 @@ CAME_FROM:
   - "[[Share/family-land-008]]"
 HELD_BY:
   - "[[Person/trevor-francis]]"
+NEEDS:
+  - "[[Paper/death-certificate-marcia-francis]]"
+  - "[[Paper/marriage-certificate-marcia-francis-trevor-francis]]"
 OF:
   - "[[Parcel/family-land]]"
 ON_DEATH_OF:

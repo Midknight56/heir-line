@@ -25,7 +25,8 @@ def test_readme_commands():
                              cwd=copy, capture_output=True, text=True, timeout=300)
         print(out.stdout)
         assert out.returncode == 0, out.stdout + out.stderr
-        assert '10 commands, 0 failed' in out.stdout     # 8 Bash or Python commands, 2 PowerShell forms
+        # 8 Bash or Python commands everywhere; on Windows the 2 PowerShell forms of the relate commands run too
+        assert ('10' if os.name == 'nt' else '8') + ' commands, 0 failed' in out.stdout
     finally:
         shutil.rmtree(copy, ignore_errors=True)
 

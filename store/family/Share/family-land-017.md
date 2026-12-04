@@ -8,7 +8,7 @@ marks: []
 name: family-land-017
 num: 3
 BY_RULE:
-  - "[[Rule/JM-OTHERS]]"
+  - "[[Rule/JM-OTHERS-A]]"
 CAME_FROM:
   - "[[Share/family-land-005]]"
 HELD_BY:

@@ -779,7 +779,7 @@
   {
    "name": "a whole blood brother comes before a half blood sister",
    "rules": [
-    "JM-OTHERS"
+    "JM-OTHERS-A"
    ],
    "why": "Item 4(1)(a) before (b): the whole blood class takes all",
    "dead": "x",
@@ -861,7 +861,7 @@
   {
    "name": "only a half blood sister",
    "rules": [
-    "JM-OTHERS"
+    "JM-OTHERS-B"
    ],
    "why": "Item 4(1)(b)",
    "dead": "x",
@@ -929,7 +929,7 @@
   {
    "name": "a brother died first and left two children",
    "rules": [
-    "JM-OTHERS"
+    "JM-OTHERS-A"
    ],
    "why": "s.5(3) repeats the issue trusts for brothers and sisters: 1/2 to the living sister, 1/4 to each child of the dead brother",
    "dead": "x",
@@ -1033,7 +1033,7 @@
   {
    "name": "grandparents",
    "rules": [
-    "JM-OTHERS"
+    "JM-OTHERS-C"
    ],
    "why": "Item 4(1)(c): \"on the grandparents ... in equal shares\"",
    "dead": "x",
@@ -1092,7 +1092,7 @@
   {
    "name": "an aunt of the whole blood",
    "rules": [
-    "JM-OTHERS"
+    "JM-OTHERS-D"
    ],
    "why": "Item 4(1)(d)",
    "dead": "x",
@@ -1306,7 +1306,8 @@
     "a": "3/10"
    },
    "marks": [
-    "p: needs a Court order declaring the surviving spouse"
+    "p: needs a Court order declaring the surviving spouse",
+    "a: depends on a Court order declaring the surviving spouse"
    ]
   },
   {
@@ -1357,6 +1358,136 @@
    },
    "expect": {
     "a": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "a partner who stopped living with the dead person before the death is not a spouse",
+   "rules": [
+    "JM-SPOUSE-DEF",
+    "JM-ISSUE"
+   ],
+   "why": "s.2(1): the five years must be \"immediately preceding the date of his death\"; they lived together 2010 to 2019",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1950-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "p": {
+      "born": "1950-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     },
+     "a": {
+      "born": "1975-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "a",
+      "x"
+     ]
+    ],
+    "marriages": [],
+    "partners": [
+     [
+      "x",
+      "p",
+      "2010-01-01",
+      "2019-01-01"
+     ]
+    ]
+   },
+   "expect": {
+    "a": "1"
+   },
+   "marks": []
+  },
+  {
+   "name": "an uncle of the half blood",
+   "rules": [
+    "JM-OTHERS-E"
+   ],
+   "why": "Item 4(1)(e): no whole blood uncle or aunt; the half brother of the dead mother takes",
+   "dead": "x",
+   "date": "2020-06-01",
+   "value": 1000000,
+   "family": {
+    "people": {
+     "x": {
+      "born": "1990-01-01",
+      "died": "2020-06-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "m": {
+      "born": "1960-01-01",
+      "died": "2015-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "g1": {
+      "born": "1930-01-01",
+      "died": "2010-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "g2": {
+      "born": "1932-01-01",
+      "died": "2011-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "g3": {
+      "born": "1935-01-01",
+      "died": "2012-01-01",
+      "will": false,
+      "died_unknown": false
+     },
+     "u": {
+      "born": "1965-01-01",
+      "died": null,
+      "will": false,
+      "died_unknown": false
+     }
+    },
+    "children": [
+     [
+      "x",
+      "m"
+     ],
+     [
+      "m",
+      "g1"
+     ],
+     [
+      "m",
+      "g2"
+     ],
+     [
+      "u",
+      "g1"
+     ],
+     [
+      "u",
+      "g3"
+     ]
+    ],
+    "marriages": [],
+    "partners": []
+   },
+   "expect": {
+    "u": "1"
    },
    "marks": []
   },

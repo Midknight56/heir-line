@@ -63,8 +63,8 @@ Not a person: `the-crown` is the holder the engine uses for Item 5 (bona vacanti
 | A second marriage | Josiah Ellery and Iris Pennant (2014); Iris was married before, to Victor Pennant |
 | A partner of 5 years or more counted as a spouse | Sonia Reid, partner of Lloyd Ellery from 2010 |
 | A missing death certificate | Lloyd Ellery and Kemar Ellery |
-| A missing Court order for a partner | Sonia Reid |
-| No known death date | Clive Ellery |
+| A missing Court order for a partner | Sonia Reid (the order changes all 6 shares that came through Lloyd's death, so all 6 carry a mark) |
+| No known death date | Clive Ellery (no what if is offered for him) |
 | A death with a will (not split) | Winston Ellery |
 | A death before 1 January 2015 (not split) | Hyacinth Ellery, holder of the pen lot, died 2011 |
 | Whole blood before half blood | Desmond Grant's sister Marcia takes; half brother Delroy does not |

@@ -20,6 +20,8 @@ CROWN = 'the-crown'                                         # Item 5
 MARK_OLD = 'the law in force then was not read'
 MARK_WILL = 'follows a will: read the will'
 MARK_COURT = 'needs a Court order declaring the surviving spouse'
+MARK_COURT_OTHER = 'depends on a Court order declaring the surviving spouse: without it, this share is larger'
+MARK_COURT_LINE = 'came through a share that depends on a Court order declaring the surviving spouse'
 MARK_CHILD_DIED = 'died under 18 and unmarried: not handled (N3); not split'
 MARK_ONE_PARENT = 'one parent is not in this record: whole and half blood cannot be told apart (N10); not split'
 
@@ -49,7 +51,7 @@ class Family:
             self.parents.setdefault(child, []).append(parent)
             self.kids.setdefault(parent, []).append(child)
         self.marriages = [(m[0], m[1], d(m[2]), d(m[3]) if len(m) > 3 else None) for m in f.get('marriages', [])]
-        self.partners = [(p[0], p[1], d(p[2])) for p in f.get('partners', [])]
+        self.partners = [(p[0], p[1], d(p[2]), d(p[3]) if len(p) > 3 else None) for p in f.get('partners', [])]
 
     def born(self, p):
         return d(self.people[p].get('born'))
@@ -75,12 +77,14 @@ class Family:
             return wed[0], False
         # A widow or widower counts as "single" (s.2(1)), so a marriage to someone who died first does not block.
         found = []
-        for a, b, start in self.partners:
+        for a, b, start, end in self.partners:
             if p not in (a, b):
                 continue
             q = b if a == p else a
             if not self.alive(q, day) or start is None or start > years_before(day, 5):
                 continue
+            if end is not None and end < day:
+                continue                       # s.2(1): the five years must be "immediately preceding" the death
             if [s for s in self.married_on(q, day) if self.alive(s, day)]:
                 continue                       # q is married to a living person: not "single"
             found.append(q)
@@ -176,6 +180,8 @@ def split_estate(family, dead, day, value):
             give(spouse, Fraction(1), sp_ids)                          # Item 1(d)(i)
         if by_partner:
             marks.append(f'{spouse}: {MARK_COURT}')
+            # Without the order the partner is not a spouse and every other share of this death changes.
+            marks += [f'{h}: {MARK_COURT_OTHER}' for h in sorted(parts) if h != spouse]
     elif issue:
         give_stocks(issue, Fraction(1), issue_ids)                     # Item 2(a)
     elif parents:
@@ -198,18 +204,18 @@ def others(f, dead, day, give, give_stocks, marks):
     for whole in (True, False):                                        # (a), (b)
         s = f.stocks(f.siblings(dead, whole), day)
         if s:
-            give_stocks(s, Fraction(1), ['JM-OTHERS'])
+            give_stocks(s, Fraction(1), ['JM-OTHERS-A' if whole else 'JM-OTHERS-B'])
             return
     grand = sorted({g for p in f.parents.get(dead, []) for g in f.parents.get(p, []) if f.alive(g, day)})
     if grand:                                                          # (c)
         for g in grand:
-            give(g, Fraction(1, len(grand)), ['JM-OTHERS'])
+            give(g, Fraction(1, len(grand)), ['JM-OTHERS-C'])
         return
     for whole in (True, False):                                        # (d), (e)
         uncles = sorted({u for p in f.parents.get(dead, []) for u in f.siblings(p, whole)})
         s = f.stocks(uncles, day)
         if s:
-            give_stocks(s, Fraction(1), ['JM-OTHERS'])
+            give_stocks(s, Fraction(1), ['JM-OTHERS-D' if whole else 'JM-OTHERS-E'])
             return
     give(CROWN, Fraction(1), ['JM-CROWN'])                            # Item 5
     marks.append(f'{CROWN}: no relative of {dead} is in this record; the Crown takes only if none exists (Item 5)')

@@ -180,3 +180,13 @@ u.conditional { border-radius: 3px; }
 .mine .papers li > .small { grid-column: 1 / -1; }
 .mine .papers li br { display: none; }
 .hint a, .mine a { color: var(--accent); }
+
+/* The part of a holding that a missing paper blocks */
+.seg .blk { position: absolute; right: 0; top: 0; bottom: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.0) 0 7px, rgba(255,255,255,.5) 7px 10px); }
+.seg.dim .blk { opacity: .6; }
+
+/* the form: entries that need fixing, the scope questions, proof options */
+.mine .bad { outline: 2px solid var(--warn, #b4532a); outline-offset: 2px; border-radius: 6px; }
+.mine label.tick { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
+.mine .proof { display: block; margin-top: 4px; color: var(--ink); opacity: .85; }

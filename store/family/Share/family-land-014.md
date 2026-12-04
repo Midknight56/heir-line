@@ -4,7 +4,9 @@ den: 800
 from:
   __type: date
   value: 2022-08-08
-marks: []
+marks:
+  - |-
+    depends on a Court order declaring the surviving spouse: without it, this share is larger
 name: family-land-014
 num: 9
 BY_RULE:
@@ -16,6 +18,7 @@ HELD_BY:
   - "[[Person/tanya-ellery]]"
 NEEDS:
   - "[[Paper/birth-certificate-tanya-ellery]]"
+  - "[[Paper/court-order-spouse-sonia-reid]]"
   - "[[Paper/death-certificate-lloyd-ellery]]"
 OF:
   - "[[Parcel/family-land]]"

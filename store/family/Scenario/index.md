@@ -2,7 +2,6 @@
 
 - [[Scenario/andre-ellery dies]]
 - [[Scenario/ava-ellery dies]]
-- [[Scenario/clive-ellery dies]]
 - [[Scenario/jaden-ellery dies]]
 - [[Scenario/keisha-ellery dies]]
 - [[Scenario/liam-ellery dies]]

@@ -7,7 +7,8 @@ from . import store
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUERIES = os.environ.get('HEIR_LINE_QUERIES') or os.path.join(ROOT, 'queries')
-DEFAULTS = {'share': 'family-land-013', 'parcel': 'family-land', 'day': '2016-01-01', 'scenario': 'pearl-shaw dies'}
+DEFAULTS = {'share': 'family-land-013', 'parcel': 'family-land', 'day': '2016-01-01', 'scenario': 'pearl-shaw dies',
+            'shares': ['family-land-013', 'family-land-014']}
 
 
 def query_text(name):

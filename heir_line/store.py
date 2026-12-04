@@ -40,7 +40,8 @@ def write_facts(conn, family):
             "CREATE (a)-[m:MARRIED_TO {from: date(r[2])}]->(b) SET m.to = CASE WHEN r[3] IS NULL THEN null ELSE date(r[3]) END",
       {'rows': family['marriages']})
     q(conn, "UNWIND $rows AS r MATCH (a:Person {name: r[0]}), (b:Person {name: r[1]}) "
-            "CREATE (a)-[:LIVED_WITH {from: date(r[2])}]->(b)", {'rows': family['partners']})
+            "CREATE (a)-[m:LIVED_WITH {from: date(r[2])}]->(b) SET m.to = CASE WHEN r[3] IS NULL THEN null ELSE date(r[3]) END",
+      {'rows': [list(p) + [None] * (4 - len(p)) for p in family['partners']]})
     q(conn, "UNWIND $rows AS r CREATE (:Parcel {name: r.name, title: r.title, parish: r.parish, district: r.district, "
             "size: r.size, value: r.value})", {'rows': [{'name': n, **p} for n, p in family['parcels'].items()]})
     q(conn, "UNWIND $rows AS r MATCH (p:Person {name: r[0]}), (l:Parcel {name: r[1]}) CREATE (p)-[:FIRST_HELD {from: date(r[2])}]->(l)",
@@ -58,11 +59,11 @@ def read_facts(conn):
     rows = lambda t: q(conn, t)
     children = [[r['c'], r['p'], r['k']] for r in rows("MATCH (c:Person)-[r:CHILD_OF]->(p:Person) RETURN c.name AS c, p.name AS p, r.kind AS k ORDER BY c, p")]
     marriages = [[r['a'], r['b'], iso(r['f']), iso(r['t'])] for r in rows("MATCH (a:Person)-[m:MARRIED_TO]->(b:Person) RETURN a.name AS a, b.name AS b, m.from AS f, m.to AS t ORDER BY a, b")]
-    partners = [[r['a'], r['b'], iso(r['f'])] for r in rows("MATCH (a:Person)-[m:LIVED_WITH]->(b:Person) RETURN a.name AS a, b.name AS b, m.from AS f ORDER BY a, b")]
+    partners = [[r['a'], r['b'], iso(r['f']), iso(r['t'])] for r in rows("MATCH (a:Person)-[m:LIVED_WITH]->(b:Person) RETURN a.name AS a, b.name AS b, m.from AS f, m.to AS t ORDER BY a, b")]
     parcels = {r['name']: {'title': r['title'], 'parish': r['parish'], 'district': r['district'], 'size': r['size'], 'value': r['value']}
                for r in rows("MATCH (l:Parcel) RETURN l.name AS name, l.title AS title, l.parish AS parish, l.district AS district, l.size AS size, l.value AS value")}
     first = [[r['p'], r['l'], iso(r['f'])] for r in rows("MATCH (p:Person)-[h:FIRST_HELD]->(l:Parcel) RETURN p.name AS p, l.name AS l, h.from AS f ORDER BY l")]
-    missing = sorted(r['n'] for r in rows("MATCH (x:Paper) WHERE x.held = false RETURN x.name AS n"))
+    missing = sorted(r['n'] for r in rows("MATCH (x:Paper) WHERE x.held = false AND x.hypothetical IS NULL RETURN x.name AS n"))
     meta = rows("MATCH (m:Meta {name: 'family'}) RETURN m.as_of AS d")
     return {'as_of': iso(meta[0]['d']), 'people': people, 'children': children, 'marriages': marriages,
             'partners': partners, 'parcels': parcels, 'first_held': first, 'missing': missing}
@@ -74,12 +75,16 @@ def write_rules(conn, ruleset):
     rows = [{**r, 'jurisdiction': ruleset['jurisdiction']} for r in ruleset['rules']]
     q(conn, "UNWIND $rows AS r MERGE (x:Rule {name: r.name}) SET x.jurisdiction = r.jurisdiction, x.section = r.section, "
             "x.words = r.words, x.source = r.source", {'rows': rows})
+    # A rule that left the rules file leaves the graph too (JM-OTHERS became JM-OTHERS-A to E in fix round 2).
+    q(conn, "MATCH (x:Rule) WHERE NOT x.name IN $names DETACH DELETE x", {'names': [r['name'] for r in rows]})
 
 
 def write_papers(conn, papers, about):
     """MERGE every paper; a paper that already exists keeps its `held` (a hand edit wins)."""
     q(conn, "UNWIND $rows AS r MERGE (x:Paper {name: r.name}) ON CREATE SET x.held = r.held SET x.kind = r.kind",
       {'rows': papers})
+    q(conn, "UNWIND $rows AS r MATCH (x:Paper {name: r.name}) SET x.hypothetical = true, x.held = false",
+      {'rows': [p for p in papers if p.get('hypothetical')]})
     q(conn, "UNWIND $rows AS r MATCH (x:Paper {name: r[0]}) MATCH (t {name: r[1]}) WHERE t:Person OR t:Parcel "
             "MERGE (x)-[:ABOUT]->(t)", {'rows': about})
 

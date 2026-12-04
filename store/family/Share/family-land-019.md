@@ -4,7 +4,8 @@ den: 4800
 from:
   __type: date
   value: 2025-06-06
-marks: []
+marks:
+  - came through a share that depends on a Court order declaring the surviving spouse
 name: family-land-019
 num: 31
 BY_RULE:

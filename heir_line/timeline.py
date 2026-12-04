@@ -54,7 +54,7 @@ def papers_for(f, family, dead, heir, rule_ids):
             need.append(paper_name('death-certificate', x))
         need.append(paper_name('birth-certificate', x))
     need.append(paper_name('birth-certificate', heir))
-    if 'JM-OTHERS' in rule_ids:
+    if any(r.startswith('JM-OTHERS') for r in rule_ids):
         need.append(paper_name('birth-certificate', dead))
     return list(dict.fromkeys(need))
 
@@ -98,13 +98,18 @@ def run(family, extra_death=None):
             for s in mine:
                 s['marks'] += [m for m in cut.marks if m not in s['marks']]
             continue
+        # A partner's spouse share needs a Court order; every other share of this death depends on the same order.
+        order = [paper_name('court-order-spouse', h) for h in sorted(cut.parts) if 'JM-SPOUSE-DEF' in cut.rules[h]]
         for s in mine:
             frac = Fraction(s['num'], s['den'])
             s['until'] = str(day)
+            line = [engine.MARK_COURT_LINE] if any('Court order' in m for m in s['marks']) else []
             for heir in sorted(cut.parts):
                 marks = [m.split(': ', 1)[1] for m in cut.marks if m.startswith(heir + ': ') and 'under 18 at the death' not in m]
+                marks += [m for m in line if not any('Court order' in x for x in marks)]
+                needs = papers_for(f, family, dead, heir, cut.rules[heir])
                 new(s['parcel'], heir, frac * cut.parts[heir], day, s['name'], dead, cut.rules[heir], marks,
-                    papers_for(f, family, dead, heir, cut.rules[heir]))
+                    list(dict.fromkeys(needs + order)))
 
     as_of = d(family['as_of'])
     for s in shares:

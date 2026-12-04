@@ -93,7 +93,7 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
 - AGD table: "Parents survive, but no spouse or children: Parents take absolutely in equal shares. Single surviving
   parent takes absolutely."
 
-### JM-OTHERS: brothers, sisters, grandparents, uncles and aunts
+### Item 4(1): brothers, sisters, grandparents, uncles and aunts (rules JM-OTHERS-A to JM-OTHERS-E)
 - ACT s.4(1), Item 4(1) (PDF page 8, printed page 7): "If the intestate leaves no surviving spouse, issue or parents, the residuary estate shall
   devolve on the other relatives entitled under this Item who survive the intestate, in the following order and
   manner, namely— (a) firstly, be held under the statutory trusts for the brothers and sisters of the whole blood of
@@ -114,6 +114,23 @@ Each rule has an id. The engine stores each one as a `Rule` node with the same i
 - Engine: the first class with someone who takes gets all of it. Inside classes (a), (b), (d) and (e), a member who
   died first is replaced by their own line, as in JM-ISSUE. Class (c) has no lines: "on the grandparents".
 - Whole blood means both parents shared. Half blood means one parent shared.
+- Each class has its own rule id, so a share quotes only its own class's words (fix round 2: a grandparent's share
+  quoted the brothers and sisters clause before).
+
+### JM-OTHERS-A: brothers and sisters of the whole blood
+- ACT s.4(1), Item 4(a) (PDF page 8, printed page 7): "(a) firstly, be held under the statutory trusts for the brothers and sisters of the whole blood of the intestate;"
+
+### JM-OTHERS-B: brothers and sisters of the half blood
+- ACT s.4(1), Item 4(b) (PDF page 8, printed page 7): "(b) secondly, be held under the statutory trusts for the brothers and sisters of the half blood of the intestate;"
+
+### JM-OTHERS-C: grandparents
+- ACT s.4(1), Item 4(c) (PDF page 8, printed page 7): "(c) thirdly, on the grandparents of the intestate and, if more than one survive the intestate, in equal shares;"
+
+### JM-OTHERS-D: uncles and aunts of the whole blood
+- ACT s.4(1), Item 4(d) (PDF page 8, printed page 7): "(d) fourthly, be held under the statutory trusts for the uncles and aunts of the intestate (being brothers and sisters of the whole blood of a parent of the intestate);"
+
+### JM-OTHERS-E: uncles and aunts of the half blood
+- ACT s.4(1), Item 4(e) (PDF page 8, printed page 7): "(e) fifthly, be held under the statutory trusts for the uncles and aunts of the intestate (being brothers and sisters of the half blood of a parent of the intestate)."
 
 ### JM-CROWN: nobody left
 - ACT s.4(1), Item 5 (PDF page 9, printed page 8): "If— (a) the intestate leaves no surviving spouse, issue, parents or other eligible relatives;
